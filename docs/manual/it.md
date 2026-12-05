@@ -28,6 +28,7 @@ Ogni schermata, finestra di dialogo, pannello e modalità funziona allo stesso m
 | Freccia su, freccia giù (o freccia sinistra, freccia destra) | Elemento precedente o successivo del gruppo. Nei cataloghi delle modalità Compra e Costruisci, freccia sinistra e freccia destra cambiano invece pagina. |
 | Inizio, Fine | Primo o ultimo elemento del gruppo. |
 | Invio | Attiva l'elemento. Su un livello (un tipo o una stanza degli oggetti del lotto) lo apre. |
+| Maiusc+Invio | Clic destro sull'elemento, come il tasto destro del gioco: su un desiderio o una paura lo blocca perché resti al cambio del giorno (il suo lucchetto), o lo sblocca. |
 | Backspace | Torna indietro di un livello. |
 | R | Ripete l'elemento, con il suo gruppo. |
 | Alt+lettera | Il gruppo successivo il cui nome inizia con quella lettera. |
@@ -83,6 +84,8 @@ In un lotto la schermata è un anello di gruppi come qualsiasi altra. Tab li sco
 5. **aiuto della mod**.
 
 Il pannello del Sim dice l'aspirazione del Sim («Aspirazione: 24 per cento»); il pannello dei premi (Premi e Inventario, poi Premi per le aspirazioni) dice i punti di aspirazione da spendere, e ogni premio il suo nome, il suo prezzo in punti di aspirazione e se il Sim ne ha abbastanza («denaro insufficiente»); la sua descrizione è nel buffer dei dettagli.
+
+Il misuratore dell'aspirazione dice anche il suo colore, il livello di aspirazione del gioco: platino, oro, verde scuro, verde chiaro, rosso, o "rosso, sul punto di fallire" quando il Sim è vicino a un fallimento dell'aspirazione. Maiusc+Invio su un desiderio o una paura nel pannello di desideri e paure lo blocca, come il clic destro del gioco (il gioco mostra un lucchetto): resta al cambio del giorno finché non si avvera; di nuovo Maiusc+Invio lo sblocca. Un desiderio bloccato dice "bloccato".
 
 Le ricompense di carriera dicono la loro carriera e se il Sim le ha sbloccate ("Manichino chirurgico, carriera: Medicina, bloccata"). Con l'espansione degli hobby (FreeTime), il pulsante dei benefici delle aspirazioni di vita apre i benefici: ognuno dice il suo nome e se è ottenuto, scelto o bloccato, con la descrizione nel buffer dei dettagli; Invio lo sceglie o lo toglie, e Accetta compra ciò che è scelto. La pagina dell'inventario elenca ciò che il Sim porta con sé ("Telefono cellulare, 2"); Invio lo tira fuori per posizionarlo sul lotto, con gli stessi tasti del posizionamento in modalità Compra.
 

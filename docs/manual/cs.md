@@ -40,6 +40,7 @@ otevírají hlubší **úroveň**.
 | Šipka nahoru, šipka dolů (nebo šipka vlevo, šipka vpravo) | Předchozí nebo další položka skupiny. V katalozích režimu nákupu a stavby šipka vlevo a šipka vpravo místo toho otáčejí stránky. |
 | Home, End | První nebo poslední položka skupiny. |
 | Enter | Stiskne položku. Na úrovni (druh nebo místnost předmětů pozemku) ji otevře. |
+| Shift+Enter | Klikne na položku pravým tlačítkem jako ve hře: přání nebo obavu zamkne, aby při změně dne nezmizela (její zámek), nebo ji odemkne. |
 | Backspace | Zpět o úroveň výš. |
 | R | Zopakuje položku i s její skupinou. |
 | Alt+písmeno | Další skupina, jejíž název začíná tímto písmenem. |
@@ -110,6 +111,8 @@ Na pozemku je obrazovka kruh skupin jako kterákoli jiná. Tab je prochází v t
 5. **nápověda modu**.
 
 Panel simíka řekne Simovu aspiraci („Aspirace: 24 procent“); panel odměn (Odměny, potom Odměny za aspiraci) řekne aspirační body, které lze utratit, a každá odměna svůj název, cenu v aspiračních bodech a to, zda na ni Sim má („nemáš dost“); její popis je v paměti podrobností.
+
+Ukazatel aspirace řekne i svou barvu, úroveň aspirace ve hře: platinová, zlatá, tmavě zelená, světle zelená, červená, nebo „červená, blízko selhání“, když Simovi hrozí selhání aspirace. Shift+Enter na přání nebo obavě v panelu přání a obav ho zamkne jako pravé tlačítko ve hře (hra ukáže zámek): při změně dne nezmizí, dokud se nesplní; další Shift+Enter ho odemkne. Zamčené přání řekne „zamčeno“.
 
 Odměny za kariéru říkají svou kariéru a zda je Sim odemkl („Chirurgická figurína, kariéra: Medicína, zamčeno“). S rozšířením o koníčcích (FreeTime) otevře tlačítko výhod celoživotní aspirace výhody: každá řekne svůj název a zda je získaná, vybraná nebo zamčená, popis je ve vyrovnávací paměti podrobností; Enter ji vybere nebo zruší výběr a Přijmout koupí vybrané. Stránka inventáře vypíše, co Sim nosí („Mobilní telefon, 2“); Enter předmět vyndá, abys ho položil na pozemek, stejnými klávesami jako při umisťování v režimu nákupu.
 

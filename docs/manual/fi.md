@@ -41,6 +41,7 @@ jotkin kohteet avaavat syvemmän **tason**.
 | Nuoli ylös, nuoli alas (tai nuoli vasemmalle, nuoli oikealle) | Ryhmän edellinen tai seuraava kohde. Osto- ja rakennustilan luetteloissa nuoli vasemmalle ja nuoli oikealle kääntävät sen sijaan sivua. |
 | Home, End | Ryhmän ensimmäinen tai viimeinen kohde. |
 | Enter | Aktivoi kohteen. Tasolla (tontin esineiden laji tai huone) avaa sen. |
+| Vaihto+Enter | Napsauttaa kohdetta oikealla kuten pelin oikea painike: toive tai pelko lukitaan, jotta se säilyy päivän vaihtuessa (sen lukko), tai lukitus avataan. |
 | Askelpalautin | Takaisin ylemmälle tasolle. |
 | R | Sano kohde uudelleen ryhmänsä kanssa. |
 | Alt+kirjain | Seuraava ryhmä, jonka nimi alkaa sillä kirjaimella. |
@@ -113,6 +114,8 @@ Tontilla näkymä on ryhmien kehä kuten mikä tahansa muu. Sarkain käy ne läp
 5. **modin ohje**.
 
 Sim-paneeli kertoo simin tavoitteen ("Tavoite: 24 prosenttia"); palkintopaneeli (Palkinnot, sitten Tavoitepalkinnot) kertoo käytettävissä olevat tavoitepisteet, ja jokainen palkinto nimensä, hintansa tavoitepisteinä ja sen, riittävätkö simin pisteet ("ei varaa"); sen kuvaus on tiedot-puskurissa.
+
+Tavoitemittari kertoo myös värinsä, pelin tavoitetason: platina, kulta, tummanvihreä, vaaleanvihreä, punainen tai "punainen, epäonnistumassa", kun simiä uhkaa tavoitteen epäonnistuminen. Vaihto+Enter toiveen tai pelon kohdalla toiveiden ja pelkojen paneelissa lukitsee sen kuten pelin oikea napsautus (peli näyttää lukon): se säilyy päivän vaihtuessa, kunnes se täyttyy; uusi Vaihto+Enter avaa lukon. Lukittu toive sanoo "lukittu".
 
 Urapalkinnot kertovat uransa ja sen, onko simi avannut ne ("Kirurgin harjoitusnukke, ura: Lääketiede, lukittu"). Harrastuslaajennuksen (FreeTime) kanssa elämänpäämäärän etujen painike avaa edut: jokainen kertoo nimensä ja sen, onko se omistettu, valittu vai lukittu, ja sen kuvaus on tietopuskurissa; Enter valitsee sen tai poistaa valinnan, ja Hyväksy ostaa valitut. Tavaraluettelosivu luettelee, mitä simi kantaa mukanaan ("Matkapuhelin, 2"); Enter ottaa sen esiin tontille asetettavaksi samoilla näppäimillä kuin asettaminen ostotilassa.
 

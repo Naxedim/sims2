@@ -142,6 +142,12 @@
     X(AspirationPointsGained, "%1$s gains %2$d aspiration points")                                                     \
     X(FearRealized, "%1$s: a fear came true: %2$s")                                                                    \
     X(AspirationMeter, "Aspiration: %d percent")                                                                        \
+    X(AspirationLevel1, "red, failing")                                                                                \
+    X(AspirationLevel2, "red")                                                                                         \
+    X(AspirationLevel3, "light green")                                                                                 \
+    X(AspirationLevel4, "dark green")                                                                                  \
+    X(AspirationLevel5, "gold")                                                                                        \
+    X(AspirationLevel6, "platinum")                                                                                    \
     X(RoleBartender, "bartender")                                                                                      \
     X(RoleBurglar, "burglar")                                                                                          \
     X(RoleDriver, "driver")                                                                                            \
@@ -336,6 +342,7 @@
     X(ManualHint, "Control+Shift+F1 opens the manual; Control+F1 says the keys of each screen.")                    \
     X(KeysManual, "Control+Shift+F1 opens the mod's full manual in your browser.")                                  \
     X(KeysToggle, "Control+Shift+F12 turns the mod off and on.") \
+    X(KeysRightClick, "Shift+Enter right-clicks the item: on a want or a fear it locks or unlocks it.")                \
     X(ManualOpening, "opening the manual in your browser")                                                          \
     X(ManualMissing, "the manual is missing: reinstall the mod")                                                    \
     X(ManualButton, "Sims 2 Accessibility manual")                                                                  \
@@ -448,4 +455,6 @@
     X(LtaLevel, "level %d")                                                                                            \
     X(MemoryGood, "good memory")                                                                                       \
     X(MemoryBad, "bad memory")                                                                                         \
+    X(WantLocked, "locked")                                                                                            \
+    X(WantUnlocked, "unlocked")                                                                                        \
     X(KeysButton, "Keys for this screen")                                                                           \

@@ -28,6 +28,7 @@ Elk scherm, dialoogvenster, paneel en elke modus werkt op dezelfde manier. Je ga
 | Pijl omhoog, pijl omlaag (of pijl links, pijl rechts) | Vorig of volgend item in de groep. In de catalogi van de koop- en bouwmodus slaan pijl links en pijl rechts in plaats daarvan de pagina om. |
 | Home, End | Eerste of laatste item in de groep. |
 | Enter | Het item activeren. Op een niveau (een soort of een kamer van de objecten op het kavel): het openen. |
+| Shift+Enter | Rechtsklik op het item, zoals de rechterknop van het spel: een wens of angst vergrendelen zodat hij blijft als de dag verandert (zijn hangslot), of ontgrendelen. |
 | Backspace | Een niveau terug. |
 | R | Het item nog eens zeggen, met zijn groep. |
 | Alt+letter | De volgende groep waarvan de naam met die letter begint. |
@@ -83,6 +84,8 @@ Op een kavel is het scherm een ring van groepen zoals elk ander. Tab gaat er in 
 5. **mod-hulp**.
 
 Het Sim-paneel noemt de wens van de Sim ("Wens: 24 procent"); het beloningenpaneel (Bevorderdingen, dan Wensvervullers) noemt de wenspunten die je kunt uitgeven, en elke beloning zijn naam, zijn prijs in wenspunten en of de Sim genoeg heeft ("te duur"); de beschrijving staat in de detailsbuffer.
+
+De wensmeter noemt ook zijn kleur, het wensniveau van het spel: platina, goud, donkergroen, lichtgroen, rood, of "rood, bijna mislukt" als de Sim dicht bij een mislukte levenswens is. Shift+Enter op een wens of angst in het paneel met wensen en angsten vergrendelt hem, zoals de rechterklik van het spel (het spel toont een hangslot): hij blijft als de dag verandert tot hij uitkomt; nog een keer Shift+Enter ontgrendelt hem. Een vergrendelde wens zegt "vergrendeld".
 
 Carrièrebeloningen noemen hun carrière en of de Sim ze heeft vrijgespeeld ("Oefenpop, carrière: Geneeskunde, vergrendeld"). Met de hobby-uitbreiding (FreeTime) opent de knop voor de levensambitievoordelen de voordelen: elk noemt zijn naam en of het in bezit, gekozen of vergrendeld is, met de beschrijving in de detailbuffer; Enter kiest het of haalt het weg, en Accepteren koopt wat gekozen is. De inventarispagina somt op wat de Sim bij zich heeft ("Mobiele telefoon, 2"); Enter haalt het eruit om het op het perceel te plaatsen, met dezelfde toetsen als bij plaatsen in de koopmodus.
 

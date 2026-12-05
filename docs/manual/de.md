@@ -28,6 +28,7 @@ Jeder Bildschirm, jeder Dialog, jede Leiste und jeder Modus funktioniert gleich.
 | Pfeil nach oben, Pfeil nach unten (oder Pfeil nach links, Pfeil nach rechts) | Vorheriges oder nächstes Element der Gruppe. In den Katalogen von Kauf- und Baumodus blättern Pfeil nach links und Pfeil nach rechts stattdessen um. |
 | Pos1, Ende | Erstes oder letztes Element der Gruppe. |
 | Eingabe | Aktiviert das Element. Auf einer Ebene (einer Art oder einem Zimmer der Objekte des Grundstücks) öffnet sie diese. |
+| Umschalt+Eingabe | Rechtsklick auf das Element wie mit der rechten Maustaste: einen Wunsch oder eine Angst sperren, damit sie beim Tageswechsel bleibt (ihr Schloss), oder entsperren. |
 | Rücktaste | Eine Ebene zurück. |
 | R | Sagt das Element noch einmal, mit seiner Gruppe. |
 | Alt+Buchstabe | Die nächste Gruppe, deren Name mit diesem Buchstaben beginnt. |
@@ -83,6 +84,8 @@ Auf einem Grundstück ist die Oberfläche ein Ring von Gruppen wie jeder andere.
 5. **Mod-Hilfe**.
 
 Die Sim-Leiste sagt die Laufbahn des Sims („Laufbahn: 24 Prozent“); die Belohnungsleiste (Belohnungen, dann Laufbahn-Belohnungen) sagt die Laufbahnpunkte, die Du ausgeben kannst, und jede Belohnung ihren Namen, ihren Preis in Laufbahnpunkten und ob der Sim genug hat („zu teuer“); ihre Beschreibung steht im Details-Puffer.
+
+Die Laufbahnanzeige sagt auch ihre Farbe, die Laufbahnstufe des Spiels: Platin, Gold, dunkelgrün, hellgrün, rot oder „rot, kurz vor dem Scheitern“, wenn dem Sim ein Laufbahnversagen droht. Umschalt+Eingabe auf einem Wunsch oder einer Angst in der Wünsche-und-Ängste-Leiste sperrt ihn wie der Rechtsklick des Spiels (das Spiel zeigt ein Schloss): er bleibt beim Tageswechsel, bis er erfüllt ist; noch einmal Umschalt+Eingabe entsperrt ihn. Ein gesperrter Wunsch sagt „gesperrt“.
 
 Karrierebelohnungen nennen ihre Karriere und ob der Sim sie freigeschaltet hat („Chirurgische Puppe, Karriere: Medizin, gesperrt“). Mit der Freizeit-Erweiterung (FreeTime) öffnet die Schaltfläche für die Lebensziel-Vorteile die Vorteile: Jeder nennt seinen Namen und ob er erworben, gewählt oder gesperrt ist, die Beschreibung steht im Detailpuffer; Eingabe wählt ihn oder nimmt ihn zurück, und Annehmen kauft das Gewählte. Die Inventarseite listet, was der Sim bei sich trägt („Handy, 2“); Eingabe nimmt es heraus, um es auf dem Grundstück zu platzieren, mit denselben Tasten wie beim Platzieren im Kaufmodus.
 

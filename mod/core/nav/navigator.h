@@ -25,6 +25,7 @@ void ToggleShowFocus();         // Ctrl+Shift+V: the focused control lit on scre
 void NoteCaretKey(bool word);
 void SayCharacterAtCaret();
 void Activate();             // press the focused item
+void RightClick();           // right-click it (Shift+Enter: a want's or fear's hold)
 void RepeatFocus();          // say the focused item again, with its group
 bool Back();                 // Backspace: up one level (a kind's or room's things back to the
                              // kinds or rooms); false when the focus is at a top level

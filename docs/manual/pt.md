@@ -28,6 +28,7 @@ Toda tela, caixa de diálogo, painel e modo funciona do mesmo jeito. O que você
 | Seta para cima, Seta para baixo (ou Seta para a esquerda, Seta para a direita) | Item anterior ou seguinte do grupo. Nos catálogos dos modos Compra e Construção, Seta para a esquerda e Seta para a direita mudam de página. |
 | Home, End | Primeiro ou último item do grupo. |
 | Enter | Aciona o item. Em um nível (um tipo ou um cômodo dos objetos do lote), abre-o. |
+| Shift+Enter | Clique direito no item, como o botão direito do jogo: num desejo ou medo, bloqueia-o para ficar quando o dia muda (o cadeado), ou desbloqueia. |
 | Backspace | Volta um nível. |
 | R | Diz o item de novo, com o grupo dele. |
 | Alt+letra | O próximo grupo cujo nome começa com essa letra. |
@@ -83,6 +84,8 @@ Em um lote a tela é um anel de grupos como qualquer outra. Tab percorre os grup
 5. **ajuda do mod**.
 
 O painel do Sim diz a aspiração do Sim ("Aspiração: 24 por cento"); o painel de recompensas (Recompensas, depois Recompensas de aspiração) diz os pontos de aspiração para gastar, e cada recompensa seu nome, seu preço em pontos de aspiração e se o Sim tem o suficiente ("sem dinheiro suficiente"); a descrição dela fica no buffer de detalhes.
+
+O medidor de aspiração diz também a sua cor, o nível de aspiração do jogo: platina, ouro, verde-escuro, verde-claro, vermelho, ou "vermelho, prestes a falhar" quando o Sim está perto de um fracasso de aspiração. Shift+Enter num desejo ou medo do painel de desejos e medos bloqueia-o, como o clique direito do jogo (o jogo mostra um cadeado): fica quando o dia muda até se realizar; Shift+Enter de novo desbloqueia. Um desejo bloqueado diz "bloqueado".
 
 As recompensas de carreira dizem a sua carreira e se o Sim já as desbloqueou ("Manequim cirúrgico, carreira: Medicina, bloqueada"). Com a expansão dos passatempos (FreeTime), o botão dos benefícios das aspirações de vida abre os benefícios: cada um diz o seu nome e se está obtido, escolhido ou bloqueado, com a descrição no buffer de detalhes; Enter escolhe-o ou retira-o, e Aceitar compra o que está escolhido. A página do inventário lista o que o Sim leva consigo ("Telemóvel, 2"); Enter tira-o para o colocar no lote, com as mesmas teclas que ao colocar no modo Comprar.
 

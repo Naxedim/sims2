@@ -162,6 +162,20 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
     simulates it there). Not yet seen: a real winter lot, whether 29 matches the shivering.
   - Also seen: the Chemistry page and Create a Sim's slots ("Me pone: Gordura"), the Memories
     page ("buen recuerdo" / "mal recuerdo", from v0.3.0, first heard now).
+  - Create a Family's "Crear un Sim" opened nothing on Enter (its choices, adult, child, dog,
+    cat, come only with a click through the window manager): it is clicked with the virtual
+    mouse now (`Activate`, cTSWinProcCASSimChooserHead), seen live.
+
+- 2026-12-05, two more of the tester's messages (checked live on the Contreras lot):
+  - The aspiration meter says its colour, the game's level ("Aspiration - Get Level", global
+    BHAV 0x351: the score against global BCON 0x13e = 75, 50, 25, 0, -50): "Aspiración: 32 por
+    ciento, rojo". From the bar, not person data 160 (set by hand to 90, the bar stayed at 33%).
+    The colour words for levels 3 and 4 (light and dark green) are a guess: forcing the score
+    did not move the bar, so they were not seen; ask the tester.
+  - Wants can be held ("Right-click on a Want or Fear to put a Hold on it", the want popup UI
+    0x49064903): Shift+Enter right-clicks the focused item with the virtual mouse
+    (`nav::RightClick`); a held want says "bloqueado" (its padlock, child 0xd of "want data"),
+    the press says "bloqueado" / "desbloqueado". Seen live: the padlock on "Ir a nadar".
 
 ## Next
 

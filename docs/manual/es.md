@@ -28,6 +28,7 @@ Todas las pantallas, diálogos, paneles y modos funcionan igual. Lo que recorres
 | Arriba, Abajo (o Izquierda, Derecha) | Elemento anterior o siguiente del grupo. En los catálogos de los modos Comprar y Construir, Izquierda y Derecha cambian de página. |
 | Inicio, Fin | Primer o último elemento del grupo. |
 | Intro | Pulsa el elemento. En un nivel (un tipo o una habitación de los objetos del solar), lo abre. |
+| Mayúsculas+Intro | Clic derecho en el elemento, como el botón derecho del juego: en un deseo o miedo, lo bloquea para que no se quite al cambiar de día (su candado), o lo desbloquea. |
 | Retroceso | Vuelve un nivel atrás. |
 | R | Repite el elemento, con su grupo. |
 | Alt+letra | El siguiente grupo cuyo nombre empieza por esa letra. |
@@ -83,6 +84,8 @@ En un solar, la pantalla es un anillo de grupos como cualquier otra. Tab los rec
 5. **ayuda del mod**.
 
 El panel del Sim dice la aspiración del Sim («Aspiración: 24 por ciento»); el panel de recompensas (Recompensas, luego Recompensas por aspiraciones) dice los puntos de aspiración que puedes gastar, y cada recompensa su nombre, su precio en puntos de aspiración y si al Sim le alcanza («no te alcanza»); su descripción está en el búfer de detalles.
+
+El medidor de aspiración dice también su color, el nivel de aspiración del juego: platino, oro, verde oscuro, verde claro, rojo, o "rojo, a punto de fallar" cuando el Sim está cerca de un fracaso de aspiración. Mayúsculas+Intro en un deseo o miedo del panel de deseos y miedos lo bloquea, como el clic derecho del juego (el juego muestra un candado): no se quita al cambiar de día hasta que se cumpla; Mayúsculas+Intro otra vez lo desbloquea. Un deseo bloqueado dice "bloqueado".
 
 Las recompensas de profesión dicen su profesión y si el Sim ya las desbloqueó ("Maniquí quirúrgico, profesión: Medicina, bloqueada"). Con la expansión de aficiones (FreeTime), el botón de recompensas por aspiraciones vitales abre los beneficios: cada uno dice su nombre y si está obtenido, elegido o bloqueado, con su descripción en el búfer de detalles; Intro lo elige o lo quita, y Aceptar compra lo elegido. La página del inventario lista lo que lleva el Sim ("Teléfono móvil, 2"); Intro lo saca para colocarlo en el solar, con las mismas teclas que al colocar en el modo Comprar.
 

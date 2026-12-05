@@ -481,7 +481,9 @@ void Tick() {
             Relocate();
             const Item* after = Focused();
             if (after && after->widget == w && after->role == Role::Button && after->value != g.pressedValue)
-                speech::Say(after->value.empty() ? std::string(S(Str::LtaAvailable)) : after->value);
+                speech::Say(!after->value.empty()                   ? after->value
+                            : g.pressedValue == S(Str::WantLocked) ? std::string(S(Str::WantUnlocked))
+                                                                   : std::string(S(Str::LtaAvailable)));
         }
     }
     FinishPageTurn(now);
@@ -712,9 +714,34 @@ void Activate() {
         g.toolName = it->label;
         g.toolBefore = CatalogContents(g.groups);
     }
-    game::Press(it->widget);
+    // Create a Family's "Crear un Sim" opens its choices (adult, child, dog, cat) only for a click
+    // through the window manager (seen live 2026-12-05: its own handlers did nothing).
+    if (game::ProcClass(game::Parent(it->widget)) == "cTSWinProcCASSimChooserHead") game::ClickWindow(it->widget);
+    else game::Press(it->widget);
     if (it->role == Role::Product && it->buyObject) placement::Begin(it->label);
     else if (it->role == Role::Product) build::Begin(it->label);
+}
+
+// Shift+Enter: a right click on the focused item, with the virtual mouse. The wants panel's hold
+// is a right click on a want or fear (its popup says so, UI 0x49064903): the want stays when the
+// day changes (a tester asked to lock wants). The new state is said as after Enter.
+void RightClick() {
+    Refresh(GetTickCount64());
+    const Item* it = Focused();
+    if (!it || !it->widget || it->widget < 0x10000) {
+        speech::Say(S(Str::NothingHere));
+        return;
+    }
+    Log("right-click %s %p (%s)", game::ClassName(it->widget).c_str(), (void*)it->widget, it->label.c_str());
+    g.textsBefore.clear();
+    for (const Group& group : g.groups)
+        for (const Item& t : group.items)
+            if (t.role == Role::Text) g.textsBefore.push_back({t.widget, t.label});
+    g.pressed = it->widget;
+    g.pressedAt = GetTickCount64();
+    g.pressedWasOn = game::ButtonOn(it->widget);
+    g.pressedValue = it->value;
+    game::RightClickWindow(it->widget);
 }
 
 // Buy mode's "Atrás" (back from a subcategory to the categories), window id 0xb110 in the buy

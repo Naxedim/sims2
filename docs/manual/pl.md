@@ -42,6 +42,7 @@ a niektóre elementy otwierają głębszy **poziom**.
 | Strzałka w górę, strzałka w dół (lub strzałka w lewo, strzałka w prawo) | Poprzedni lub następny element grupy. W katalogach trybu kupowania i budowania strzałka w lewo i strzałka w prawo zamiast tego przewracają stronę. |
 | Home, End | Pierwszy lub ostatni element grupy. |
 | Enter | Aktywuje element. Na poziomie (rodzaj lub pokój obiektów na parceli) otwiera go. |
+| Shift+Enter | Klika prawym przyciskiem na elemencie, jak prawy przycisk w grze: pragnienie lub lęk blokuje, by zostało po zmianie dnia (jego kłódka), albo odblokowuje. |
 | Backspace | Wraca o poziom wyżej. |
 | R | Powtarza element razem z jego grupą. |
 | Alt+litera | Następna grupa, której nazwa zaczyna się na tę literę. |
@@ -114,6 +115,8 @@ kolejności:
 5. **pomoc moda**.
 
 Panel Sima mówi aspirację Sima („Aspiracja: 24 procent”); panel nagród (Nagrody, potem Nagrody aspiracji) mówi, ile punktów aspiracji można wydać, a każda nagroda swoją nazwę, cenę w punktach aspiracji i to, czy Simowi ich wystarczy („za mało pieniędzy”); jej opis jest w buforze szczegółów.
+
+Miernik aspiracji mówi też swój kolor, poziom aspiracji w grze: platynowy, złoty, ciemnozielony, jasnozielony, czerwony albo „czerwony, bliski porażki”, gdy Simowi grozi porażka aspiracji. Shift+Enter na pragnieniu lub lęku w panelu pragnień i lęków blokuje je, jak prawy przycisk w grze (gra pokazuje kłódkę): zostaje po zmianie dnia, aż się spełni; ponowny Shift+Enter je odblokowuje. Zablokowane pragnienie mówi „zablokowane”.
 
 Nagrody za karierę mówią, do jakiej kariery należą i czy Sim je odblokował („Manekin chirurgiczny, kariera: Medycyna, zablokowana”). Z dodatkiem o hobby (FreeTime) przycisk korzyści z aspiracji życiowych otwiera korzyści: każda mówi swoją nazwę oraz czy jest posiadana, wybrana czy zablokowana, a jej opis jest w buforze szczegółów; Enter ją wybiera lub odznacza, a Akceptuj kupuje to, co wybrane. Strona ekwipunku wymienia, co Sim nosi przy sobie („Telefon komórkowy, 2”); Enter wyjmuje przedmiot, by postawić go na parceli, tymi samymi klawiszami co przy stawianiu w trybie kupowania.
 

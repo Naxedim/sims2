@@ -28,6 +28,7 @@ Hver skærm, dialogboks, hvert panel og hver tilstand virker på samme måde. De
 | Pil op, Pil ned (eller Venstre pil, Højre pil) | Forrige eller næste element i gruppen. I købe- og byggetilstandens kataloger bladrer Venstre pil og Højre pil i stedet om. |
 | Home, End | Første eller sidste element i gruppen. |
 | Enter | Aktiverer elementet. På et niveau (en slags eller et værelse blandt grundens genstande): åbner det. |
+| Skift+Enter | Højreklik på elementet som med spillets højre knap: et ønske eller en frygt låses, så det bliver, når dagen skifter (dets hængelås), eller låses op. |
 | Backspace | Et niveau tilbage. |
 | R | Siger elementet igen, med dets gruppe. |
 | Alt+bogstav | Den næste gruppe, hvis navn begynder med det bogstav. |
@@ -83,6 +84,8 @@ På en grund er skærmen en ring af grupper som enhver anden. Tab går gennem de
 5. **hjælp til modden**.
 
 Sim-panelet siger simmens stræben ("Stræben: 24 procent"); belønningspanelet (Belønninger, så Stræberbelønninger) siger de stræberpoint, der kan bruges, og hver belønning sit navn, sin pris i stræberpoint og om simmen har råd ("har ikke råd"); beskrivelsen er i detaljebufferen.
+
+Stræbensmåleren siger også sin farve, spillets stræbensniveau: platin, guld, mørkegrøn, lysegrøn, rød eller "rød, tæt på at mislykkes", når simmen er tæt på et stræbensnederlag. Skift+Enter på et ønske eller en frygt i panelet med ønsker og frygt låser det, som spillets højreklik (spillet viser en hængelås): det bliver, når dagen skifter, indtil det opfyldes; Skift+Enter igen låser det op. Et låst ønske siger "låst".
 
 Karrierebelønninger siger deres karriere, og om simmen har låst dem op ("Kirurgisk dukke, karriere: Medicin, låst"). Med hobbyudvidelsen (FreeTime) åbner knappen for livsmålsfordele fordelene: hver siger sit navn, og om den er ejet, valgt eller låst, med beskrivelsen i detaljebufferen; Enter vælger den eller fravælger den, og Accepter køber det valgte. Inventarsiden viser, hvad simmen bærer på ("Mobiltelefon, 2"); Enter tager det ud for at placere det på grunden, med de samme taster som ved placering i købstilstand.
 

@@ -40,6 +40,7 @@ and some items open a deeper **level**.
 | Up, Down (or Left, Right) | Previous or next item in the group. In the catalogs of buy and build mode, Left and Right turn the page instead. |
 | Home, End | First or last item in the group. |
 | Enter | Press the item. On a level (a kind or a room of the lot's things) open it. |
+| Shift+Enter | Right-click the item, as the game's right button: on a want or fear, hold it so it stays when the day changes (its padlock), or let it go. |
 | Backspace | Back up a level. |
 | R | Say the item again, with its group. |
 | Alt+letter | The next group whose name starts with that letter. |
@@ -108,6 +109,8 @@ On a lot the screen is a ring of groups like any other. Tab goes through them in
 5. **mod help**.
 
 The Sim panel says the Sim's aspiration ("Aspiration: 24 percent"); the rewards panel (Rewards, then Aspiration rewards) says the aspiration points to spend, and each reward its name, its price in aspiration points and whether the Sim has enough ("can't afford"); its description is in the details buffer.
+
+The aspiration meter also says its colour, the game's aspiration level: platinum, gold, dark green, light green, red, or "red, failing" when the Sim is near an aspiration failure. Shift+Enter on a want or fear in the wants and fears panel puts a hold on it, as the game's right click does (the game shows a padlock): it stays when the day changes until it comes true; Shift+Enter again takes the hold off. A held want says "locked".
 
 Career rewards say their career and whether the Sim has unlocked them ("Surgical Dummy, career: Medicine, locked"). With FreeTime, the aspiration rewards' lifetime aspiration benefits button opens the benefits: each says its name and whether it is owned, chosen or locked, with its description in the details buffer; Enter chooses or unchooses one, and Accept buys what is chosen. The Inventory page lists what the Sim carries ("Mobile phone, 2"); Enter takes it out to place it on the lot, with the same keys as placing in buy mode.
 

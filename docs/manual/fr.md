@@ -28,6 +28,7 @@ Chaque écran, boîte de dialogue, panneau et mode fonctionne de la même façon
 | Flèche haut, flèche bas (ou flèche gauche, flèche droite) | Élément précédent ou suivant du groupe. Dans les catalogues des modes Achat et Construction, flèche gauche et flèche droite tournent plutôt la page. |
 | Origine, Fin | Premier ou dernier élément du groupe. |
 | Entrée | Active l'élément. Sur un niveau (un type ou une pièce des objets du terrain), l'ouvre. |
+| Maj+Entrée | Clic droit sur l'élément, comme le bouton droit du jeu : sur un souhait ou une peur, le verrouille pour qu'il reste au changement de jour (son cadenas), ou le déverrouille. |
 | Retour arrière | Remonte d'un niveau. |
 | R | Redit l'élément, avec son groupe. |
 | Alt+lettre | Le groupe suivant dont le nom commence par cette lettre. |
@@ -83,6 +84,8 @@ Sur un terrain, l'écran est un cercle de groupes comme n'importe quel autre. Ta
 5. **aide du mod**.
 
 Le panneau du Sim dit l'aspiration du Sim (« Aspiration : 24 pour cent ») ; le panneau des récompenses (Récompenses, puis Récompenses d'aspiration) dit les points d'aspiration à dépenser, et chaque récompense son nom, son prix en points d'aspiration et si le Sim en a assez (« fonds insuffisants ») ; sa description est dans le tampon des détails.
+
+La jauge d'aspiration dit aussi sa couleur, le niveau d'aspiration du jeu : platine, or, vert foncé, vert clair, rouge, ou « rouge, au bord de l'échec » quand le Sim frôle l'échec d'aspiration. Maj+Entrée sur un souhait ou une peur du panneau des souhaits et des peurs le verrouille, comme le clic droit du jeu (le jeu montre un cadenas) : il reste au changement de jour jusqu'à ce qu'il soit réalisé ; Maj+Entrée à nouveau le déverrouille. Un souhait verrouillé dit « verrouillé ».
 
 Les récompenses de carrière disent leur carrière et si le Sim les a débloquées (« Mannequin chirurgical, carrière : Médecine, verrouillée »). Avec l'extension des loisirs (FreeTime), le bouton des avantages d'aspiration de vie ouvre les avantages : chacun dit son nom et s'il est obtenu, choisi ou verrouillé, sa description dans le tampon des détails ; Entrée le choisit ou le retire, et Accepter achète ce qui est choisi. La page Inventaire liste ce que porte le Sim (« Téléphone portable, 2 ») ; Entrée le sort pour le placer sur le terrain, avec les mêmes touches que pour placer en mode Achat.
 

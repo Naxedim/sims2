@@ -84,6 +84,8 @@ pair as the pet has it, disabled buttons on the Sim / pet panel's pages are read
 show (no "no disponible": the star sign, fitness as a percentage), and the narrator and Ctrl+E
 say when a family Sim is cold, freezing, hot or overheating (Seasons' body temperature, person
 data 20, the game's thresholds 29 / 84; dev `!setpd <index> <value> [id]` sets person data).
+The aspiration meter says its level's colour (platinum ... red), and Shift+Enter right-clicks
+the focused item (`nav::RightClick`): on a want or fear it is the game's hold (padlock).
 **`tools/game.py restore` can give the game the keyboard**: on 2026-11-10 the user's typing went
 into the game after it (opening video capture); restore only when the user is away from the keyboard.
 Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARGETS.md`; layouts:

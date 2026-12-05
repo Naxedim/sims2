@@ -101,7 +101,7 @@ void SayKeyHelp() {
                               S(Str::KeysFind) + " " + S(Str::KeysPortalDelete) + " " + S(Str::KeysLotMore) + " " + S(Str::KeysLotNarration) + " " + S(Str::KeysLook) + " " + S(Str::KeysAnimation) + " " + S(Str::KeysMapHint));
     else if (nav::neighborhood::ViewActive()) speech::Say(S(Str::KeysNeighborhood));
     else speech::Say(S(Str::KeysScreen));
-    speech::Say(std::string(S(Str::KeysGroupLetter)) + " " + S(Str::KeysShowFocus) + " " + S(Str::KeysShowFocusThings) + " " + S(Str::KeysManual) + " " + S(Str::KeysToggle));
+    speech::Say(std::string(S(Str::KeysGroupLetter)) + " " + S(Str::KeysShowFocus) + " " + S(Str::KeysShowFocusThings) + " " + S(Str::KeysManual) + " " + S(Str::KeysToggle) + " " + S(Str::KeysRightClick));
 }
 
 namespace {
@@ -229,7 +229,8 @@ bool Dispatch(WPARAM vk, bool shift, bool ctrl) {
             return false;
         }
         g_swallowChar = '\r';
-        nav::Activate();
+        if (shift) nav::RightClick();
+        else nav::Activate();
         return true;
     case '1': case '2': case '3': case '4': case '5': case '6': case '7': case '8': case '9':
         if (!ctrl || shift || !lot) return false;  // plain digits are the game's speeds

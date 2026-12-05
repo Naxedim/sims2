@@ -28,6 +28,7 @@ Varje skärm, dialogruta, panel och läge fungerar på samma sätt. Det du rör 
 | Pil upp, Pil ned (eller Pil vänster, Pil höger) | Föregående eller nästa objekt i gruppen. I köp- och bygglägets kataloger bläddrar Pil vänster och Pil höger i stället sidan. |
 | Home, End | Första eller sista objektet i gruppen. |
 | Enter | Aktiverar objektet. På en nivå (en sort eller ett rum bland tomtens föremål): öppnar den. |
+| Skift+Enter | Högerklicka på objektet som med spelets högra knapp: en önskan eller rädsla låses så att den stannar när dagen byts (dess hänglås), eller låses upp. |
 | Backspace | En nivå tillbaka. |
 | R | Säger objektet igen, med dess grupp. |
 | Alt+bokstav | Nästa grupp vars namn börjar på den bokstaven. |
@@ -83,6 +84,8 @@ På en tomt är skärmen en ring av grupper som vilken annan som helst. Tabb gå
 5. **modhjälp**.
 
 Sim-panelen säger simmens ambition ("Ambition: 24 procent"); belöningspanelen (Belöningar, sedan Ambitionsbelöningar) säger ambitionspoängen du kan spendera, och varje belöning sitt namn, sitt pris i ambitionspoäng och om simmen har råd ("har inte råd"); beskrivningen finns i detaljbufferten.
+
+Ambitionsmätaren säger också sin färg, spelets ambitionsnivå: platina, guld, mörkgrön, ljusgrön, röd, eller "röd, nära att misslyckas" när simmen är nära ett ambitionsmisslyckande. Skift+Enter på en önskan eller rädsla i panelen för önskningar och rädslor låser den, som spelets högerklick (spelet visar ett hänglås): den stannar när dagen byts tills den uppfylls; Skift+Enter igen låser upp den. En låst önskan säger "låst".
 
 Karriärbelöningar säger sin karriär och om simmen har låst upp dem ("Kirurgdocka, karriär: Medicin, låst"). Med hobbyexpansionen (FreeTime) öppnar knappen för livsmålsförmåner förmånerna: var och en säger sitt namn och om den är ägd, vald eller låst, med beskrivningen i detaljbufferten; Enter väljer den eller tar bort den, och Acceptera köper det valda. Inventariesidan listar vad simmen bär på ("Mobiltelefon, 2"); Enter tar fram det för att placera det på tomten, med samma tangenter som vid placering i köpläget.
 

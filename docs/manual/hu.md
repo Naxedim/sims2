@@ -43,6 +43,7 @@ vannak, és néhány elem egy mélyebb **szintet** nyit meg.
 | Fel, Le (vagy Balra, Jobbra) nyíl | A csoport előző vagy következő eleme. A vásárlás és az építés mód katalógusaiban a Balra és a Jobbra nyíl ehelyett lapoz. |
 | Home, End | A csoport első vagy utolsó eleme. |
 | Enter | Megnyomja az elemet. Egy szinten (a telek tárgyainak egy fajtája vagy szobája) megnyitja. |
+| Shift+Enter | Jobb kattintás az elemre, mint a játék jobb gombja: egy vágyat vagy félelmet zárol, hogy napváltáskor megmaradjon (a lakatja), vagy felold. |
 | Backspace | Vissza egy szinttel. |
 | R | Újra elmondja az elemet a csoportjával együtt. |
 | Alt+betű | A következő csoport, amelynek neve azzal a betűvel kezdődik. |
@@ -118,6 +119,8 @@ végig rajtuk:
 5. **a mod súgója**.
 
 A Sim-panel elmondja a Sim törekvését („Törekvés: 24 százalék”); a jutalmak panelje (Jutalmak, aztán Törekvésjutalmak) elmondja, mennyi elkölthető törekvéspont van, minden jutalom pedig a nevét, az árát törekvéspontban, és hogy elég-e hozzá a Sim pontja („nincs rá elég”); a leírása a részletek pufferben van.
+
+A törekvésmérő a színét is megmondja, a játék törekvésszintjét: platina, arany, sötétzöld, világoszöld, piros, vagy „piros, a kudarc szélén”, ha a Simet törekvési kudarc fenyegeti. A Shift+Enter egy vágyon vagy félelmen a vágyak és félelmek paneljén zárolja, mint a játék jobb kattintása (a játék lakatot mutat): napváltáskor megmarad, amíg teljesül; újabb Shift+Enter feloldja. A zárolt vágy azt mondja: „zárolva”.
 
 A karrierjutalmak megmondják a karrierjüket, és hogy a Sim feloldotta-e őket („Sebészeti bábu, karrier: Orvoslás, zárolva”). A hobbis kiegészítővel (FreeTime) az életcél-előnyök gombja megnyitja az előnyöket: mindegyik megmondja a nevét, és hogy megszerezted, kiválasztottad vagy zárolva van, a leírása a részletek pufferében van; az Enter kiválasztja vagy visszavonja, az Elfogadás megveszi a kiválasztottakat. A leltár oldala felsorolja, mi van a Simnél („Mobiltelefon, 2”); az Enter kiveszi, hogy letehesd a telken, ugyanazokkal a billentyűkkel, mint a vásárlás módban való elhelyezésnél.
 

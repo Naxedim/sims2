@@ -292,6 +292,13 @@ bool ClickWindow(Ptr w) {
     return true;
 }
 
+bool RightClickWindow(Ptr w) {
+    RECT r = ScreenRect(w);
+    POINT p = UiToClient((r.left + r.right) / 2, (r.top + r.bottom) / 2);
+    MouseClick(p.x, p.y, true);
+    return true;
+}
+
 bool DragWindow(Ptr from, Ptr to) {
     RECT a = ScreenRect(from), b = ScreenRect(to);
     POINT p = UiToClient((a.left + a.right) / 2, (a.top + a.bottom) / 2);

@@ -28,6 +28,7 @@ Hver skjerm, dialogboks, hvert panel og hver modus virker på samme måte. Det d
 | Pil opp, Pil ned (eller Venstre pil, Høyre pil) | Forrige eller neste element i gruppen. I katalogene i kjøpe- og byggmodus blar Venstre pil og Høyre pil i stedet om. |
 | Home, End | Første eller siste element i gruppen. |
 | Enter | Aktiverer elementet. På et nivå (et slag eller et rom blant tomtens gjenstander): åpner det. |
+| Skift+Enter | Høyreklikk på elementet som med spillets høyre knapp: et ønske eller en frykt låses så det blir værende når dagen skifter (hengelåsen), eller låses opp. |
 | Backspace | Et nivå tilbake. |
 | R | Sier elementet igjen, med gruppen det er i. |
 | Alt+bokstav | Neste gruppe der navnet begynner med den bokstaven. |
@@ -83,6 +84,8 @@ På en tomt er skjermen en ring av grupper som alle andre. Tab går gjennom dem 
 5. **modhjelp**.
 
 Sim-panelet sier simmens ambisjon ("Ambisjon: 24 prosent"); belønningspanelet (Belønninger, så Ambisjonsbelønninger) sier ambisjonspoengene du kan bruke, og hver belønning navnet sitt, prisen i ambisjonspoeng og om simen har råd ("har ikke råd"); beskrivelsen er i detaljbufferen.
+
+Ambisjonsmåleren sier også fargen sin, spillets ambisjonsnivå: platina, gull, mørkegrønn, lysegrønn, rød, eller "rød, nær ved å mislykkes" når simmen er nær et ambisjonsnederlag. Skift+Enter på et ønske eller en frykt i panelet for ønsker og frykt låser det, som spillets høyreklikk (spillet viser en hengelås): det blir værende når dagen skifter til det oppfylles; Skift+Enter igjen låser det opp. Et låst ønske sier "låst".
 
 Karrierebelønninger sier karrieren sin og om simmen har låst dem opp ("Kirurgisk dukke, karriere: Medisin, låst"). Med hobbyutvidelsen (FreeTime) åpner knappen for livsmålsfordeler fordelene: hver sier navnet sitt og om den er eid, valgt eller låst, med beskrivelsen i detaljbufferen; Enter velger den eller fjerner den, og Godta kjøper det som er valgt. Inventarsiden viser hva simmen bærer på ("Mobiltelefon, 2"); Enter tar det ut for å plassere det på tomten, med de samme tastene som ved plassering i kjøpemodus.
 

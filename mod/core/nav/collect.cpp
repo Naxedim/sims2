@@ -765,6 +765,16 @@ struct Walker {
         it.widget = k;
         it.role = Role::Text;
         it.label = util::Format(S(Str::AspirationMeter), percent);
+        // The meter's colour is the game's aspiration level ("Aspiration - Get Level", global
+        // BHAV 0x351: the score, person data 160, against the global BCON 0x13e [26..30] = 75, 50,
+        // 25, 0, -50; levels 6 to 1): platinum, gold, the greens, red. A tester asked for it.
+        // From the bar itself (-100..100): person data 160 set by hand left the bar as it was
+        // (seen live 2026-12-05), so the level follows what the screen shows.
+        int score = percent * 2 - 100;
+        static const Str kLevels[] = {Str::AspirationLevel1, Str::AspirationLevel2, Str::AspirationLevel3,
+                                      Str::AspirationLevel4, Str::AspirationLevel5, Str::AspirationLevel6};
+        int level = score >= 75 ? 5 : score >= 50 ? 4 : score >= 25 ? 3 : score >= 0 ? 2 : score >= -50 ? 1 : 0;
+        it.label += std::string(", ") + S(kLevels[level]);
         it.rect = game::ScreenRect(k);
         Add(groupKey, it);
         return true;
@@ -934,6 +944,12 @@ struct Walker {
                 }
             }
             if (it.label.empty()) return;  // icon without a name: logged by the navigator later
+            // A want (UI 0x49064901 "want data": the button 0xe beside the padlock 0xd, shown
+            // while the want is locked; a press locks or unlocks it, so it stays after the day
+            // changes). A tester wanted to lock wants.
+            if (game::Caption(parent) == "want data")
+                for (Ptr s : game::Children(parent))
+                    if (game::WinId(s) == 0xd && game::Visible(s)) it.value = S(Str::WantLocked);
             Add(parent, it);
         } else if (game::IsTextEdit(k)) {
             // The cheat console ("Debug Console"): its output is read as it grows (console.cpp),

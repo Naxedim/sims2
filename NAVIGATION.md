@@ -40,6 +40,7 @@ screen, the manual, and the details where it applies.
 | PageDown / PageUp (lot view, every mode) | next / previous thing of the kind or room chosen last, from anywhere in the lot view; focus goes to it in its group (the game's own floor keys: the control panel's floor buttons still change floor) |
 | Shift+PageDown / Shift+PageUp | next / previous kind of things, on its nearest thing |
 | Ctrl+PageDown / Ctrl+PageUp | next / previous room (the first press: the selected Sim's), on its nearest thing |
+| Shift+Enter | right-click the item (a want or fear: the game's hold, its padlock) |
 | Ctrl+Enter | walk the selected Sim to the thing last focused (Ctrl+Shift+Enter: run) |
 | Ctrl+F (lot view, every mode) | find a thing by typing part of its name: the matches are a list of "things by kind", best first; Up / Down (Page keys, Home / End) go through them, Enter acts, Ctrl+Enter walks, Delete removes a door or window, Tab leaves with the list kept, Escape goes back to where the focus was |
 | Delete (buy mode, build mode's hand) | on a door or window of the lot's things: picks it up and sells it |
