@@ -451,6 +451,14 @@ constexpr int kDataOutfit = 8, kDataNeighborId = 31, kDataAge = 58, kDataGender 
 // The Lua table names 161 "Aspiration Reward Points Spent (/10)", but it holds the points the
 // rewards panel shows (read live: 1010, the panel's "10.100").
 constexpr int kDataGreetStatus = 34, kDataNpcType = 155, kDataAspirationScore = 160, kDataRewardPoints = 161;
+// 20 body temperature (Seasons; the Lua table's old name "xxxi: Style ( Hot Date )"), -100 frozen
+// to 100 heatstroke: the social worker controller (objects group 0x7f029114, BHAV 0x1002) warns
+// of a child above BCON 0x1001[8] = 86 or below [10] = -86; the temperature object (0x7fbe21f6,
+// "Process - Update Warmth" 0x1014) has "Tuning - Temperature Thresholds" BCON 0x101e = 84, 29,
+// 0, -29, -84, "Distress Levels" 0x101a = 90, -90, and fails at 100 (pass out) / -100 (freeze),
+// BCONs 0x100b / 0x100d. Static analysis 2026-12-05, not yet read live.
+constexpr int kDataBodyTemperature = 20;
+constexpr int kTemperatureHot = 29, kTemperatureVeryHot = 84;
 }  // namespace person
 
 // Each Sim's wants and fears (cTSWantSimulator, cTSGlobals slot 4 = +0x24): slot 21 (0xa048dcb0)

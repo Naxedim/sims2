@@ -221,6 +221,17 @@ subclass used for labels showing a value (tooltip names it).
   leaving, goodbye/shoo), 155 NPC type, 160 aspiration score (-100..100, the live panel's
   "aspiration bar" gradient, read -44 = 28%), 161 named "Reward Points Spent (/10)" but the points
   the rewards panel shows (1010 = "10.100"), 162 raw score /10.
+- Body temperature (Seasons, static analysis 2026-12-05, not yet read live): person data 20 (the
+  Lua table's stale name "xxxi: Style ( Hot Date )"), -100 frozen to 100 heatstroke. The social
+  worker controller (objects group 0x7f029114, BHAV 0x1002 "Function - Update": stack object's
+  person data 20 against its BCON 0x1001 "Tuning" [8] 86, [9] 100, [10] -86, [11] -100) warns of a
+  child too hot or too cold (attributes 6 / 7). The temperature object (group 0x7fbe21f6,
+  "Process - Update Warmth" 0x1014) has BCON 0x101e "Tuning - Temperature Thresholds" 84, 29, 0,
+  -29, -84, 0x101a "Distress Levels" 90, -90, 0x100b / 0x100d the failures (pass out at 100, freeze
+  at -100). The data owner 0x13 of an expression is the stack object's person data, 0x1a a
+  constant (data bit 0x4000 global, else BCON 0x1000 + data >> 7 of the object, index data & 0x7f).
+  There is no temperature meter in the UI; the outdoor temperature is Lua's WeatherInfo
+  getTemperature (0xa0568ab0).
 - NPC types: the global BCON 0x132 "NPC Types" (77 entries, index -> type); behaviors compare
   person data 155 with constant data `0x4000 | 0x32 << 7 | index` (no labels shipped). Confirmed by
   the debug NPC generator (group 0x7fb55274: BCON 0x1002 "Create - NPC Type" 19, 16, 11, 4, 31, 9,
@@ -433,6 +444,21 @@ lot loaded holds 0 in its own +0x2f4 (its parts point at it) until the lot loads
 - Text fields show their prompt as their text ("Ponle un nombre"); the first key replaces it.
 - Turn-ons (Nightlife): three unnamed slot buttons under the texts "Me pone" / "Me corta"; each opens
   a modal list ("Haz una selección") of traits.
+- Turn-on slots (static analysis 2026-12-05): each slot window (0x8001, 0x9001 turn-ons, 0xa001
+  the turn-off; the same ids in the growing-up dialog 0xcc16a49e and the ReNuYuSenso dialog
+  0xcafe0045) has the proc `cTSWinProcTurnOnOffThumbnail` (+0x18 the slot, +0x1c its button,
+  +0x20 / +0x24 the icon). Its SetItem (0xa06dd042) puts the trait's name in the button's tooltip
+  (slot 0x8c). The Sim panel's Chemistry page (UI 0x49064820 "chemistry sub") has three cells
+  0x1001 + i (`cTSWinProcChemistryThumbnail`, +0xc the cell, +0x10 the button 5 with the tooltip,
+  +0x14 the icon 6; SetItem 0xa0789a85 hides an empty cell): 0x1001 and 0x1002 on a green
+  background under "My Turn-Ons", 0x1003 on a red one under "My Turn-Off". The mod takes the
+  heading above whose middle is nearest the cell's.
+- Pets' personality on the Petology page (UI 0xfeed2008 "simstat sub", `cTSWinProcPanelTraits`,
+  also the adoption dialog 0xfeed8005): five rows 0x1000-0x1004, each a GZWinGen with BMPs 1, 2, 3
+  (marks) between two `cTSWinTextLabel` trait names (Genio / Bobo, Hiperactivo / Perezoso...).
+  0xa07c6c61 (and 0xa07c6bb6 for the dialog) reads the pet's person data 199 bitfield: for pair i
+  it shows mark 1 when bit 2i is set (the left trait), 3 when bit 2i+1 is set (the right one),
+  2 for neither (between). The zodiac button 0x1007 carries the star sign in its tooltip.
 
 ## List boxes
 

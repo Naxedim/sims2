@@ -69,7 +69,7 @@ Familie creëren, Sim creëren en Huisdier creëren zijn groepen zoals elk scher
 - Typ de familienaam en de namen van elke Sim in hun tekstvelden.
 - Leeftijd, geslacht, huid, lichaam en de rasters van hoofden, kapsels en kleding ("3 van 6"; huisdierrassen bij naam).
 - **Persoonlijkheid**: pijl links en pijl rechts geven of nemen een punt van elk paar eigenschappen ("6 van 10, nog 4 punten").
-- Wens, sterrenbeeld en chemiefactoren zijn knoppen.
+- Wens, sterrenbeeld en chemiefactoren zijn knoppen. Elk vak zegt of het een aantrekkingsfactor of de afknapper is, dan de eigenschap erin, of "leeg".
 - **De stamboom** (Familierelaties): Enter op een Sim pakt hem op, Enter op een andere Sim verbindt ze (het spel vraagt dan hoe ze verwant zijn), Enter op dezelfde Sim legt hem weer neer.
 
 ## Het kavel: de modus Leven
@@ -88,6 +88,8 @@ Carrièrebeloningen noemen hun carrière en of de Sim ze heeft vrijgespeeld ("Oe
 
 De pagina Herinneringen zegt na de naam van elke herinnering of het een "goede herinnering" of een "slechte herinnering" is, wat het spel met een groene of rode achtergrond toont.
 
+De pagina Chemie (Nightlife) zegt elke eigenschap met haar kop: aantrekkingsfactor of afknapper. De pagina van een huisdier zegt elk paar eigenschappen zoals het dier het heeft: een van de twee, of "tussen" beide.
+
 De opties van het spel (de knop Opties op het bedieningspaneel) worden net zo gelezen: elke keuze noemt haar instelling ("Schaduwen: Hoog") en de schuifregelaars, zoals het volume van de muziek, veranderen met pijl links en pijl rechts ("Muziek, schuifregelaar, 35 van 100"). De nummers van een radiozender zijn een eigen groep; Enter zet een nummer aan of uit.
 
 De baanpagina noemt de werktijden van de Sim; Enter daarop voegt toe wanneer de carpool komt. Om een baan op te zeggen, bel je via de telefoon naar je werk. Elke vaardigheid zegt haar niveau en, als de volgende promotie meer vraagt, hoeveel: "Koken, 2 van 10, de volgende promotie vraagt 4".
@@ -97,7 +99,7 @@ De baanpagina noemt de werktijden van de Sim; Enter daarop voegt toe wanneer de 
 | Toets | Wat hij doet |
 |---|---|
 | Ctrl+1 tot Ctrl+9 | De eerste tot negende Sim van het gezin selecteren. |
-| Ctrl+E | De gekozen Sim in één regel: waar, wat hij doet, dringende behoeften. |
+| Ctrl+E | De gekozen Sim in één regel: waar, wat hij doet, dringende behoeften. Ook of hij het te koud of te warm heeft. |
 | Ctrl+Shift+E | Hoe een Sim eruitziet: leeftijd, haar, huid, ogen, bril, lichaam en kleding, in de woorden van het spel. De Sim met focus tussen de dingen van het kavel, anders de geselecteerde. De details van een Sim (Ctrl+Pijl omhoog erop) zeggen het ook. |
 | Ctrl+Shift+A | Wat het lichaam van een Sim nu doet, beschreven aan de hand van de animaties die het spel afspeelt: het wachten, de reacties en de manieren waarop ze iets doen die de charme van het spel zijn. De Sim met focus tussen de dingen van het perceel, anders de gekozen Sim. |
 | Ctrl+T | Zegt elk nieuw uur van de klok ("het is 14:00"), of stopt. Handig op de hoogste snelheid. |
@@ -164,6 +166,7 @@ Het spel laat veel dingen alleen als plaatjes zien. De mod zegt ze wanneer ze ge
 - **Routes**: "Carlos kan er niet komen".
 - **Bezoekers aan de deur**: "Elvira staat aan de deur en wacht om begroet te worden"; begroet haar (haar interactiemenu) om haar binnen te laten.
 - **Verlangens en angsten**: "Carlos vervulde een verlangen: Zwemmen, 500 wenspunten", "Carlos: een angst kwam uit: ...".
+- **Kou en hitte** (Seizoenen): "Carlos heeft het koud", "Carlos bevriest bijna: warm aankleden of naar binnen brengen", "Carlos heeft het warm", "Carlos raakt oververhit", en wanneer het over is. Zienden zien de Sim rillen of zweten.
 - **Acties** van het gezin, **behoeften** die laag worden, **bezoekers**, en geld dat betaald of ontvangen wordt. Als een actie wordt onderbroken en in de wachtrij wacht, wordt dat gezegd: "Carlos stopte met Zitten voor Paniek; het wacht in de wachtrij".
 - **Meubels die het kavel verlaten** (een inbreker, de deurwaarder), met hun waarde.
 

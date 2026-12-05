@@ -69,7 +69,7 @@ Crea una famiglia, Crea un Sim e Crea un animale sono gruppi come qualsiasi sche
 - Scrivi il cognome della famiglia e i nomi di ogni Sim nei loro campi di testo.
 - Età, sesso, carnagione, corporatura e le griglie di teste, acconciature e vestiti ("3 di 6"; le razze degli animali per nome).
 - **Personalità**: freccia sinistra e freccia destra aggiungono o tolgono un punto a ogni coppia di tratti ("6 di 10, 4 punti rimasti").
-- L'aspirazione, il segno zodiacale e le attrazioni sono pulsanti.
+- L'aspirazione, il segno zodiacale e le attrazioni sono pulsanti. Ogni casella dice se è un'attrazione o la repulsione, poi il tratto che contiene, o "vuoto".
 - **L'albero genealogico** (Relazioni familiari): Invio su un Sim lo prende, Invio su un altro Sim li unisce (il gioco chiede poi che parentela hanno), Invio sullo stesso Sim lo posa.
 
 ## Il lotto: la modalità Vivi
@@ -88,6 +88,8 @@ Le ricompense di carriera dicono la loro carriera e se il Sim le ha sbloccate ("
 
 La pagina Ricordi dice dopo il nome di ogni ricordo se è un "bel ricordo" o un "brutto ricordo", che il gioco mostra con uno sfondo verde o rosso.
 
+La pagina Chimica (Nightlife) dice ogni tratto con il suo titolo: attrazione o repulsione. La pagina di un animale dice ogni coppia di tratti come l'animale ce l'ha: uno dei due, o "tra" i due.
+
 Le opzioni del gioco (il pulsante Opzioni del pannello di controllo) si leggono allo stesso modo: ogni scelta dice la sua impostazione («Ombre: Alto») e i cursori, come il volume della musica, cambiano con freccia sinistra e freccia destra («Musica, cursore, 35 su 100»). I brani di una stazione radio sono un gruppo a parte; Invio attiva o disattiva un brano.
 
 La pagina del lavoro dice gli orari del Sim; Invio su di essi aggiunge quando arriva l'auto di servizio. Per lasciare un lavoro, chiama il lavoro al telefono. Ogni abilità dice il suo livello e, quando la prossima promozione chiede di più, quanto: «Cucina, 2 su 10, la prossima promozione chiede 4».
@@ -97,7 +99,7 @@ La pagina del lavoro dice gli orari del Sim; Invio su di essi aggiunge quando ar
 | Tasto | Cosa fa |
 |---|---|
 | Da Control+1 a Control+9 | Seleziona dal primo al nono Sim della famiglia. |
-| Control+E | Il Sim selezionato in una frase: dove si trova, cosa sta facendo, bisogni urgenti. |
+| Control+E | Il Sim selezionato in una frase: dove si trova, cosa sta facendo, bisogni urgenti. Anche se ha troppo freddo o troppo caldo. |
 | Control+Maiusc+E | Com'è fatto un Sim: età, capelli, pelle, occhi, occhiali, corpo e abito, con le parole del gioco. Il Sim selezionato tra le cose del lotto, altrimenti quello attivo. Anche i dettagli di un Sim (Control+Freccia su su di lui) lo dicono. |
 | Control+Maiusc+A | Cosa sta facendo ora il corpo di un Sim, descritto dalle animazioni che il gioco gli fa eseguire: le pause, le reazioni e i modi di fare le cose che danno fascino al gioco. Il Sim selezionato tra le cose del lotto, altrimenti quello attivo. |
 | Control+T | Annuncia ogni nuova ora dell'orologio («sono le 14:00»), o smette. Utile alla velocità massima. |
@@ -164,6 +166,7 @@ Il gioco mostra molte cose solo con immagini. La mod le dice quando accadono e l
 - **I percorsi**: "Carlos non riesce ad arrivarci".
 - **I visitatori alla porta**: "Elvira è alla porta e aspetta di essere salutata"; salutala (il suo menu delle interazioni) per farla entrare.
 - **Desideri e timori**: "Carlos ha esaudito un desiderio: Andare a nuotare, 500 punti di aspirazione", "Carlos: un timore si è avverato: ...".
+- **Freddo e caldo** (Quattro stagioni): "Carlos ha freddo", "Carlos sta congelando: scaldalo o portalo dentro", "Carlos ha caldo", "Carlos si sta surriscaldando", e quando passa. Chi vede lo schermo vede il Sim tremare o sudare.
 - **Le azioni** della famiglia, **i bisogni** che calano, **i visitatori**, e il denaro pagato o ricevuto. Quando un'azione viene interrotta e aspetta in coda, viene detto: «Carlos ha interrotto Sedersi per Panico; aspetta in coda».
 - **I mobili che lasciano il lotto** (un ladro, l'ufficiale giudiziario), con il loro valore.
 

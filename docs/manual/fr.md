@@ -69,7 +69,7 @@ Créer une famille, Créer un Sim et Créer un animal sont des groupes comme n'i
 - Tapez le nom de la famille et les noms de chaque Sim dans leurs champs de texte.
 - Âge, sexe, peau, corps et les grilles de têtes, coiffures et vêtements (« 3 sur 6 » ; les races des animaux par leur nom).
 - **Personnalité** : flèche gauche et flèche droite ajoutent ou retirent un point à chaque paire de traits (« 6 sur 10, 4 points restants »).
-- L'aspiration, le signe astrologique et les attirances sont des boutons.
+- L'aspiration, le signe astrologique et les attirances sont des boutons. Chaque case dit si c'est une attirance ou la répulsion, puis le trait qu'elle contient, ou « vide ».
 - **L'arbre généalogique** (Relations familiales) : Entrée sur un Sim le prend, Entrée sur un autre Sim les relie (le jeu demande alors quel lien les unit), Entrée sur le même Sim le repose.
 
 ## Le terrain : le mode Vie
@@ -88,6 +88,8 @@ Les récompenses de carrière disent leur carrière et si le Sim les a débloqu�
 
 La page Souvenirs dit après le nom de chaque souvenir s'il s'agit d'un « bon souvenir » ou d'un « mauvais souvenir », ce que le jeu montre par un fond vert ou rouge.
 
+La page Chimie (Nightlife) dit chaque trait avec son titre : attirance ou répulsion. La page d'un animal dit chaque paire de traits comme l'animal l'a : l'un des deux, ou « entre » les deux.
+
 Les options du jeu (le bouton Options du panneau de contrôle) se lisent de la même façon : chaque choix dit son réglage (« Ombres : Elevé(e) ») et les glissières, comme le volume de la musique, changent avec flèche gauche et flèche droite (« Musique, glissière, 35 sur 100 »). Les morceaux d'une station de radio forment un groupe à part ; Entrée active ou désactive un morceau.
 
 La page de l'emploi indique les horaires du Sim ; Entrée dessus ajoute l'heure du covoiturage. Pour quitter un emploi, appelez le travail au téléphone. Chaque compétence dit son niveau et, quand la prochaine promotion demande davantage, combien : « Cuisine, 2 sur 10, la prochaine promotion demande 4 ».
@@ -97,7 +99,7 @@ La page de l'emploi indique les horaires du Sim ; Entrée dessus ajoute l'heure 
 | Touche | Ce qu'elle fait |
 |---|---|
 | Contrôle+1 à Contrôle+9 | Sélectionne le premier au neuvième Sim de la famille. |
-| Contrôle+E | Le Sim sélectionné en une phrase : où il est, ce qu'il fait, besoins urgents. |
+| Contrôle+E | Le Sim sélectionné en une phrase : où il est, ce qu'il fait, besoins urgents. Aussi s'il a trop froid ou trop chaud. |
 | Contrôle+Maj+E | À quoi ressemble un Sim : âge, cheveux, peau, yeux, lunettes, corps et tenue, avec les mots du jeu. Le Sim sélectionné parmi les choses du terrain, sinon le Sim actif. Les détails d'un Sim (Contrôle+Flèche haut dessus) le disent aussi. |
 | Contrôle+Maj+A | Ce que fait maintenant le corps d'un Sim, décrit d'après les animations que le jeu lui fait jouer : les attentes, les réactions et les façons de faire qui font le charme du jeu. Le Sim sélectionné parmi les choses du terrain, sinon le Sim actif. |
 | Contrôle+T | Annonce chaque nouvelle heure de l'horloge (« il est 14:00 »), ou arrête. Utile à la vitesse maximale. |
@@ -164,6 +166,7 @@ Le jeu montre beaucoup de choses seulement en images. Le mod les dit quand elles
 - **Les trajets** : « Carlos ne peut pas y aller ».
 - **Les visiteurs à la porte** : « Elvira est à la porte et attend qu'on l'accueille » ; saluez-la (son menu d'interactions) pour la faire entrer.
 - **Désirs et craintes** : « Carlos a réalisé un désir : Aller nager, 500 points d'aspiration », « Carlos : une crainte s'est réalisée : ... ».
+- **Le froid et la chaleur** (Au fil des saisons) : « Carlos a froid », « Carlos est en train de geler : réchauffez-le ou faites-le rentrer », « Carlos a chaud », « Carlos est en surchauffe », et quand cela passe. Les joueurs voyants voient le Sim grelotter ou transpirer.
 - **Les actions** de la famille, **les besoins** qui baissent, **les visiteurs**, et l'argent payé ou reçu. Quand une action est interrompue et attend dans la file, c'est dit : « Carlos a arrêté S'asseoir pour Panique ; elle attend dans la file ».
 - **Les meubles qui quittent le terrain** (un cambrioleur, l'huissier), avec leur valeur.
 

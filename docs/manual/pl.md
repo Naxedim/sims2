@@ -97,7 +97,7 @@ Stwórz rodzinę, Stwórz Sima i Stwórz zwierzę to grupy jak każdy ekran:
   nazwie).
 - **Osobowość**: strzałki w lewo i w prawo dodają lub odejmują punkt w każdej parze cech ("6 z
   10, pozostało punktów: 4").
-- Aspiracja, znak zodiaku i rzeczy, które Sima pociągają, to przyciski.
+- Aspiracja, znak zodiaku i rzeczy, które Sima pociągają, to przyciski. Każde pole mówi, czy to coś, co Sima pociąga, czy odpycha, a potem cechę w nim albo „puste”.
 - **Drzewo genealogiczne** (Relacje rodzinne): Enter na Simie podnosi go, Enter na innym Simie
   łączy ich (gra pyta wtedy, jak są spokrewnieni), Enter na tym samym Simie odkłada go.
 
@@ -119,6 +119,8 @@ Nagrody za karierę mówią, do jakiej kariery należą i czy Sim je odblokował
 
 Strona Wspomnienia mówi po nazwie każdego wspomnienia, czy to „dobre wspomnienie”, czy „złe wspomnienie”, co gra pokazuje zielonym lub czerwonym tłem.
 
+Strona Chemia (Nocne życie) mówi każdą cechę z jej nagłówkiem: co pociąga albo co odpycha. Strona zwierzaka mówi każdą parę cech tak, jak ma ją zwierzak: jedną z dwóch albo „między” nimi.
+
 Opcje gry (przycisk Opcje w panelu sterowania) są czytane tak samo: każdy wybór mówi swoje ustawienie („Cienie: Wysokie”), a suwaki, takie jak głośność muzyki, zmienia się strzałkami w lewo i w prawo („Muzyka, suwak, 35 z 100”). Utwory stacji radiowej są osobną grupą; Enter włącza lub wyłącza utwór.
 
 Strona pracy podaje godziny pracy Sima; Enter na nich dodaje, kiedy przyjeżdża wspólny transport. Aby rzucić pracę, zadzwoń do pracy przez telefon. Każda umiejętność mówi swój poziom i, gdy następny awans wymaga więcej, ile: „Gotowanie, 2 z 10, następny awans wymaga 4”.
@@ -128,7 +130,7 @@ Strona pracy podaje godziny pracy Sima; Enter na nich dodaje, kiedy przyjeżdża
 | Klawisz | Co robi |
 |---|---|
 | Control+1 do Control+9 | Wybiera od pierwszego do dziewiątego Sima z rodziny. |
-| Control+E | Wybrany Sim w jednym zdaniu: gdzie jest, co robi, pilne potrzeby. |
+| Control+E | Wybrany Sim w jednym zdaniu: gdzie jest, co robi, pilne potrzeby. Także to, czy jest mu za zimno albo za gorąco. |
 | Control+Shift+E | Jak wygląda Sim: wiek, włosy, skóra, oczy, okulary, ciało i strój, słowami gry. Sim w fokusie wśród rzeczy parceli, w przeciwnym razie wybrany. Szczegóły Sima (Control+Strzałka w górę na nim) też to mówią. |
 | Control+Shift+A | Co robi teraz ciało Sima, opisane na podstawie animacji, które odtwarza gra: ruchy w bezczynności, reakcje i sposoby robienia rzeczy, które dają grze urok. Sim w fokusie wśród rzeczy parceli, w przeciwnym razie wybrany. |
 | Control+T | Mówi każdą nową godzinę zegara („jest 14:00”) albo przestaje. Przydatne przy największej prędkości. |
@@ -208,6 +210,7 @@ zdarzeń:
 - **Trasy**: "Carlos nie może tam dojść".
 - **Goście przy drzwiach**: „Elvira stoi przy drzwiach i czeka na powitanie”; przywitaj ją (jej menu działań), aby ją wpuścić.
 - **Pragnienia i lęki**: „Carlos spełnił pragnienie: Idź popływać, 500 punktów aspiracji”, „Carlos: spełnił się lęk: ...”.
+- **Zimno i upał** (Cztery pory roku): „Carlos marznie”, „Carlos zamarza: ogrzej albo zabierz do środka”, „Carlosowi jest gorąco”, „Carlos się przegrzewa”, i kiedy to mija. Widzący gracze widzą, jak Sim drży albo się poci.
 - **Działania** rodziny, spadające **potrzeby**, **goście** oraz zapłacone lub otrzymane pieniądze. Gdy czynność zostaje przerwana i czeka w kolejce, jest to mówione: „Carlos przerwał Usiądź dla Panika; czeka w kolejce”.
 - **Meble znikające z parceli** (włamywacz, komornik), z ich wartością.
 

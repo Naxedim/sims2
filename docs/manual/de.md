@@ -69,7 +69,7 @@ Um eine Familie einziehen zu lassen, wähle die Familie im Familienbehälter (de
 - Tippe den Familiennamen und die Namen jedes Sims in ihre Textfelder.
 - Alter, Geschlecht, Haut, Körper und die Raster der Köpfe, Frisuren und Kleidung („3 von 6“; Haustierrassen mit Namen).
 - **Persönlichkeit**: Pfeil nach links und Pfeil nach rechts geben jedem Merkmalspaar einen Punkt oder nehmen ihn weg („6 von 10, 4 Punkte übrig“).
-- Laufbahn, Sternzeichen und Antörner sind Schalter.
+- Laufbahn, Sternzeichen und Antörner sind Schalter. Jedes Feld sagt, ob es ein Antörner oder der Abtörner ist, dann die Eigenschaft darin oder „leer“.
 - **Der Stammbaum** (Familienbeziehungen): Eingabe auf einem Sim nimmt ihn auf, Eingabe auf einem anderen Sim verbindet sie (das Spiel fragt dann, wie sie verwandt sind), Eingabe auf demselben Sim legt ihn wieder ab.
 
 ## Das Grundstück: der Live-Modus
@@ -88,6 +88,8 @@ Karrierebelohnungen nennen ihre Karriere und ob der Sim sie freigeschaltet hat (
 
 Die Seite Erinnerungen sagt nach dem Namen jeder Erinnerung, ob es eine „gute Erinnerung“ oder eine „schlechte Erinnerung“ ist, was das Spiel mit einem grünen oder roten Hintergrund zeigt.
 
+Die Seite Chemie (Nightlife) sagt jede Eigenschaft mit ihrer Überschrift: Antörner oder Abtörner. Die Seite eines Haustiers sagt jedes Eigenschaftspaar so, wie das Tier es hat: eine der beiden oder „zwischen“ ihnen.
+
 Die Optionen des Spiels (der Schalter Optionen in der Steuerleiste) werden genauso gelesen: jede Auswahl sagt ihre Einstellung („Schatten: Hoch“), und die Schieberegler, etwa die Lautstärke der Musik, ändern sich mit Pfeil nach links und Pfeil nach rechts („Musik, Schieberegler, 35 von 100“). Die Lieder eines Radiosenders sind eine eigene Gruppe; die Eingabetaste schaltet ein Lied ein oder aus.
 
 Die Seite zum Job nennt die Arbeitszeiten des Sims; die Eingabetaste darauf ergänzt, wann die Fahrgemeinschaft kommt. Um einen Job zu kündigen, ruf per Telefon bei der Arbeit an. Jede Fähigkeit sagt ihre Stufe und, wenn die nächste Beförderung mehr verlangt, wie viel: „Kochen, 2 von 10, die nächste Beförderung verlangt 4“.
@@ -97,7 +99,7 @@ Die Seite zum Job nennt die Arbeitszeiten des Sims; die Eingabetaste darauf erg�
 | Taste | Was sie tut |
 |---|---|
 | Strg+1 bis Strg+9 | Wählt den ersten bis neunten Sim der Familie aus. |
-| Strg+E | Der ausgewählte Sim in einer Zeile: wo er ist, was er tut, dringende Bedürfnisse. |
+| Strg+E | Der ausgewählte Sim in einer Zeile: wo er ist, was er tut, dringende Bedürfnisse. Auch, ob er friert oder überhitzt. |
 | Strg+Umschalt+E | Wie ein Sim aussieht: Alter, Haare, Haut, Augen, Brille, Körper und Kleidung, mit den Worten des Spiels. Der fokussierte Sim unter den Dingen des Grundstücks, sonst der ausgewählte. Die Details eines Sims (Strg+Pfeil nach oben darauf) sagen es auch. |
 | Strg+Umschalt+A | Was der Körper eines Sims gerade tut, beschrieben nach den Animationen, die das Spiel abspielt: die Leerlaufbewegungen, Reaktionen und Arten, Dinge zu tun, die den Reiz des Spiels ausmachen. Der fokussierte Sim unter den Dingen des Grundstücks, sonst der ausgewählte. |
 | Strg+T | Sagt jede neue Stunde der Uhr an („es ist 14:00“), oder hört damit auf. Nützlich bei höchster Geschwindigkeit. |
@@ -164,6 +166,7 @@ Das Spiel zeigt vieles nur als Bild. Der Mod sagt es, wenn es passiert, und beh�
 - **Wege**: „Carlos kommt nicht hin“.
 - **Besucher an der Tür**: „Elvira ist an der Tür und wartet darauf, begrüßt zu werden“; begrüße sie (ihr Interaktionsmenü), um sie hereinzulassen.
 - **Wünsche und Ängste**: „Carlos hat einen Wunsch erfüllt: Schwimmen gehen, 500 Laufbahnpunkte“, „Carlos: eine Angst ist eingetreten: ...“.
+- **Kälte und Hitze** (Jahreszeiten): „Carlos friert“, „Carlos erfriert gleich: warm anziehen oder ins Haus bringen“, „Carlos ist heiß“, „Carlos überhitzt“, und wenn es vorbei ist. Sehende sehen den Sim zittern oder schwitzen.
 - **Aktionen** der Familie, **Bedürfnisse**, die niedrig werden, **Besucher** und gezahltes oder erhaltenes Geld. Wird eine Aktion unterbrochen und wartet in der Warteschlange, wird das gesagt: „Carlos hat Hinsetzen für Panik unterbrochen; es wartet in der Warteschlange“.
 - **Möbel, die das Grundstück verlassen** (ein Einbrecher, der Gerichtsvollzieher), mit ihrem Wert.
 

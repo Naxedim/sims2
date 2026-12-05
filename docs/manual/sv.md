@@ -69,7 +69,7 @@ Skapa en familj, Skapa en sim och Skapa ett husdjur är grupper som vilken skär
 - Skriv familjenamnet och varje sims namn i deras textfält.
 - Ålder, kön, hy, kropp och rutnäten med huvuden, frisyrer och kläder ("3 av 6"; husdjursraser med namn).
 - **Personlighet**: Pil vänster och Pil höger lägger till eller tar bort ett poäng från varje par av egenskaper ("6 av 10, 4 poäng kvar").
-- Ambition, stjärntecken och preferenser är knappar.
+- Ambition, stjärntecken och preferenser är knappar. Varje ruta säger om den är en preferens eller det som stöter bort, sedan egenskapen i den, eller "tomt".
 - **Släktträdet** (Familjerelationer): Enter på en sim plockar upp den, Enter på en annan sim förenar dem (spelet frågar sedan hur de är släkt), Enter på samma sim lägger ner den igen.
 
 ## Tomten: Boendeläge
@@ -88,6 +88,8 @@ Karriärbelöningar säger sin karriär och om simmen har låst upp dem ("Kirurg
 
 Sidan Minnen säger efter varje minnes namn om det är ett "gott minne" eller ett "dåligt minne", vilket spelet visar med en grön eller röd bakgrund.
 
+Sidan Kemi (Nattliv) säger varje egenskap med sin rubrik: preferens eller det som stöter bort. Ett husdjurs sida säger varje par egenskaper så som djuret har det: den ena av de två, eller "mellan" dem.
+
 Spelets alternativ (knappen Alternativ på kontrollpanelen) läses på samma sätt: varje val säger sin inställning ("Skuggor: Hög") och skjutreglagen, som musikens volym, ändras med Pil vänster och Pil höger ("Musik, skjutreglage, 35 av 100"). En radiostations låtar är en egen grupp; Enter slår på eller av en låt.
 
 Jobbsidan säger simmens arbetstider; Enter på dem lägger till när samåkningen kommer. För att säga upp ett jobb, ring till jobbet på telefonen. Varje färdighet säger sin nivå och, när nästa befordran kräver mer, hur mycket: "Matlagning, 2 av 10, nästa befordran kräver 4".
@@ -97,7 +99,7 @@ Jobbsidan säger simmens arbetstider; Enter på dem lägger till när samåkning
 | Tangent | Vad den gör |
 |---|---|
 | Ctrl+1 till Ctrl+9 | Väljer familjens första till nionde sim. |
-| Ctrl+E | Den valda simmen på en rad: var, vad den gör, akuta behov. |
+| Ctrl+E | Den valda simmen på en rad: var, vad den gör, akuta behov. Även om simmen fryser eller är för varm. |
 | Ctrl+Skift+E | Hur en Sim ser ut: ålder, hår, hud, ögon, glasögon, kropp och kläder, med spelets ord. Den Sim som har fokus bland tomtens saker, annars den valda. En Sims detaljer (Ctrl+Pil upp på den) säger det också. |
 | Ctrl+Skift+A | Vad en Sims kropp gör nu, beskrivet utifrån de animationer spelet spelar upp: vilorörelser, reaktioner och sätt att göra saker som ger spelet dess charm. Den Sim som har fokus bland tomtens saker, annars den valda. |
 | Ctrl+T | Säger varje ny timme på klockan ("klockan är 14:00"), eller slutar. Användbart på högsta hastighet. |
@@ -164,6 +166,7 @@ Spelet visar många saker bara som bilder. Modden säger dem när de händer och
 - **Vägar**: "Carlos kan inte ta sig dit".
 - **Besökare vid dörren**: "Elvira står vid dörren och väntar på att bli hälsad på"; hälsa på henne (hennes interaktionsmeny) för att släppa in henne.
 - **Önskningar och farhågor**: "Carlos uppfyllde en önskan: Ta en simtur, 500 ambitionspoäng", "Carlos: en farhåga besannades: ...".
+- **Kyla och värme** (Årstider): "Carlos fryser", "Carlos håller på att frysa: värm upp eller ta in", "Carlos är varm", "Carlos överhettas", och när det går över. Seende spelare ser simmen huttra eller svettas.
 - Familjens **handlingar**, **behov** som blir låga, **besökare** och pengar som betalas eller tas emot. När en handling avbryts och väntar i kön sägs det: "Carlos slutade Sätta sig för Panik; den väntar i kön".
 - **Möbler som lämnar tomten** (en inbrottstjuv, utmätningsmannen), med sitt värde.
 

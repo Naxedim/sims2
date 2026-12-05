@@ -69,7 +69,7 @@ Crear una familia, Crear un Sim y Crear una mascota son grupos como cualquier pa
 - Escribe el apellido de la familia y los nombres de cada Sim en sus campos de texto.
 - Edad, sexo, piel, cuerpo y las cuadrículas de cabezas, peinados y ropa («3 de 6»; las razas de las mascotas, por su nombre).
 - **Personalidad**: Izquierda y Derecha añaden o quitan un punto a cada par de rasgos («6 de 10, quedan 4 puntos»).
-- La aspiración, el signo del zodiaco y lo que le atrae son botones.
+- La aspiración, el signo del zodiaco y lo que le atrae son botones. Cada casilla dice si es de lo que le pone o de lo que le corta, y luego el rasgo que tiene, o "vacío".
 - **El árbol familiar** (Relaciones de familia): Intro sobre un Sim lo selecciona, Intro sobre otro Sim los une (el juego pregunta entonces qué relación tienen), Intro sobre el mismo Sim lo suelta.
 
 ## El solar: el modo Vivir
@@ -88,6 +88,8 @@ Las recompensas de profesión dicen su profesión y si el Sim ya las desbloqueó
 
 La página Recuerdos dice tras el nombre de cada recuerdo si es un "buen recuerdo" o un "mal recuerdo", lo que el juego muestra con un fondo verde o rojo.
 
+La página Química (Noctámbulos) dice cada rasgo con su título: lo que le pone o lo que le corta. La página de una mascota dice cada par de rasgos como lo tiene la mascota: uno de los dos, o "entre" ambos.
+
 Las opciones del juego (el botón Opciones del panel de control) se leen igual: cada opción dice su valor («Sombras: Alto») y los controles deslizantes, como el volumen de la música, cambian con Izquierda y Derecha («Música, control deslizante, 35 de 100»). Las canciones de una emisora de radio son un grupo aparte; Intro activa o desactiva una canción.
 
 La página del empleo dice el horario del Sim; Intro sobre él añade cuándo llega el coche compartido. Para dejar un empleo, llama al trabajo por teléfono. Cada habilidad dice su nivel y, cuando el próximo ascenso pide más, cuánto: «Cocina, 2 de 10, el próximo ascenso pide 4».
@@ -97,7 +99,7 @@ La página del empleo dice el horario del Sim; Intro sobre él añade cuándo ll
 | Tecla | Qué hace |
 |---|---|
 | Control+1 a Control+9 | Selecciona del primer al noveno Sim de la familia. |
-| Control+E | El Sim seleccionado en una frase: dónde está, qué está haciendo, necesidades urgentes. |
+| Control+E | El Sim seleccionado en una frase: dónde está, qué está haciendo, necesidades urgentes. Si tiene frío o calor de más, también. |
 | Control+Mayúsculas+E | Cómo es un Sim: edad, pelo, piel, ojos, gafas, cuerpo y ropa, con las palabras del juego. El Sim enfocado entre las cosas del solar, si no, el seleccionado. Los detalles de un Sim (Control+Flecha arriba sobre él) también lo dicen. |
 | Control+Mayúsculas+A | Qué hace ahora el cuerpo de un Sim, descrito a partir de las animaciones que el juego le pone: los gestos de espera, las reacciones y las maneras de hacer las cosas que dan su encanto al juego. El Sim enfocado entre las cosas del solar, si no, el seleccionado. |
 | Control+T | Dice cada hora nueva del reloj («son las 14:00»), o deja de hacerlo. Útil a la velocidad máxima. |
@@ -164,6 +166,7 @@ El juego muestra muchas cosas solo con imágenes. El mod las dice cuando pasan y
 - **Los caminos**: «Carlos no puede llegar».
 - **Las visitas en la puerta**: «Elvira está en la puerta esperando que lo saluden»; salúdala (su menú de interacciones) para dejarla entrar.
 - **Deseos y miedos**: «Carlos cumplió un deseo: Ir a nadar, 500 puntos de aspiración», «Carlos: se cumplió un miedo: ...».
+- **Frío y calor** (Cuatro Estaciones): "Carlos tiene frío", "Carlos se está congelando: abrígalo o llévalo dentro", "Carlos tiene calor", "Carlos se está asfixiando de calor", y cuando se le pasa. Quien ve la pantalla ve al Sim tiritar o sudar.
 - **Las acciones** de la familia, **las necesidades** que bajan, **las visitas** y el dinero pagado o recibido. Cuando una acción se interrumpe y espera en la cola, se dice: «Carlos dejó Sentarse por Pánico; espera en la cola».
 - **Los muebles que salen del solar** (un ladrón, el embargador), con su valor.
 

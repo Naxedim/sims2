@@ -94,7 +94,7 @@ Vytvořit rodinu, Vytvořit Sima a Vytvořit zvíře jsou skupiny jako kterákol
   názvu).
 - **Povaha**: šipky vlevo a vpravo přidají nebo uberou bod z každé dvojice vlastností ("6 z 10,
   zbývá bodů: 4").
-- Aspirace, znamení zvěrokruhu a to, co Sima přitahuje, jsou tlačítka.
+- Aspirace, znamení zvěrokruhu a to, co Sima přitahuje, jsou tlačítka. Každé políčko řekne, zda Sima přitahuje, nebo odpuzuje, a pak vlastnost, která v něm je, nebo „prázdné“.
 - **Rodokmen** (Rodinné vztahy): Enter na Simovi ho zvedne, Enter na jiném Simovi je propojí (hra
   se pak zeptá, jak jsou příbuzní), Enter na stejném Simovi ho pustí.
 
@@ -115,6 +115,8 @@ Odměny za kariéru říkají svou kariéru a zda je Sim odemkl („Chirurgická
 
 Stránka Vzpomínky po názvu každé vzpomínky řekne, zda je to „dobrá vzpomínka“, nebo „špatná vzpomínka“, což hra ukazuje zeleným nebo červeným pozadím.
 
+Stránka Chemie (Noční život) řekne každou vlastnost s nadpisem, pod kterým je: co Sima přitahuje, nebo co ho odpuzuje. Stránka mazlíčka řekne každou dvojici vlastností tak, jak ji mazlíček má: jednu ze dvou, nebo „mezi“ nimi.
+
 Možnosti hry (tlačítko Možnosti na ovládacím panelu) se čtou stejně: každá volba řekne své nastavení („Stíny: Vysoké“) a posuvníky, například hlasitost hudby, se mění šipkami vlevo a vpravo („Hudba, posuvník, 35 ze 100“). Skladby rozhlasové stanice jsou samostatná skupina; Enter skladbu zapne nebo vypne.
 
 Stránka zaměstnání říká pracovní dobu Simíka; Enter na ní přidá, kdy přijede společné auto. Chcete-li dát výpověď, zavolejte do práce telefonem. Každá dovednost řekne svou úroveň a, když další povýšení potřebuje víc, kolik: „Vaření, 2 z 10, další povýšení potřebuje 4“.
@@ -124,7 +126,7 @@ Stránka zaměstnání říká pracovní dobu Simíka; Enter na ní přidá, kdy
 | Klávesa | Co dělá |
 |---|---|
 | Control+1 až Control+9 | Vybere prvního až devátého Sima rodiny. |
-| Control+E | Vybraný Sim na jednom řádku: kde je, co dělá, naléhavé potřeby. |
+| Control+E | Vybraný Sim na jednom řádku: kde je, co dělá, naléhavé potřeby. Také příliš velkou zimu nebo horko. |
 | Control+Shift+E | Jak Sim vypadá: věk, vlasy, pleť, oči, brýle, postava a oblečení, slovy hry. Sim zaměřený mezi věcmi pozemku, jinak vybraný. Podrobnosti Sima (Control+Šipka nahoru na něm) to řeknou také. |
 | Control+Shift+A | Co teď dělá tělo simíka, popsané podle animací, které hra přehrává: pohyby v nečinnosti, reakce a způsoby, jak dělá věci, které dávají hře kouzlo. Sim zaměřený mezi věcmi pozemku, jinak vybraný. |
 | Control+T | Ohlásí každou novou hodinu na hodinách („je 14:00“), nebo přestane. Hodí se při nejvyšší rychlosti. |
@@ -201,6 +203,7 @@ Hra mnoho věcí ukazuje jen obrázky. Mod je říká, když se dějí, a uklád
 - **Cesty**: "Carlos se tam nedostane".
 - **Návštěvy u dveří**: „Elvira stojí u dveří a čeká na přivítání“; pozdravte ji (její nabídka interakcí), abyste ji pustili dovnitř.
 - **Přání a obavy**: „Carlos splnil přání: Jít si zaplavat, 500 aspiračních bodů“, „Carlos: obava se naplnila: ...“.
+- **Zima a horko** (Roční období): „Carlosovi je zima“, „Carlos mrzne: zahřejte ho nebo ho vezměte dovnitř“, „Carlosovi je horko“, „Carlos se přehřívá“ a kdy to přejde. Vidící hráči vidí, jak se Sim třese nebo potí.
 - **Akce** rodiny, klesající **potřeby**, **návštěvy** a zaplacené nebo přijaté peníze. Když se akce přeruší a čeká ve frontě, řekne se to: „Carlos přerušil Posadit se kvůli Panika; čeká to ve frontě“.
 - **Nábytek, který opouští pozemek** (zloděj, exekutor), s jeho hodnotou.
 

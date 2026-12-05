@@ -78,6 +78,11 @@ whole list); career rewards say their career (OBJD +0x6c, the JobData GUID) and 
 FreeTime's lifetime aspiration benefits named (`LtaCell` in `nav/collect.cpp`); the inventory page
 lists `game::SimInventory`, Enter takes an item out (`game::TakeFromInventory`, reward mode, then
 `placement::Begin`). Dev command `!wants` (each Sim's wants, fears and inventory).
+Since 2026-12-05 (a tester's messages; static analysis only, ROADMAP.md lists what to check):
+turn-on slots and the Chemistry page say turn-on or turn-off before the trait, a pet's Petology
+page says each trait pair as the pet has it (the names alone said "no disponible"), and the
+narrator and Ctrl+E say when a family Sim is cold, freezing, hot or overheating (Seasons' body
+temperature, person data 20, the game's thresholds 29 / 84).
 **`tools/game.py restore` can give the game the keyboard**: on 2026-11-10 the user's typing went
 into the game after it (opening video capture); restore only when the user is away from the keyboard.
 Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARGETS.md`; layouts:

@@ -135,6 +135,25 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
   Two other voice notes in the same batch were about another game (health crystals, a base, a
   battlefield): not this mod.
 
+- 2026-12-05, a tester's messages (Sims 2), all by static analysis (the game was not running; none
+  seen live yet, check each):
+  - Chemistry: in Create a Sim he could not be sure which slot took which trait, and the Sim
+    panel's Chemistry page named the traits without saying turn-on or turn-off. The game puts
+    the trait in the slot button's tooltip, so a filled slot read as the bare trait; each slot
+    now says the heading it sits under first ("Me pone: Gafas", "Me corta: vacío";
+    `TurnOnCell` in `nav/collect.cpp`, STRUCTS.md "Create a Sim").
+  - Pets' stats said "no disponible": a pet's Petology page shows its personality as a row of
+    three marks between two trait names (UI 0xfeed2008), and the names were read alone (dimmed
+    labels say "unavailable"). Each pair now says the pet's trait, or "entre Genio y Bobo"
+    (`PetTraitRow`, from the mark the game shows: STRUCTS.md "Pets"). He said "most of what
+    makes a Sim": check the pet's other pages too (career, learned behaviors, needs).
+  - Cold and heat (Seasons): he could not tell his Sim was cold; there is no meter, sighted
+    players see the Sim shiver. The body temperature is person data 20 (-100..100); the narrator
+    says when a family Sim gets cold, freezing, hot or overheating by the game's own thresholds
+    (29, 84) and when it passes, and Ctrl+E adds it (`WatchTemperature` in `nav/live.cpp`,
+    STRUCTS.md "People"). Check in a winter lot: the values, that the thresholds match the
+    shivering, pets' temperature.
+
 ## Next
 
 - Check in the game what the 2026-11-10 changes could not try (above). Placing: once, after six

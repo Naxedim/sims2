@@ -96,7 +96,7 @@ Luo perhe, Luo simi ja Luo lemmikki ovat ryhmiä kuten mikä tahansa näkymä:
   lemmikkien rodut nimeltä).
 - **Luonne**: nuoli vasemmalle ja nuoli oikealle lisäävät tai poistavat pisteen kustakin
   ominaisuusparista ("6, enintään 10, 4 pistettä jäljellä").
-- Tavoite, tähtimerkki ja viehätystekijät ovat painikkeita.
+- Tavoite, tähtimerkki ja viehätystekijät ovat painikkeita. Jokainen paikka kertoo, onko se viehätystekijä vai karkote, ja sitten siinä olevan piirteen tai "tyhjä".
 - **Sukupuu** (Perhesuhteet): Enter simin kohdalla nostaa sen, Enter toisen simin kohdalla
   yhdistää heidät (peli kysyy sitten, miten he ovat sukua), Enter saman simin kohdalla laskee sen
   alas.
@@ -118,6 +118,8 @@ Urapalkinnot kertovat uransa ja sen, onko simi avannut ne ("Kirurgin harjoitusnu
 
 Muistot-sivu kertoo jokaisen muiston nimen jälkeen, onko se "hyvä muisto" vai "huono muisto"; peli näyttää sen vihreällä tai punaisella taustalla.
 
+Kemia-sivu (Yöelämä) kertoo jokaisen piirteen otsikkonsa kanssa: viehätystekijä tai karkote. Lemmikin sivu kertoo jokaisen piirreparin niin kuin lemmikillä on: toisen niistä tai niiden "välillä".
+
 Pelin asetukset (ohjauspaneelin Asetukset-painike) luetaan samalla tavalla: jokainen valinta kertoo asetuksensa ("Varjot: Korkea"), ja liukusäätimet, kuten musiikin äänenvoimakkuus, muuttuvat nuolella vasemmalle ja nuolella oikealle ("Musiikki, liukusäädin, 35/100"). Radioaseman kappaleet ovat oma ryhmänsä; Enter kytkee kappaleen päälle tai pois.
 
 Työsivu kertoo simin työajat; Enter niiden kohdalla lisää, milloin kimppakyyti tulee. Irtisanoutuaksesi soita puhelimella töihin. Jokainen taito kertoo tasonsa ja, kun seuraava ylennys vaatii enemmän, kuinka paljon: "Ruoanlaitto, 2/10, seuraava ylennys vaatii 4".
@@ -127,7 +129,7 @@ Työsivu kertoo simin työajat; Enter niiden kohdalla lisää, milloin kimppakyy
 | Näppäin | Mitä se tekee |
 |---|---|
 | Control+1–Control+9 | Valitse perheen ensimmäinen–yhdeksäs simi. |
-| Control+E | Valittu simi yhdellä rivillä: missä se on, mitä se tekee, kiireelliset tarpeet. |
+| Control+E | Valittu simi yhdellä rivillä: missä se on, mitä se tekee, kiireelliset tarpeet. Myös liika kylmä tai kuuma. |
 | Control+Vaihto+E | Miltä Sim näyttää: ikä, hiukset, iho, silmät, silmälasit, vartalo ja vaatteet, pelin sanoin. Tontin asioista kohdistettu Sim, muuten valittu. Simin tiedot (Control+Nuoli ylös sen kohdalla) kertovat sen myös. |
 | Control+Vaihto+A | Mitä Simin keho tekee nyt, kuvattuna pelin toistamien animaatioiden perusteella: odotusliikkeet, reaktiot ja tavat tehdä asioita, jotka tekevät pelin viehätyksen. Tontin asioista kohdistettu Sim, muuten valittu. |
 | Control+T | Kertoo kellon jokaisen uuden tunnin ("kello on 14:00"), tai lopettaa. Hyödyllinen suurimmalla nopeudella. |
@@ -206,6 +208,7 @@ tapahtumat-puskuriin:
 - **Reitit**: "Carlos ei pääse sinne".
 - **Vieraat ovella**: "Elvira on ovella ja odottaa tervehdystä"; tervehdi häntä (hänen toimintovalikostaan) päästääksesi hänet sisään.
 - **Toiveet ja pelot**: "Carlos toteutti toiveen: Mene uimaan, 500 tavoitepistettä", "Carlos: pelko kävi toteen: ...".
+- **Kylmä ja kuuma** (Vuodenajat): "Carlos palelee", "Carlos on jäätymässä: lämmitä tai vie sisälle", "Carlos on kuuma", "Carlos ylikuumenee", ja kun se menee ohi. Näkevät pelaajat näkevät simin värisevän tai hikoilevan.
 - Perheen **toiminnot**, laskevat **tarpeet**, **vieraat** sekä maksetut tai saadut rahat. Kun toiminto keskeytyy ja jää odottamaan jonoon, se kerrotaan: "Carlos keskeytti Istu toiminnon Paniikki vuoksi; se odottaa jonossa".
 - **Tontilta lähtevät huonekalut** (murtovaras, ulosottomies) arvoineen.
 

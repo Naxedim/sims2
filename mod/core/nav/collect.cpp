@@ -1,6 +1,8 @@
 #include "collect.h"
 
 #include <algorithm>
+#include <climits>
+#include <cstdlib>
 #include <map>
 
 #include "../game/addresses.h"
@@ -161,6 +163,67 @@ std::string HeadingAbove(Ptr w, bool buttons = false) {
         }
     }
     return best;
+}
+
+// The text just above w whose middle is nearest w's middle: of two headings side by side over a
+// row of cells ("Me pone:" over two, "Me corta:" over one), the one each cell sits under, though
+// the headings' boxes overlap the cell between them. Without its closing colon; empty when none.
+std::string NearestHeadingAbove(Ptr w) {
+    RECT r = game::ScreenRect(w);
+    LONG mid = (r.left + r.right) / 2;
+    std::string best;
+    LONG bestDistance = LONG_MAX;
+    Ptr parent = game::Parent(w);
+    for (Ptr scope : {parent, game::Parent(parent)}) {
+        if (!scope) continue;
+        for (Ptr s : game::Children(scope)) {
+            if (s == w || s == parent || !game::Visible(s) || !game::IsText(s)) continue;
+            RECT t = game::ScreenRect(s);
+            int gap = r.top - t.bottom;
+            if (gap < -8 || gap > 60 || t.right <= r.left || t.left >= r.right) continue;
+            std::string text = util::CleanForSpeech(game::Caption(s));
+            while (!text.empty() && (text.back() == ':' || text.back() == ' ')) text.pop_back();
+            if (text.empty() || text.size() > 40) continue;
+            LONG distance = std::abs((t.left + t.right) / 2 - mid);
+            if (distance >= bestDistance) continue;
+            best = text;
+            bestDistance = distance;
+        }
+    }
+    return best;
+}
+
+// A row of a pet's personality (the Petology page, the adoption dialog: UI 0xfeed2008 "simstat
+// sub" rows 0x1000-0x1004): a bar with three marks, BMPs 1, 2 and 3, one of them shown. The
+// game (0xa07c6bb6 / 0xa07c6c61) shows 1 when the pair's first bit of person data 199 is set
+// (the left trait: Genio), 3 for the second (the right one: Bobo), 2 for neither (between).
+// Returns the mark shown (1-3), 0 when w is no such row.
+int PetTraitMark(Ptr w) {
+    if (game::IsButton(w) || game::IsText(w)) return 0;
+    std::vector<Ptr> kids = game::Children(w);
+    int shown = 0, marks = 0;
+    for (Ptr k : kids) {
+        uint32_t id = game::WinId(k);
+        if (id < 1 || id > 3 || game::IsButton(k) || game::IsText(k) || !game::Children(k).empty()) continue;
+        marks |= 1 << id;
+        if (game::Visible(k)) shown = shown ? -1 : static_cast<int>(id);
+    }
+    return marks == 0xe && kids.size() <= 6 && shown > 0 ? shown : 0;
+}
+
+// The trait names on a pet trait row's sides, left then right (cTSWinTextLabels beside it).
+bool PetTraitNames(Ptr row, Ptr* left, Ptr* right) {
+    RECT r = game::Area(row);
+    *left = *right = 0;
+    for (Ptr s : game::Children(game::Parent(row))) {
+        if (s == row || !game::Visible(s) || !game::IsKindOf(s, "cTSWinTextLabel")) continue;
+        RECT t = game::Area(s);
+        LONG mid = (t.top + t.bottom) / 2;
+        if (mid < r.top - 6 || mid > r.bottom + 6) continue;
+        if (t.right <= r.left + 4 && (!*left || t.right > game::Area(*left).right)) *left = s;
+        if (t.left >= r.right - 4 && (!*right || t.left < game::Area(*right).left)) *right = s;
+    }
+    return *left && *right;
 }
 
 // The text on w's row (its vertical span overlaps w's), nearest beside it: the volume sliders'
@@ -364,6 +427,67 @@ struct Walker {
         it.detail = rest;
         if (good != bad) it.value = S(good ? Str::MemoryGood : Str::MemoryBad);
         it.role = game::ButtonToggles(it.widget) ? Role::Toggle : Role::Button;
+        it.rect = game::ScreenRect(w);
+        Add(groupKey, it);
+        return true;
+    }
+
+    // A turn-on or turn-off slot (Nightlife's chemistry): Create a Sim's and the growing-up and
+    // ReNuYuSenso dialogs' (cTSWinProcTurnOnOffThumbnail, UI 0xcb980e83 / 0xcafe0045 / 0xcc16a49e:
+    // slots 0x8001, 0x9001 turn-ons, 0xa001 the turn-off) and the Sim panel's chemistry page
+    // (cTSWinProcChemistryThumbnail, UI 0x49064820 "chemistry sub": 0x1001, 0x1002, 0x1003). The
+    // game puts the trait's name in the slot button's tooltip (SetItem 0xa06dd042 / 0xa0789a85,
+    // slot 0x8c), so the slot read as the bare trait: a tester could not tell turn-ons from the
+    // turn-off. It reads "Me pone: Gafas", the heading above it first ("Me corta: vacío").
+    bool TurnOnCell(Ptr w, const std::vector<Ptr>& kids, Ptr groupKey) {
+        std::string proc = game::ProcClass(w);
+        if (proc != "cTSWinProcTurnOnOffThumbnail" && proc != "cTSWinProcChemistryThumbnail") return false;
+        std::string heading = NearestHeadingAbove(w);
+        if (heading.empty()) return false;  // read as any other window
+        Item it;
+        std::string title, rest;
+        for (Ptr k : kids) {
+            if (!game::Visible(k) || !game::IsButton(k)) continue;
+            std::string t, r;
+            SplitTip(game::Tooltip(k), &t, &r);
+            if (!it.widget || (title.empty() && !t.empty())) {
+                it.widget = k;
+                title = t;
+                rest = r;
+            }
+        }
+        if (!it.widget) return false;
+        it.label = util::Format(S(Str::LabelValue), heading.c_str(), title.empty() ? S(Str::Blank) : title.c_str());
+        it.detail = rest;
+        it.role = Role::Button;
+        // The chemistry page's slots only show: their buttons are disabled.
+        if (!game::Enabled(it.widget)) it.role = Role::Text;
+        it.rect = game::ScreenRect(w);
+        Add(groupKey, it);
+        return true;
+    }
+
+    // A pair of a pet's personality traits (PetTraitMark): "Genio", "Bobo" or "entre Genio y
+    // Bobo", the chosen trait's tooltip in the details. The names beside the row are left out
+    // (Visit): a tester heard them as "no disponible" and could not tell which the pet had.
+    bool PetTraitRow(Ptr w, Ptr groupKey) {
+        int mark = PetTraitMark(w);
+        if (!mark) return false;
+        Ptr left, right;
+        if (!PetTraitNames(w, &left, &right)) return false;
+        std::string names[2], details[2];
+        Ptr labels[2] = {left, right};
+        for (int i = 0; i < 2; i++) {
+            SplitTip(game::Tooltip(labels[i]), &names[i], &details[i]);
+            if (names[i].empty()) names[i] = util::CleanForSpeech(game::Caption(labels[i]));
+        }
+        Item it;
+        it.widget = w;
+        it.role = Role::Text;
+        if (mark == 1) it.label = names[0], it.detail = details[0];
+        else if (mark == 3) it.label = names[1], it.detail = details[1];
+        else it.label = util::Format(S(Str::RadioBetween), names[0].c_str(), names[1].c_str());
+        if (it.label.empty()) return false;
         it.rect = game::ScreenRect(w);
         Add(groupKey, it);
         return true;
@@ -670,6 +794,8 @@ struct Walker {
             if (Product(k, motiveKids, w)) continue;
             if (Reward(k, motiveKids, w)) continue;
             if (Memory(k, motiveKids, w)) continue;
+            if (TurnOnCell(k, motiveKids, w)) continue;
+            if (PetTraitRow(k, w)) continue;
             if (LtaCell(k, motiveKids, w)) continue;
             if (Grid(k, w)) continue;
             if (ListBox(k, w)) continue;
@@ -698,6 +824,12 @@ struct Walker {
                 if (game::ProcClass(s) == "cTSWinProcStepFillBar" && game::Visible(s) && l.bottom > b.top &&
                     l.top < b.bottom && !StepBarLabels(s).empty())
                     return;
+            }
+            // A pet's trait names are read with the row of marks between them (PetTraitRow).
+            for (Ptr s : game::Children(parent)) {
+                if (s == k || !game::Visible(s) || !PetTraitMark(s)) continue;
+                Ptr left, right;
+                if (PetTraitNames(s, &left, &right) && (left == k || right == k)) return;
             }
             // A value shown as a label (net worth, funds): its tooltip names it.
             std::string title, rest;

@@ -308,6 +308,51 @@ void WatchAspiration() {
     }
 }
 
+// Seasons' body temperature (person data 20, -100 frozen to 100 heatstroke) in the game's own
+// bands (addresses.h kTemperatureHot / kTemperatureVeryHot): -2 freezing, -1 cold, 0 fine, 1 hot,
+// 2 overheating. A band is left only 5 past its edge, so a Sim at the edge is not said over and
+// over. A tester had a hard time telling his Sim was cold: sighted players see it shiver.
+int TemperatureBand(int t, int previous) {
+    using namespace game::addr::person;
+    auto band = [](int v) {
+        return v >= kTemperatureVeryHot ? 2 : v >= kTemperatureHot ? 1 : v <= -kTemperatureVeryHot ? -2 : v <= -kTemperatureHot ? -1 : 0;
+    };
+    int b = band(t);
+    if (b == previous || (previous > 0 && b > previous) || (previous < 0 && b < previous)) return b;
+    // Toward comfort: only once clearly inside the next band.
+    return band(previous > 0 ? t + 5 : t - 5) == previous ? previous : b;
+}
+
+Str TemperatureWord(int band) {
+    return band <= -2 ? Str::TempWordVeryCold : band < 0 ? Str::TempWordCold : band >= 2 ? Str::TempWordVeryHot : Str::TempWordHot;
+}
+
+std::map<int, int> g_temperature;  // family Sim -> band
+ULONGLONG g_temperatureAt = 0;
+
+void WatchTemperature() {
+    ULONGLONG now = GetTickCount64();
+    if (now - g_temperatureAt < 1000) return;
+    g_temperatureAt = now;
+    for (int id : game::FamilySimIds()) {
+        int t = 0;
+        if (!game::PersonDatum(id, game::addr::person::kDataBodyTemperature, &t)) continue;
+        auto found = g_temperature.find(id);
+        int previous = found == g_temperature.end() ? 0 : found->second;
+        int band = TemperatureBand(t, previous);
+        g_temperature[id] = band;
+        if (band == previous) continue;
+        Log("body temperature: %d %d -> band %d", id, t, band);
+        std::string who = SimName(id);
+        if (band == 0) Narrate(util::Format(S(Str::TempFine), who.c_str()), false);
+        else if (std::abs(band) < std::abs(previous) || band * previous < 0)
+            Narrate(util::Format(S(band < 0 ? Str::TempCold : Str::TempHot), who.c_str()), false);
+        else
+            Narrate(util::Format(S(band == -2 ? Str::TempVeryCold : band == -1 ? Str::TempCold : band == 2 ? Str::TempVeryHot : Str::TempHot), who.c_str()),
+                    true);
+    }
+}
+
 // Furniture that leaves the lot in live mode (a burglar, the repo man, a fire): the lot's catalog
 // objects worth something, compared every two seconds. Buy and build mode move and sell objects
 // on purpose: the list starts over there.
@@ -463,6 +508,12 @@ void SayStatus() {
     for (const NeedValue& n : needs)
         if (n.percent <= kLowPercent) low += (low.empty() ? "" : ", ") + util::Format(S(Str::MotiveValue), n.name.c_str(), n.percent);
     line += "; " + (low.empty() ? std::string(S(Str::StatusNeedsFine)) : util::Format(S(Str::StatusNeedsLow), low.c_str()));
+    // Too cold or too hot (Seasons): "temperatura del cuerpo: frío".
+    int temperature = 0;
+    if (game::PersonDatum(sim, game::addr::person::kDataBodyTemperature, &temperature)) {
+        int band = TemperatureBand(temperature, 0);
+        if (band != 0) line += "; " + util::Format(S(Str::StatusTemperature), S(TemperatureWord(band)));
+    }
     std::vector<std::string> details = {line};
     for (const NeedValue& n : needs) details.push_back(util::Format(S(Str::MotiveValue), n.name.c_str(), n.percent));
     buffers::SetDetails(details);
@@ -682,6 +733,7 @@ void Tick() {
         g_visitors.clear();
         g_visitorsPrimed = false;
         g_aspiration.clear();
+        g_temperature.clear();
         g_lastFunds = -1;  // another lot, another family: its funds are not a payment
         g_furniturePrimed = false;
         g_viewZoom = -1;
@@ -695,6 +747,7 @@ void Tick() {
     WatchFurniture();
     WatchFunds();
     WatchAspiration();
+    WatchTemperature();
     FollowTick();
     // 0 paused, else the chosen speed (the speed buttons show the choice, not the pause).
     Ptr main = game::MainWindow();

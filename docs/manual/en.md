@@ -92,7 +92,7 @@ Create a Family, Create a Sim and Create a Pet are groups like any screen:
 - Age, sex, skin, body and the grids of heads, hair and clothes ("3 of 6"; pet breeds by name).
 - **Personality**: Left and Right add or take a point from each pair of traits ("6 of 10, 4
   points left").
-- Aspiration, star sign and turn-ons are buttons.
+- Aspiration, star sign and turn-ons are buttons. Each turn-on slot says whether it is a turn-on or the turn-off, then the trait in it, or "blank".
 - **The family tree** (Family relationships): Enter on a Sim picks it up, Enter on another Sim
   joins them (the game then asks how they are related), Enter on the same Sim puts it down.
 
@@ -113,6 +113,8 @@ Career rewards say their career and whether the Sim has unlocked them ("Surgical
 
 The Memories page says after each memory's name whether it is a "good memory" or a "bad memory", which the game shows with a green or a red background.
 
+The Chemistry page (Nightlife) says each trait with its heading, turn-ons or turn-off. A pet's Petology page says each pair of traits as the pet has it: one of the two, or "between" them.
+
 The game's options (the control panel's Options button) are read the same way: each choice says its setting ("Shadows: High") and the sliders, such as the music volume, change with Left and Right ("Music, slider, 35 of 100"). A radio station's songs are a group of their own; Enter switches a song on or off.
 
 The job page says the Sim's hours; Enter on them adds when the carpool comes. To quit a job, call work on the phone. Each skill says its level and, when the next promotion needs more, how much: "Cooking, 2 of 10, the next promotion needs 4".
@@ -122,7 +124,7 @@ The job page says the Sim's hours; Enter on them adds when the carpool comes. To
 | Key | What it does |
 |---|---|
 | Control+1 to Control+9 | Select the first to ninth Sim of the family. |
-| Control+E | The selected Sim in one line: where, what it is doing, urgent needs. |
+| Control+E | The selected Sim in one line: where, what it is doing, urgent needs. Too cold or too hot, if so. |
 | Control+Shift+E | What a Sim looks like: age, hair, skin, eyes, glasses, body and outfit, in the game's words. The Sim focused among the lot's things, else the selected one. A Sim's details (Control+Up on it) say it too. |
 | Control+Shift+A | What a Sim's body is doing now, described from the animations the game runs on it: the idles, reactions and ways of doing things that make the game's charm. The Sim focused among the lot's things, else the selected one. |
 | Control+T | Say each new hour of the clock ("it is 14:00"), or stop. Useful at the fastest speed. |
@@ -203,6 +205,7 @@ the events buffer:
 - **Routes**: "Carlos cannot get there".
 - **Visitors at the door**: "Elvira is at the door waiting to be greeted"; greet her (her interaction menu) to let her in.
 - **Wants and fears**: "Carlos fulfilled a want: Go swimming, 500 aspiration points", "Carlos: a fear came true: ...".
+- **Cold and heat** (Seasons): "Carlos is cold", "Carlos is freezing: warm them up or bring them inside", "Carlos is hot", "Carlos is overheating", and when it passes. Sighted players see the Sim shiver or sweat.
 - **Actions** of the family, **needs** falling low, **visitors**, and money paid or received. When an action is interrupted and waits in the queue, that is said: "Carlos stopped Sit for Panic; it waits in the queue".
 - **Furniture leaving the lot** (a burglar, the repo man), with its value.
 

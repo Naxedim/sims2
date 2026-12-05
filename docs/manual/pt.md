@@ -69,7 +69,7 @@ Criar uma Família, Criar um Sim e Criar um Animal são grupos como qualquer tel
 - Digite o sobrenome da família e os nomes de cada Sim nos campos de texto.
 - Idade, sexo, pele, corpo e as grades de cabeças, cabelos e roupas ("3 de 6"; as raças dos animais pelo nome).
 - **Personalidade**: Seta para a esquerda e Seta para a direita somam ou tiram um ponto de cada par de traços ("6 de 10, restam 4 pontos").
-- Aspiração, signo e atrações são botões.
+- Aspiração, signo e atrações são botões. Cada espaço diz se é uma atração ou a repulsa, depois o traço que tem, ou "vazio".
 - **A árvore genealógica** (Relações familiares): Enter em um Sim o pega, Enter em outro Sim os une (o jogo então pergunta qual é o parentesco), Enter no mesmo Sim o solta.
 
 ## O lote: o modo Simulação
@@ -88,6 +88,8 @@ As recompensas de carreira dizem a sua carreira e se o Sim já as desbloqueou ("
 
 A página Memórias diz, depois do nome de cada memória, se é uma "boa lembrança" ou uma "má lembrança", o que o jogo mostra com um fundo verde ou vermelho.
 
+A página Química (Vida Noturna) diz cada traço com o seu título: atração ou repulsa. A página de um animal diz cada par de traços como o animal o tem: um dos dois, ou "entre" eles.
+
 As opções do jogo (o botão Opções do painel de controle) são lidas da mesma forma: cada escolha diz sua configuração ("Sombras: Alta") e os controles deslizantes, como o volume da música, mudam com Seta para a esquerda e Seta para a direita ("Música, controle deslizante, 35 de 100"). As músicas de uma estação de rádio são um grupo próprio; Enter liga ou desliga uma música.
 
 A página do emprego diz o horário do Sim; Enter sobre ele acrescenta quando chega a carona. Para deixar um emprego, ligue para o trabalho pelo telefone. Cada habilidade diz o seu nível e, quando a próxima promoção pede mais, quanto: «Culinária, 2 de 10, a próxima promoção pede 4».
@@ -97,7 +99,7 @@ A página do emprego diz o horário do Sim; Enter sobre ele acrescenta quando ch
 | Tecla | O que faz |
 |---|---|
 | Control+1 a Control+9 | Seleciona do primeiro ao nono Sim da família. |
-| Control+E | O Sim selecionado em uma frase: onde está, o que está fazendo, necessidades urgentes. |
+| Control+E | O Sim selecionado em uma frase: onde está, o que está fazendo, necessidades urgentes. Também se está com frio ou calor demais. |
 | Control+Shift+E | Como é um Sim: idade, cabelo, pele, olhos, óculos, corpo e roupa, com as palavras do jogo. O Sim em foco entre as coisas do lote, senão o selecionado. Os detalhes de um Sim (Control+Seta para cima nele) também o dizem. |
 | Control+Shift+A | O que o corpo de um Sim está fazendo agora, descrito a partir das animações que o jogo executa: as pausas, as reações e os jeitos de fazer as coisas que dão charme ao jogo. O Sim em foco entre as coisas do lote, senão o selecionado. |
 | Control+T | Diz cada nova hora do relógio («são 14:00»), ou deixa de dizer. Útil na velocidade máxima. |
@@ -164,6 +166,7 @@ O jogo mostra muitas coisas só como imagens. O mod as diz quando acontecem e as
 - **Os trajetos**: "Carlos não consegue chegar lá".
 - **As visitas à porta**: "Elvira está à porta esperando ser cumprimentada"; cumprimente-a (o menu de interações dela) para deixá-la entrar.
 - **Os desejos e medos**: "Carlos realizou um desejo: Ir nadar, 500 pontos de aspiração", "Carlos: um medo se realizou: ...".
+- **Frio e calor** (Quatro Estações): "Carlos está com frio", "Carlos está congelando: agasalhe ou leve para dentro", "Carlos está com calor", "Carlos está superaquecendo", e quando passa. Quem enxerga vê o Sim tremer ou suar.
 - **As ações** da família, **as necessidades** que caem, **as visitas**, e o dinheiro pago ou recebido. Quando uma ação é interrompida e espera na fila, isso é dito: «Carlos parou Sentar por Pânico; espera na fila».
 - **Os móveis que saem do lote** (um ladrão, o oficial de justiça), com o seu valor.
 

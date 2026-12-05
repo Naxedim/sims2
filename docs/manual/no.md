@@ -69,7 +69,7 @@ Lag familie, Lag sim og Lag kjæledyr er grupper som alle andre skjermer:
 - Skriv familienavnet og hver sims navn i tekstfeltene deres.
 - Alder, kjønn, hud, kropp og rutenettene med hoder, frisyrer og klær ("3 av 6"; kjæledyrraser med navn).
 - **Personlighet**: Venstre pil og Høyre pil gir eller tar et poeng fra hvert par av egenskaper ("6 av 10, 4 poeng igjen").
-- Ambisjon, stjernetegn og Digger/Digger ikke er knapper.
+- Ambisjon, stjernetegn og Digger/Digger ikke er knapper. Hver plass sier om den er Digger eller Digger ikke, og så egenskapen i den, eller "tomt".
 - **Slektstreet** (Familieforhold): Enter på en sim plukker den opp, Enter på en annen sim kobler dem sammen (spillet spør så hvordan de er i slekt), Enter på samme sim setter den ned igjen.
 
 ## Tomten: Lev livet!
@@ -88,6 +88,8 @@ Karrierebelønninger sier karrieren sin og om simmen har låst dem opp ("Kirurgi
 
 Siden Minner sier etter hvert minnes navn om det er et "godt minne" eller et "dårlig minne", noe spillet viser med en grønn eller rød bakgrunn.
 
+Siden Kjemi (Nattliv) sier hver egenskap med overskriften sin: Digger eller Digger ikke. Et kjæledyrs side sier hvert par egenskaper slik dyret har det: den ene av de to, eller "mellom" dem.
+
 Spillets alternativer (kontrollpanelets Alternativer-knapp) leses på samme måte: hvert valg sier innstillingen sin ("Skygger: Høy"), og glidebryterne, som musikkvolumet, endres med Venstre pil og Høyre pil ("Musikk, glidebryter, 35 av 100"). En radiostasjons sanger er en egen gruppe; Enter slår en sang på eller av.
 
 Jobbsiden sier simmens arbeidstider; Enter på dem legger til når samkjøringen kommer. For å si opp en jobb, ring til jobben på telefonen. Hver ferdighet sier nivået sitt og, når neste forfremmelse krever mer, hvor mye: "Matlaging, 2 av 10, neste forfremmelse krever 4".
@@ -97,7 +99,7 @@ Jobbsiden sier simmens arbeidstider; Enter på dem legger til når samkjøringen
 | Tast | Hva den gjør |
 |---|---|
 | Ctrl+1 til Ctrl+9 | Velger familiens første til niende sim. |
-| Ctrl+E | Den valgte simen på én linje: hvor, hva den gjør, akutte behov. |
+| Ctrl+E | Den valgte simen på én linje: hvor, hva den gjør, akutte behov. Også om simmen fryser eller er for varm. |
 | Ctrl+Skift+E | Hvordan en simmer ser ut: alder, hår, hud, øyne, briller, kropp og klær, med spillets ord. Simmeren med fokus blant tingene på tomten, ellers den valgte. En simmers detaljer (Ctrl+Pil opp på den) sier det også. |
 | Ctrl+Skift+A | Hva kroppen til en simmer gjør nå, beskrevet ut fra animasjonene spillet spiller av: hvilebevegelser, reaksjoner og måter å gjøre ting på som gir spillet sjarmen. Simmeren med fokus blant tingene på tomten, ellers den valgte. |
 | Ctrl+T | Sier hver ny time på klokken ("klokken er 14:00"), eller slutter. Nyttig på høyeste hastighet. |
@@ -164,6 +166,7 @@ Spillet viser mange ting bare som bilder. Modden sier dem når de skjer, og tar 
 - **Ruter**: "Carlos kommer seg ikke dit".
 - **Besøkende ved døren**: "Elvira står ved døren og venter på å bli hilst på"; hils på henne (handlingsmenyen hennes) for å slippe henne inn.
 - **Ønsker og frykt**: "Carlos oppfylte et ønske: Gå og svømme, 500 ambisjonspoeng", "Carlos: en frykt ble virkelig: ...".
+- **Kulde og varme** (Årstider): "Carlos fryser", "Carlos holder på å fryse: varm opp eller ta med inn", "Carlos er varm", "Carlos blir overopphetet", og når det går over. Seende spillere ser simmen skjelve eller svette.
 - Familiens **handlinger**, **behov** som blir lave, **besøkende** og penger som betales eller mottas. Når en handling blir avbrutt og venter i køen, sies det: "Carlos stoppet Sett deg for Panikk; den venter i køen".
 - **Møbler som forlater tomten** (en innbruddstyv, namsmannen), med verdien sin.
 

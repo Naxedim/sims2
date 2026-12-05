@@ -69,7 +69,7 @@ Lav familie, Lav en simmer og Lav et kæledyr er grupper som enhver skærm:
 - Skriv familienavnet og hver Sims navne i deres tekstfelter.
 - Alder, køn, hud, krop og gitrene med hoveder, frisurer og tøj ("3 af 6"; kæledyrsracer med navn).
 - **Personlighed**: Venstre pil og Højre pil giver eller tager et point fra hvert par af træk ("6 af 10, 4 point tilbage").
-- Stræben, stjernetegn og tiltrækning er knapper.
+- Stræben, stjernetegn og tiltrækning er knapper. Hver plads siger, om den er tiltrækning eller frastødning, og så egenskaben i den, eller "tomt".
 - **Stamtræet** (Familieforhold): Enter på en Sim samler den op, Enter på en anden Sim forbinder dem (spillet spørger så, hvordan de er i familie), Enter på den samme Sim lægger den ned igen.
 
 ## Grunden: Lev!
@@ -88,6 +88,8 @@ Karrierebelønninger siger deres karriere, og om simmen har låst dem op ("Kirur
 
 Siden Minder siger efter hvert mindes navn, om det er et "godt minde" eller et "dårligt minde", hvilket spillet viser med en grøn eller rød baggrund.
 
+Siden Kemi (Natteliv) siger hver egenskab med sin overskrift: tiltrækning eller frastødning. Et kæledyrs side siger hvert par egenskaber, som kæledyret har det: den ene af de to eller "mellem" dem.
+
 Spillets indstillinger (knappen Indstillinger på kontrolpanelet) læses på samme måde: hvert valg siger sin indstilling ("Skygger: Høj"), og skyderne, som musikkens lydstyrke, ændres med Venstre pil og Højre pil ("Musik, skyder, 35 af 100"). En radiostations sange er en gruppe for sig; Enter slår en sang til eller fra.
 
 Jobsiden siger simmens arbejdstider; Enter på dem tilføjer, hvornår samkørslen kommer. For at sige et job op, ring til arbejdet på telefonen. Hver færdighed siger sit niveau og, når den næste forfremmelse kræver mere, hvor meget: "Madlavning, 2 af 10, den næste forfremmelse kræver 4".
@@ -97,7 +99,7 @@ Jobsiden siger simmens arbejdstider; Enter på dem tilføjer, hvornår samkørsl
 | Tast | Hvad den gør |
 |---|---|
 | Ctrl+1 til Ctrl+9 | Vælger familiens første til niende Sim. |
-| Ctrl+E | Den valgte Sim på én linje: hvor, hvad den laver, akutte behov. |
+| Ctrl+E | Den valgte Sim på én linje: hvor, hvad den laver, akutte behov. Også om simmen fryser eller har det for varmt. |
 | Ctrl+Skift+E | Hvordan en Sim ser ud: alder, hår, hud, øjne, briller, krop og tøj, med spillets ord. Den Sim der har fokus blandt grundens ting, ellers den valgte. En Sims detaljer (Ctrl+Pil op på den) siger det også. |
 | Ctrl+Skift+A | Hvad en Sims krop gør nu, beskrevet ud fra de animationer, spillet afspiller: hvilebevægelser, reaktioner og måder at gøre ting på, som giver spillet dets charme. Den Sim der har fokus blandt grundens ting, ellers den valgte. |
 | Ctrl+T | Siger hver ny time på uret ("klokken er 14:00"), eller holder op. Nyttigt ved højeste hastighed. |
@@ -164,6 +166,7 @@ Spillet viser mange ting kun som billeder. Modden siger dem, når de sker, og ge
 - **Ruter**: "Carlos kan ikke komme derhen".
 - **Besøgende ved døren**: "Elvira står ved døren og venter på at blive hilst på"; hils på hende (hendes handlingsmenu) for at lukke hende ind.
 - **Ønsker og bekymringer**: "Carlos opfyldte et ønske: Tag ud at svømme, 500 stræberpoint", "Carlos: en bekymring gik i opfyldelse: ...".
+- **Kulde og varme** (Årstider): "Carlos fryser", "Carlos er ved at fryse ihjel: varm op eller tag med indenfor", "Carlos har det varmt", "Carlos overophedes", og når det går over. Seende spillere ser simmen ryste eller svede.
 - Familiens **handlinger**, **behov** der bliver lave, **besøgende** og penge, der betales eller modtages. Når en handling afbrydes og venter i køen, siges det: "Carlos stoppede Sæt dig for Panik; den venter i køen".
 - **Møbler der forlader grunden** (en indbrudstyv, fogeden), med deres værdi.
 

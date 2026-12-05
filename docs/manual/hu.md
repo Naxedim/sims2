@@ -99,7 +99,7 @@ képernyő:
   fajtái névvel).
 - **Személyiség**: a Balra és a Jobbra nyíl hozzáad vagy elvesz egy pontot minden
   tulajdonságpárból ("6 / 10, 4 pont maradt").
-- A törekvés, a csillagjegy és a vonzerők gombok.
+- A törekvés, a csillagjegy és a vonzerők gombok. Minden hely megmondja, hogy vonzerő vagy taszító, aztán a benne lévő tulajdonságot, vagy hogy „üres”.
 - **A családfa** (Családi kapcsolatok): az Enter egy Simen felveszi, az Enter egy másik Simen
   összeköti őket (a játék ezután megkérdezi, milyen rokonságban vannak), az Enter ugyanazon a
   Simen leteszi.
@@ -123,6 +123,8 @@ A karrierjutalmak megmondják a karrierjüket, és hogy a Sim feloldotta-e őket
 
 Az Emlékek oldal minden emlék neve után megmondja, hogy „jó emlék” vagy „rossz emlék”, amit a játék zöld vagy piros háttérrel mutat.
 
+A Kémia oldal (Éjszakai élet) minden tulajdonságot a címével mond: vonzerő vagy taszító. Egy háziállat oldala minden tulajdonságpárt úgy mond, ahogy az állatnak van: a kettő egyikét, vagy hogy „között”.
+
 A játék beállításait (a vezérlőpult Beállítások gombja) ugyanígy olvassa: minden választás elmondja a beállítását („Árnyékok: Magas”), a csúszkák, például a zene hangereje, a Balra és a Jobbra nyíllal változnak („Zene, csúszka, 35 / 100”). Egy rádióállomás dalai külön csoportot alkotnak; az Enter be- vagy kikapcsol egy dalt.
 
 A munka oldala megmondja a sim munkaidejét; az Enter rajta hozzáteszi, mikor jön a közös autó. Felmondáshoz telefonon hívd a munkahelyet. Minden képesség elmondja a szintjét, és ha a következő előléptetéshez több kell, mennyi: „Főzés, 2/10, a következő előléptetéshez 4 kell”.
@@ -132,7 +134,7 @@ A munka oldala megmondja a sim munkaidejét; az Enter rajta hozzáteszi, mikor j
 | Billentyű | Mit csinál |
 |---|---|
 | Control+1 – Control+9 | A család első–kilencedik Simjének kiválasztása. |
-| Control+E | A kiválasztott Sim egy sorban: hol van, mit csinál, sürgős szükségletek. |
+| Control+E | A kiválasztott Sim egy sorban: hol van, mit csinál, sürgős szükségletek. Azt is, ha túl hideg vagy túl meleg van neki. |
 | Control+Shift+E | Hogy néz ki egy Sim: kor, haj, bőr, szem, szemüveg, test és ruha, a játék szavaival. A telek dolgai között fókuszban lévő Sim, különben a kiválasztott. A Sim részletei (Control+Fel nyíl rajta) is elmondják. |
 | Control+Shift+A | Mit csinál most egy Sim teste, a játék által lejátszott animációk alapján leírva: az üresjárati mozdulatok, a reakciók és a dolgok elvégzésének módjai, amelyek a játék varázsát adják. A telek dolgai között fókuszban lévő Sim, különben a kiválasztott. |
 | Control+T | Bemondja az óra minden új óráját („14:00 van”), vagy abbahagyja. Hasznos a legnagyobb sebességnél. |
@@ -213,6 +215,7 @@ pufferben tartja őket:
 - **Útvonalak**: "Carlos nem jut oda".
 - **Látogatók az ajtóban**: „Elvira az ajtóban vár, hogy üdvözöljék”; üdvözöld (az interakciós menüjéből), hogy beengedd.
 - **Vágyak és félelmek**: „Carlos teljesített egy vágyat: Menj úszni, 500 törekvéspont”, „Carlos: egy félelem valóra vált: ...”.
+- **Hideg és hőség** (Évszakok): „Carlos fázik”, „Carlos megfagy: melegítsd fel vagy vidd be”, „Carlosnak melege van”, „Carlos túlhevül”, és amikor elmúlik. A látó játékosok látják, hogy a Sim reszket vagy izzad.
 - A család **cselekvései**, alacsonyra csökkenő **szükségletek**, **látogatók**, valamint a
   kifizetett vagy kapott pénz. Ha egy cselekvés megszakad és a sorban vár, ezt elmondja: „Carlos abbahagyta ezt: Leülés, emiatt: Pánik; a sorban vár”.
 - **A telekről eltűnő bútorok** (betörő, végrehajtó), az értékükkel.

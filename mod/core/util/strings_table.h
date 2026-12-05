@@ -122,6 +122,16 @@
     X(ActionFinished, "%1$s finished %2$s")                                                                            \
     X(NeedLow, "%1$s, low need: %2$s")                                                                                 \
     X(NeedUrgent, "%1$s, urgent need: %2$s")                                                                           \
+    X(TempCold, "%s is cold")                                                                                          \
+    X(TempVeryCold, "%s is freezing: warm them up or bring them inside")                                               \
+    X(TempHot, "%s is hot")                                                                                            \
+    X(TempVeryHot, "%s is overheating: cool them down or bring them inside")                                           \
+    X(TempFine, "%s is no longer cold or hot")                                                                         \
+    X(StatusTemperature, "body temperature: %s")                                                                       \
+    X(TempWordCold, "cold")                                                                                            \
+    X(TempWordVeryCold, "freezing")                                                                                    \
+    X(TempWordHot, "hot")                                                                                              \
+    X(TempWordVeryHot, "overheating")                                                                                  \
     /* Lot: selecting Sims */                                                                                          \
     X(SimSelectedNow, "%s, selected")                                                                                  \
     X(NoSuchSim, "no Sim %d")                                                                                          \
