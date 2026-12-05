@@ -104,6 +104,11 @@ void DevCommand(const std::string& line) {
             if (o.person && PersonDatum(o.id, a, &v)) Log("  pd %d of %d %s: %d", a, o.id, o.name.c_str(), v);
         }
     }
+    else if (!strcmp(name, "setpd")) {
+        // !setpd <index> <value> [object id]: sets that person data of the selected Sim (or the id)
+        int id = c ? c : SelectedSimId();
+        Log("setpd %d of %d = %d: %d", a, id, b, SetPersonDatum(id, a, b) ? 1 : 0);
+    }
     else if (!strcmp(name, "animkeys")) {
         // !animkeys <in> <out>: the mod's key of every animation name in <in> (one per line,
         // TAB and anything after ignored), to compare with tools/anim_keys.py

@@ -345,7 +345,7 @@ void WatchTemperature() {
         Log("body temperature: %d %d -> band %d", id, t, band);
         std::string who = SimName(id);
         if (band == 0) Narrate(util::Format(S(Str::TempFine), who.c_str()), false);
-        else if (std::abs(band) < std::abs(previous) || band * previous < 0)
+        else if (std::abs(band) < std::abs(previous) && band * previous > 0)  // easing: freezing -> cold
             Narrate(util::Format(S(band < 0 ? Str::TempCold : Str::TempHot), who.c_str()), false);
         else
             Narrate(util::Format(S(band == -2 ? Str::TempVeryCold : band == -1 ? Str::TempCold : band == 2 ? Str::TempVeryHot : Str::TempHot), who.c_str()),

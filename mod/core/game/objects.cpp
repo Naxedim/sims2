@@ -549,6 +549,16 @@ bool PersonDatum(int objectId, int index, int* value) {
     return true;
 }
 
+bool SetPersonDatum(int objectId, int index, int value) {
+    LotObject o;
+    if (!ReadLotObject(objectId, &o) || !o.person) return false;
+    Ptr iface = o.ptr + addr::person::kInterface;
+    if (!IsKindOf(iface, "cTSPerson")) return false;
+    typedef void(__thiscall * SetFn)(Ptr, int, int, int);
+    auto fn = Slot<SetFn>(iface, addr::person::kSlotSetPersonData);
+    return fn && Guarded([&] { fn(iface, index, static_cast<short>(value), 1); });
+}
+
 bool SimLook(int objectId, SimLooks* out) {
     LotObject o;
     if (!ReadLotObject(objectId, &o) || !o.person) return false;

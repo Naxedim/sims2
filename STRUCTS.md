@@ -452,7 +452,8 @@ lot loaded holds 0 in its own +0x2f4 (its parts point at it) until the lot loads
   0x1001 + i (`cTSWinProcChemistryThumbnail`, +0xc the cell, +0x10 the button 5 with the tooltip,
   +0x14 the icon 6; SetItem 0xa0789a85 hides an empty cell): 0x1001 and 0x1002 on a green
   background under "My Turn-Ons", 0x1003 on a red one under "My Turn-Off". The mod takes the
-  heading above whose middle is nearest the cell's.
+  heading above whose middle is nearest the cell's. **Seen live (2026-12-05): no cell holds a
+  proc** (the thumbnails are kept by their panels), so the mod knows the cells by these ids.
 - Pets' personality on the Petology page (UI 0xfeed2008 "simstat sub", `cTSWinProcPanelTraits`,
   also the adoption dialog 0xfeed8005): five rows 0x1000-0x1004, each a GZWinGen with BMPs 1, 2, 3
   (marks) between two `cTSWinTextLabel` trait names (Genio / Bobo, Hiperactivo / Perezoso...).

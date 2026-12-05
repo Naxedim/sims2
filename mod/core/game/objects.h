@@ -162,6 +162,9 @@ bool GamePaused();
 bool ShowInteractions(int objectId);
 // A Sim's person data (Lua's GetPersonData; the indices in addresses.h person::), false for no Sim.
 bool PersonDatum(int objectId, int index, int* value);
+// Sets person data `index` (Lua SetPersonData 0xa0574700: the person interface's slot 11,
+// (int index, short value, int 1)). For dev commands.
+bool SetPersonDatum(int objectId, int index, int value);
 // An object's attribute (its own variables, named by its STR# 0x100), or with semi its semi
 // attribute (named by its semi-global's STR# 0x100); false when it has no such.
 bool ObjectAttribute(int objectId, int index, int* value, bool semi = false);

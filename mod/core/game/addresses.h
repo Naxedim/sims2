@@ -441,6 +441,7 @@ constexpr int kMotiveCount = 16;
 // 8 current outfit, 31 neighbor id, 58 age (days), 65 gender (0 male, 1 female), 81 body flags
 // (bit 0 fat, bit 4 fit: the body morphs at 0xa065d2fe), 175 young adult, 186 species (0 human).
 constexpr int kSlotPersonData = 10;
+constexpr int kSlotSetPersonData = 11;  // (int index, short value, int 1), Lua SetPersonData 0xa0574700
 constexpr int kDataOutfit = 8, kDataNeighborId = 31, kDataAge = 58, kDataGender = 65, kDataBodyFlags = 81,
               kDataYoungAdult = 175, kDataSpecies = 186;
 // 34 greet status (0 not greeted yet: a visitor knocks and waits at the door, "Controller - Visitor"

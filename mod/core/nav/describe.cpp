@@ -91,8 +91,10 @@ std::string GroupName(const Group& g) {
         for (const auto& c : kContainers)
             if (caption == c.caption) return S(c.name);
     }
-    for (const Item& it : g.items)
-        if (it.role == Role::Text && it.label.size() < 60) return it.label;
+    // A text first: a disabled button read as text (the star sign) is no title.
+    for (int pass = 0; pass < 2; pass++)
+        for (const Item& it : g.items)
+            if (it.role == Role::Text && it.label.size() < 60 && (pass || !it.widget || !game::IsButton(it.widget))) return it.label;
     return S(IsTextOnly(g) ? Str::GroupText : Str::GroupButtons);
 }
 

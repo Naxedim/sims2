@@ -125,6 +125,28 @@ Ptr MeterFor(Ptr label) {
     return sameRow ? sameRow : count == 1 ? only : 0;
 }
 
+// Whether w is on a page of the Sim or pet panel (a cTSWinProcUCPSubPanel: personality, job,
+// chemistry, Petology...), where disabled buttons only show something.
+bool OnSimPanelPage(Ptr w) {
+    for (Ptr p = game::Parent(w), i = 0; p && i < 8; p = game::Parent(p), i++)
+        if (Ptr proc = game::Proc(p))
+            if (game::IsKindOf(proc, "cTSWinProcUCPSubPanel")) return true;
+    return false;
+}
+
+// An unlabelled meter (cTSWinProcStepFillBar) inside w's box among its siblings: the fitness bar
+// under the "Forma física" button. 0 when none.
+Ptr MeterUnder(Ptr w) {
+    RECT r = game::Area(w);
+    for (Ptr s : game::Children(game::Parent(w))) {
+        int step, steps;
+        if (s == w || !game::Visible(s) || !game::StepBar(s, &step, &steps) || !StepBarLabels(s).empty()) continue;
+        RECT b = game::Area(s);
+        if (b.left >= r.left && b.right <= r.right && b.top >= r.top && b.bottom <= r.bottom) return s;
+    }
+    return 0;
+}
+
 // The job panel's mark on a skill bar (its child 5, a 9-pixel bitmap): the level the next promotion
 // asks for, drawn at (level - 1) tenths of the bar and hidden when it asks nothing (the panel's
 // update 0xa065a98d; shown only with a job below its top level). 0 when there is none.
@@ -191,6 +213,25 @@ std::string NearestHeadingAbove(Ptr w) {
         }
     }
     return best;
+}
+
+// A turn-on slot (TurnOnCell). The thumbnail procs are kept by their panels, not hung on the
+// cells (seen live 2026-12-05: the cells have no proc), so the cells are known by their ids: the
+// chemistry page's 0x1001-0x1003 under cTSWinProcPanelChemistry; Create a Sim's and the dialogs'
+// 0x8001 / 0x9001 / 0xa001 holding their button (id + 1 or + 3).
+bool IsTurnOnCell(Ptr w, const std::vector<Ptr>& kids) {
+    std::string proc = game::ProcClass(w);
+    if (proc == "cTSWinProcTurnOnOffThumbnail" || proc == "cTSWinProcChemistryThumbnail") return true;
+    uint32_t id = game::WinId(w);
+    if (id >= 0x1001 && id <= 0x1003) {
+        for (Ptr p = game::Parent(w), i = 0; p && i < 3; p = game::Parent(p), i++)
+            if (game::ProcClass(p) == "cTSWinProcPanelChemistry") return true;
+        return false;
+    }
+    if (id != 0x8001 && id != 0x9001 && id != 0xa001) return false;
+    for (Ptr k : kids)
+        if (game::IsButton(k) && (game::WinId(k) == id + 1 || game::WinId(k) == id + 3)) return true;
+    return false;
 }
 
 // A row of a pet's personality (the Petology page, the adoption dialog: UI 0xfeed2008 "simstat
@@ -305,6 +346,9 @@ struct Walker {
         int buttons = 0, names = 0;
         for (Ptr k : kids) {
             if (!game::Visible(k)) continue;
+            // A label (cTSWinTextLabel) is a title, not a thumbnail's button: a puppy's job page
+            // is "Cachorros y gatitos" over its description, read as one button before.
+            if (game::IsKindOf(k, "cTSWinTextLabel")) return false;
             if (game::IsButton(k)) { button = k; buttons++; }
             else if (game::IsTextEdit(k) || game::IsText(k)) { name = k; names++; }
         }
@@ -440,8 +484,7 @@ struct Walker {
     // slot 0x8c), so the slot read as the bare trait: a tester could not tell turn-ons from the
     // turn-off. It reads "Me pone: Gafas", the heading above it first ("Me corta: vacío").
     bool TurnOnCell(Ptr w, const std::vector<Ptr>& kids, Ptr groupKey) {
-        std::string proc = game::ProcClass(w);
-        if (proc != "cTSWinProcTurnOnOffThumbnail" && proc != "cTSWinProcChemistryThumbnail") return false;
+        if (!IsTurnOnCell(w, kids)) return false;
         std::string heading = NearestHeadingAbove(w);
         if (heading.empty()) return false;  // read as any other window
         Item it;
@@ -852,7 +895,9 @@ struct Walker {
             if (!title.empty() && value.size() <= 2 && !MeterFor(k)) value.clear();
             it.label = title.empty() ? value : value.empty() ? title : util::Format(S(Str::LabelValue), title.c_str(), value.c_str());
             // A dimmed label (a day off among the workdays).
-            if (!game::Enabled(k)) it.label += std::string(", ") + S(Str::Unavailable);
+            // A meter's label is dimmed by the game when its value is low (a pet's interests,
+            // all 0): the value says it; a tester heard "no disponible" after each.
+            if (!game::Enabled(k) && !MeterFor(k)) it.label += std::string(", ") + S(Str::Unavailable);
             it.detail = rest;
             it.role = Role::Text;
             Add(parent, it);
@@ -871,9 +916,23 @@ struct Walker {
             // A value drawn on the button (the funds, the clock): "Fondos: 83.947 simoleones".
             if (game::CaptionShown(k) && !caption.empty() && !title.empty() && caption != title)
                 it.label = util::Format(S(Str::LabelValue), it.label.c_str(), caption.c_str());
-            // A value drawn on a disabled button (the clock, the funds) is text to read.
-            if (game::CaptionShown(k) && !game::Enabled(k)) it.role = Role::Text;
             it.role = game::ButtonToggles(k) || ChosenAmongOthers(k) ? Role::Toggle : Role::Button;
+            // A value drawn on a disabled button (the clock, the funds) is text to read (the line
+            // came before the role's and was overwritten: the clock said "botón, no disponible").
+            if (game::CaptionShown(k) && !game::Enabled(k)) it.role = Role::Text;
+            // A disabled button on a page of the Sim or pet panel only shows something: the star
+            // sign, "Forma física" over its bar. It is text, with the meter it covers ("Forma
+            // física: 7 de 10"); a tester heard a pet's page as "no disponible" over and over.
+            if (!game::Enabled(k) && OnSimPanelPage(k)) {
+                it.role = Role::Text;
+                if (Ptr bar = MeterUnder(k)) {
+                    int step, steps;
+                    // A bar of many steps (fitness: 1000) is a percentage.
+                    if (game::StepBar(bar, &step, &steps))
+                        it.label = steps > 20 ? util::Format(S(Str::MotiveValue), it.label.c_str(), step * 100 / steps)
+                                              : util::Format(S(Str::LabelValue), it.label.c_str(), util::Format(S(Str::ValueOfMax), step, steps).c_str());
+                }
+            }
             if (it.label.empty()) return;  // icon without a name: logged by the navigator later
             Add(parent, it);
         } else if (game::IsTextEdit(k)) {
@@ -907,6 +966,20 @@ struct Walker {
         } else if (game::IsText(k)) {
             it.label = util::CleanForSpeech(game::Caption(k));
             if (it.label.empty()) return;
+            // The title over a disabled button of the Sim panel that says the same ("Forma
+            // física" over its bar's button): the button is read with its value.
+            for (Ptr s : game::Children(parent)) {
+                if (s == k || !game::Visible(s) || !game::IsButton(s) || game::Enabled(s) || !Overlaps(game::Area(s), game::Area(k))) continue;
+                std::string title, rest;
+                SplitTip(game::Tooltip(s), &title, &rest);
+                if (title == it.label && OnSimPanelPage(s)) return;
+            }
+            // A turn-on heading ("Me pone:"): each slot under it says it.
+            for (Ptr s : game::Children(parent)) {
+                if (s == k || !game::Visible(s) || !IsTurnOnCell(s, game::Children(s))) continue;
+                std::string heading = NearestHeadingAbove(s);
+                if (!heading.empty() && it.label.compare(0, heading.size(), heading) == 0) return;
+            }
             it.role = Role::Text;
             Add(parent, it);
         }
@@ -1023,7 +1096,7 @@ std::vector<Group> Collect(Ptr root) {
         std::vector<Item> merged;
         for (const Item& it : g.items) {
             if (!merged.empty() && it.role == Role::Text && merged.back().role == Role::Text && !it.steps &&
-                !merged.back().steps && util::StartsLowercase(it.label)) {
+                !merged.back().steps && util::StartsLowercase(it.label) && !PetTraitMark(it.widget)) {  // "entre Genio y Bobo" is a pair of its own
                 util::AppendSentence(merged.back().label, it.label);
                 UnionRect(&merged.back().rect, &merged.back().rect, &it.rect);
             } else {
