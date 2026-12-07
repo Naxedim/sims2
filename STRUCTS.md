@@ -191,6 +191,14 @@ subclass used for labels showing a value (tooltip names it).
   did not show for the mod's press. Reputation: person data 228 (0xe4), named by Live.package
   STR# 0x333 entries 3..13 "name|threshold" (0xa0780bda). The bio: the neighbor's slot 53
   (+0xd4) fills a cRZString (the popup's update, 0xa0780682; slot 49 is the first name).
+- Leftovers (FreeTime, read live 2026-12-07): "Guardar sobras" on a served dish's food makes a
+  token of the lot's inventory, category "Leftovers" (Lua `MakeTokenLeftover`), GUID the dish's
+  ("Food Dish - Serving Bowl" 0x4c32dfe0), no properties, +0x1c the category, +0x20 an id (0x1367)
+  not found in the object. The fridge's "Coger sobras" opens `cTSWinProcGrabLeftoverDialog`
+  ("Selecciona un plato"; +0x18 the Sim, +0x1c the fridge, +0x24 its cTSWinProcInventoryGrid:
+  +0x160 cTSInventoryManager, +0x164 vector<u16> of the shown token indices). While it is up each
+  stored dish stands off the lot with its food inside (container = the dish), made in the cells'
+  order; they go away on Cancel. Dev `!offlot` lists objects off the lot with their container.
 - Objects on a surface: a held object's container (+kContainer) is the surface while the tool
   holds it over one, 0 elsewhere; it then faces the surface's direction turned by the tool's
   rotation (computer at rotation 2: 0 on a table facing 0, 4 on a desk facing 4).

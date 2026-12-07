@@ -309,6 +309,13 @@ void DevCommand(const std::string& line) {
             if (SimMotive(sim, i, &v)) Log("  motive %d of %d: %.1f", i, sim, v);
         }
     }
+    else if (!strcmp(name, "offlot")) {
+        // !offlot: the objects kept off the lot (stored, held, controllers), with their container
+        for (const LotObject& o : LotObjects())
+            if (o.x < 0)
+                Log("  off-lot %d at %08x \"%s\" \"%s\" guid %08x container %d", o.id, (unsigned)o.ptr, o.name.c_str(), o.catalogName.c_str(), o.guid,
+                    ContainerOf(o.id));
+    }
     else if (!strcmp(name, "objects")) {
         Log("selected Sim: object %d", SelectedSimId());
         for (const LotObject& o : LotObjects()) {

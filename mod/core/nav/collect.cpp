@@ -147,6 +147,52 @@ Ptr MeterFor(Ptr label) {
     return sameRow ? sameRow : count == 1 ? only : 0;
 }
 
+// The fridge's "Select a plate" dialog (cTSWinProcGrabLeftoverDialog, FreeTime's "Grab
+// Leftovers"): each cell is a leftover token of the lot's inventory, its tooltip the dish's
+// catalog name ("Bol para servir"); the food is only in the thumbnail. While the dialog is up the
+// stored dishes stand off the lot with their food inside (read live 2026-12-07: "Food Dish -
+// Serving Bowl" #457 holding "Food - Chili Con Carne" #458): the cell's food is the food in the
+// n-th stored dish of that name, n its place among the cells of that name (the token's link to
+// its object, +0x20, was not found; with one leftover of a kind the pairing is exact). A tester
+// heard the plates without what was on them.
+Ptr GrabLeftoverDialog(Ptr w) {
+    for (Ptr p = game::Parent(w), i = 0; p && i < 10; p = game::Parent(p), i++)
+        if (game::ProcClass(p) == "cTSWinProcGrabLeftoverDialog") return p;
+    return 0;
+}
+
+void CollectButtons(Ptr w, const std::string& title, std::vector<Ptr>* out, int depth = 0) {
+    if (depth > 12) return;
+    for (Ptr c : game::Children(w)) {
+        if (!game::Visible(c)) continue;
+        std::string t, rest;
+        if (game::IsButton(c)) {
+            SplitTip(game::Tooltip(c), &t, &rest);
+            if (t == title) out->push_back(c);
+        }
+        CollectButtons(c, title, out, depth + 1);
+    }
+}
+
+std::string LeftoverFood(Ptr dialog, Ptr button, const std::string& title) {
+    std::vector<Ptr> cells;
+    CollectButtons(dialog, title, &cells);
+    auto at = std::find(cells.begin(), cells.end(), button);
+    if (at == cells.end()) return "";
+    int n = (int)(at - cells.begin());
+    std::vector<game::LotObject> all = game::LotObjects();
+    std::sort(all.begin(), all.end(), [](const game::LotObject& a, const game::LotObject& b) { return a.id < b.id; });
+    for (const game::LotObject& dish : all) {
+        if (dish.x >= 0 || dish.person || util::CleanForSpeech(dish.catalogName) != title) continue;
+        for (const game::LotObject& food : all) {
+            if (food.id == dish.id || game::ContainerOf(food.id) != dish.id) continue;
+            if (n-- == 0) return world::DisplayName(food);
+            break;
+        }
+    }
+    return "";
+}
+
 // Whether w is on a page of the Sim or pet panel (a cTSWinProcUCPSubPanel: personality, job,
 // chemistry, Petology...), where disabled buttons only show something.
 bool OnSimPanelPage(Ptr w) {
@@ -1059,6 +1105,10 @@ struct Walker {
             if (title.empty() && caption.empty()) title = HeadingAbove(k);
             if (title.empty() && caption.empty()) return;
             it.label = util::WithoutHotkey(title.empty() ? caption : title);
+            if (Ptr dialog = !title.empty() ? GrabLeftoverDialog(k) : 0) {
+                std::string food = LeftoverFood(dialog, k, title);
+                if (!food.empty()) it.label = util::Format(S(Str::LabelValue), it.label.c_str(), food.c_str());
+            }
             it.detail = it.label != title && !title.empty() ? title + (rest.empty() ? "" : ". " + rest) : rest;
             // A value drawn on the button (the funds, the clock): "Fondos: 83.947 simoleones".
             if (game::CaptionShown(k) && !caption.empty() && !title.empty() && caption != title)

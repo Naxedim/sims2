@@ -94,7 +94,8 @@ person data 228 by the game's own names (Live.package STR# 0x333) and Sim Bio re
 (the neighbor's slot 53); the "Go here" marker ("Destination") is no longer listed; placing's
 arrows follow the floor (out of a house on a foundation onto the yard: the cursor had stayed a
 level up, "as if in the air"), Alt+PageUp/PageDown change its floor, and a held object on a
-surface says the surface's facing. The tester's crash putting a computer on a desk was **not
+surface says the surface's facing; the fridge's leftovers dialog says each dish's food ("Bol para
+servir: Chili con carne", the stored dishes off the lot, STRUCTS.md "Leftovers"). The tester's crash putting a computer on a desk was **not
 reproduced** (17 placements on 7 desks, 4 computer models, every key path): the tester's save
 is to come.
 **`tools/game.py restore` can give the game the keyboard**: on 2026-11-10 the user's typing went

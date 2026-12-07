@@ -183,9 +183,8 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
   a desk; not reproduced on the Contreras lot (Espectrus, +K-Chapas, ZX Comodoro, Ultrapera on
   Oficinitta, Currado, FREDRIK, Mi primer castillo, Secretaria rodante, Burocrático and two tables;
   PageDown spots, arrows, Ctrl+Shift+PageDown, turning on the desk, moving the desk with the
-  computer on it): the tester's save is to come. Leftovers taken from the fridge do not say what
-  the plate holds (not looked at yet: the plate's name is the food object's; find where the game
-  keeps the dish's name). The reputation names in the other languages come from the game; only
+  computer on it): the tester's save is to come. (Leftovers: done the same day, see STRUCTS.md "Leftovers"; the
+  pairing of cells with stored dishes of the same name by order was not seen with two of a kind.) The reputation names in the other languages come from the game; only
   Spanish was heard.
 - Check in the game what the 2026-11-10 changes could not try (above). Placing: once, after six
   Ctrl+Shift+PageDown turns and the game's period key, a chair said "mirando al norte" and went
