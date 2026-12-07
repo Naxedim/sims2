@@ -673,10 +673,10 @@ void Activate() {
         return;
     }
     if (it->role == Role::InventoryItem) {
-        // The game's own path for a click on the item's cell: reward mode with the inventory's
-        // placing tool (buy mode's), then the mod's placing as for a catalog product.
+        // A click on the item's cell, as the player's: reward mode with the inventory's placing
+        // tool (buy mode's), then the mod's placing as for a catalog product once the hand holds it.
         Log("take %s (token %d) out of the inventory", it->label.c_str(), it->number);
-        if (game::TakeFromInventory(it->widget, it->number)) placement::Begin(it->label);
+        if (game::TakeFromInventory(it->widget, it->number)) placement::BeginTakeOut(it->label);
         else speech::Say(util::Format(S(Str::PlaceCannotPick), it->label.c_str()));
         return;
     }

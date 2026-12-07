@@ -40,6 +40,9 @@ void BeginMove(game::Ptr object, uint32_t guid, const std::string& name, float x
 // Delete on a door or window of the lot's things: picks it up and sells it, as the game's hand and
 // Delete do; says what came of it.
 void BeginRemove(game::Ptr object, uint32_t guid, const std::string& name, float x, float y, int level);
+// An item clicked out of the inventory (game::TakeFromInventory): placing starts once the hand
+// holds it.
+void BeginTakeOut(const std::string& name);
 bool OnKey(WPARAM vk, bool shift, bool ctrl);
 void Tick();
 

@@ -36,10 +36,12 @@ bool ReadProduct(Ptr thumbnail, Product* out);
 bool ReadRewardProduct(Ptr thumbnail, Product* out);
 
 // The Sim panel's inventory page (a window with proc cTSWinProcInventoryNew): whose it is (the
-// Sim's object id), and taking item `token` (game::InventoryItem::token) out to place it, as a
-// click on its cell does; true when the inventory's placing tool holds it.
+// Sim's object id), and taking item `token` (game::InventoryItem::token) out to place it: a click on
+// its cell with the virtual mouse, the player's own path; true when the click was sent (the hand
+// takes the item a moment later: InventoryToolActive).
 int InventorySim(Ptr inventoryWindow);
 bool TakeFromInventory(Ptr inventoryWindow, int token);
+bool InventoryToolActive();  // the hand holds an inventory item (cTSUserToolInventoryObject)
 
 void InitBuyHooks();  // from InitHooks (MinHook ready)
 

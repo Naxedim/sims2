@@ -8,6 +8,7 @@
 #include "../util/log.h"
 #include "addresses.h"
 #include "gz.h"
+#include "neighborhood.h"
 #include "rtti.h"
 
 namespace game {
@@ -53,6 +54,44 @@ std::string CatalogName(uint32_t guid) {
 
 namespace {
 
+bool StartsWithNoCase(const std::string& s, const char* prefix) {
+    size_t n = strlen(prefix);
+    return s.size() >= n && _strnicmp(s.c_str(), prefix, n) == 0;
+}
+
+// A catalog name with "%s" is filled in by the object (the game does it on screen): a grave or urn
+// ("Aquí yace %s", OBJDs "UrnStone - ...", 9 of them in EP4's objects.package) holds the dead Sim's
+// neighbor id in attribute 1 ("Original Ghost nID", their STR# 0x100); a business deed ("Escritura
+// de %s", "Deed - Commercial Lot") its lot's id in attribute 0 ("Lot ID"). Anything else, or no
+// name found, loses the "%s" (a tester heard "Aquí yace %s").
+std::string FillCatalogName(Ptr o, const std::string& internalName, std::string name) {
+    size_t at = name.find("%s");
+    if (at == std::string::npos) return name;
+    auto attribute = [&](int index) {
+        int count = Rd<int16_t>(o + addr::object::kAttributeCount);
+        Ptr values = Rd<Ptr>(o + addr::object::kAttributes);
+        return index < count && values ? (int)Rd<int16_t>(values + 2 * index) : 0;
+    };
+    std::string with;
+    if (StartsWithNoCase(internalName, "UrnStone")) {
+        std::string first, last;
+        if (NeighborName(attribute(1), &first, &last)) with = last.empty() ? first : first + " " + last;
+    } else if (StartsWithNoCase(internalName, "Deed")) {
+        int lot = attribute(0);
+        for (const LotEntry& l : Lots())
+            if (lot && l.id == lot) with = l.name;
+    }
+    name.replace(at, 2, with);
+    if (with.empty()) {  // "Aquí yace " -> "Aquí yace"
+        std::string out;
+        for (char c : name)
+            if (c != ' ' || (!out.empty() && out.back() != ' ')) out += c;
+        while (!out.empty() && out.back() == ' ') out.pop_back();
+        name = out;
+    }
+    return name;
+}
+
 bool Fill(Ptr o, int id, LotObject* out) {
     if (!IsKindOf(o, "cTSObject")) return false;
     out->id = id;
@@ -93,7 +132,7 @@ bool Fill(Ptr o, int id, LotObject* out) {
         out->functionFlags = Rd<uint16_t>(def + addr::objd::kFunctionFlags);
         out->roomFlags = Rd<uint16_t>(def + addr::objd::kRoomFlags);
     }
-    if (out->guid && !out->person) out->catalogName = CatalogName(out->guid);
+    if (out->guid && !out->person) out->catalogName = FillCatalogName(o, out->name, CatalogName(out->guid));
     if (out->x >= 0) out->room = RoomAt(out->x, out->y, out->level);
     out->direction = ((Rd<int16_t>(o + addr::object::kDirection) % 8) + 8) % 8;
     if (def && !out->type) out->type = Rd<uint16_t>(def + addr::objd::kType);

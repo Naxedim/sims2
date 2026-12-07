@@ -503,23 +503,21 @@ constexpr int kTokens = 0x14;
 constexpr int kTokenGuid = 8, kTokenFlags = 0xc;
 }  // namespace inventory
 
-// Taking an item out of the inventory, as a click on its cell does (static analysis 2026-11-10,
-// the cell click 0xa0670201): the proc's 0xa06692f4, thiscall (u16 token index) ret 4, gives the
-// item's cTSObject (made out of the world, or reused), whose slot 47 is its object id; the Sim
-// panel's rewards proc (cTSWinProcPanelRewards, +0x20 its tab: 3 the inventory) then hands it over
-// through 0xa066c662, thiscall (object id, bool) ret 8, which calls the main toolbar's slot 49
-// (0xa06209c2, thiscall (object id, bool inventory) ret 8, on the toolbar interface the cdecl
-// getter 0xa020de51 returns): reward mode (cTSUIModeReward) with cTSUserToolInventoryObject, a
-// cTSUserToolObject (buy mode's placing, the same picks and verdict).
+// Taking an item out of the inventory is a click on its cell (the virtual mouse on the cell's
+// overlay button, id 0xa003), the player's own path: the cell click (cTSWinProcInventoryNew slot
+// 40, 0xa0670201) selects the item and makes the page's item windows (+0x190, +0x194) before the
+// hand takes it (reward mode, cTSUserToolInventoryObject, a cTSUserToolObject). Until 2026-12-07 the
+// mod called the hand-over (0xa066c662) without the click: +0x194 stayed null and putting the item
+// down crashed the game (0xa066ad47 reads [+0x194]+8 to refresh the page; the tester's computer,
+// reproduced on his save). The page keeps its stacks at +0x180/+0x184 (16 bytes each, +4/+8 a
+// vector<int> of token indices); the cell window of stack i (proc cTSWinProcInventoryThumbnailNew)
+// has id i (read live: stack 0 [22] the computer in cell 0, stack 1 [91, 95] two MP3 players).
 namespace inventory_pick {
-constexpr uintptr_t kItemObject = 0xa06692f4;
-constexpr int kObjectSlotId = 47;
-constexpr uintptr_t kObjectIdFn = 0xa052fbe0;
-constexpr uintptr_t kPanelHand = 0xa066c662;
-constexpr uintptr_t kToolbar = 0xa020de51;
-constexpr int kToolbarSlotPlace = 49;
-constexpr uintptr_t kToolbarPlaceFn = 0xa06209c2;
 constexpr int kInventorySim = 0x17a;  // cTSWinProcInventoryNew: short, the Sim's object id
+constexpr int kStacks = 0x180;        // begin, end
+constexpr int kStackSize = 16;
+constexpr int kStackTokens = 4;       // begin, end of the stack's token indices (int)
+constexpr uint32_t kCellButton = 0xa003;  // the cell's "overlay button" (tooltip: the item's name)
 }  // namespace inventory_pick
 
 // A neighbor's looks (Lua's getOutfitProperty, 0xa0566b20): cTSNeighbor slot 44 (0xa04b7fc0),

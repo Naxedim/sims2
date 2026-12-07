@@ -71,8 +71,10 @@ struct State {
     bool selling = false;         // Delete was pressed
     ULONGLONG sellAt = 0;
     bool removing = false;        // Delete on a door or window: picked up only to be sold
+    bool takingOut = false;       // an inventory item's cell was clicked: wait for the hand (pickAt)
     bool door = false;            // Enter put down a door: is it usable? (doorX, doorY, doorDirection)
     int placedId = 0;             // Enter put down this object (not a door): can Sims get to it?
+    uint32_t placedGuid = 0;      // and its GUID
     int doorX = 0, doorY = 0, doorDirection = 0;
     // The room the last line named (said again when it changes: "leaving X, entering Y").
     int lastRoom = -2, lastRoomLevel = 0;
@@ -1000,8 +1002,16 @@ void BeginRemove(game::Ptr object, uint32_t guid, const std::string& name, float
     if (!g.removing) speech::Say(util::Format(S(Str::PortalNotRemoved), name.c_str()));
 }
 
+void BeginTakeOut(const std::string& name) {
+    g = State();
+    g.name = name;
+    g.active = true;
+    g.takingOut = true;
+    g.pickAt = GetTickCount64();
+}
+
 bool OnKey(WPARAM vk, bool shift, bool ctrl) {
-    if (!g.active || g.pickingUp || g.removing) return false;
+    if (!g.active || g.pickingUp || g.removing || g.takingOut) return false;
     int step = shift ? 5 : 1;
     switch (vk) {
     case VK_UP: if (ctrl) return false; MoveBy(0, -step); return true;
@@ -1067,6 +1077,7 @@ bool OnKey(WPARAM vk, bool shift, bool ctrl) {
         g.doorY = held.y >= 0 ? (int)std::floor(held.y) : g.y;
         g.doorDirection = held.direction;
         g.placedId = g.door || held.objectType == 9 ? 0 : HeldId(held);
+        g.placedGuid = held.guid;
         game::MouseClick(kSceneX + (g.jitter ? 1 : 0), kSceneY);
         g.placing = true;
         g.placedAt = GetTickCount64();
@@ -1115,6 +1126,18 @@ void Tick() {
     ULONGLONG now = GetTickCount64();
     if (!world::LotViewActive()) {
         Stop();
+        return;
+    }
+    if (g.takingOut) {
+        if (game::InventoryToolActive()) {
+            std::string name = g.name;
+            Begin(name);
+        } else if (now - g.pickAt > 2000) {
+            std::string name = g.name;
+            Log("inventory: the hand took nothing");
+            Stop();
+            speech::Say(util::Format(S(Str::PlaceCannotPick), name.c_str()));
+        }
         return;
     }
     if (g.pickingUp) {
@@ -1193,6 +1216,15 @@ void Tick() {
             else if (use == 2) line += ". " + std::string(S(Str::NobodyReaches));
             else if (use == 1) line += ". " + std::string(S(Str::SimsCanUse));
             g.placedId = 0;
+        }
+        // From the inventory the game hands over the next item, not another copy (read live
+        // 2026-12-07: the computer put down, the hand held the MP3 player): say what it holds now.
+        if (holding && held.guid && g.placedGuid && held.guid != g.placedGuid) {
+            std::string next = game::CatalogName(held.guid);
+            if (!next.empty() && next[0] != '*') {
+                g.name = util::CleanForSpeech(next);
+                line += ". " + util::Format(S(Str::PlaceBegin), g.name.c_str());
+            }
         }
         buffers::Event(line);
         g.placing = false;

@@ -177,6 +177,20 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
     (`nav::RightClick`); a held want says "bloqueado" (its padlock, child 0xd of "want data"),
     the press says "bloqueado" / "desbloqueado". Seen live: the padlock on "Ir a nadar".
 
+- 2026-12-07, a tester heard "Aquí yace %s, Sala de estar...": graves and urns (OBJDs "UrnStone -
+  ...", 9 in EP4's objects.package, all named "Here Lies %s") keep the dead Sim's neighbor id in
+  attribute 1 ("Original Ghost nID", their STR# 0x100); the mod fills the name from it
+  (`FillCatalogName` in `game/objects.cpp`), and a business deed's "Escritura de %s" from its
+  attribute 0 (the lot id); otherwise the "%s" is dropped. Not seen live: no grave nor deed on
+  the Contreras lot.
+- 2026-12-07, the tester's crash putting a computer on a desk: it came from the inventory
+  ("Ordenador del señor Humble"). Reproduced on his save and fixed (CLAUDE.md, STRUCTS.md
+  "inventory page"): the mod clicks the item's cell, as a player does. Seen live: the computer
+  on a new desk, two MP3 players, the inventory emptied, the next item named after each.
+  Seen on the way, not followed up: on that lot the first catalog pick after entering buy mode
+  left the hand empty ("held object 0") until the camera was turned (with Period) to look
+  south; a catalog product the player picks would then go nowhere.
+
 ## Next
 
 - The 2026-12-07 tester feedback, still open: the game crashed for a tester putting a computer on

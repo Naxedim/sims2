@@ -326,34 +326,27 @@ bool TakeFromInventory(Ptr inventoryWindow, int token) {
     namespace ip = addr::inventory_pick;
     Ptr proc = CompleteObject(Proc(inventoryWindow));
     if (!IsKindOf(proc, "cTSWinProcInventoryNew") || token < 0) return false;
-    Ptr panel = 0;
-    for (Ptr w = Parent(inventoryWindow); w && !panel; w = Parent(w)) {
-        Ptr p = CompleteObject(Proc(w));
-        if (p && IsKindOf(p, "cTSWinProcPanelRewards")) panel = p;
+    // The stack that holds the token: its index is its cell's window id.
+    int stack = -1;
+    Ptr b = Rd<Ptr>(proc + ip::kStacks), e = Rd<Ptr>(proc + ip::kStacks + 4);
+    int stacks = b && e > b ? (int)((e - b) / ip::kStackSize) : 0;
+    for (int i = 0; i < stacks && i < 200 && stack < 0; i++) {
+        Ptr tb = Rd<Ptr>(b + i * ip::kStackSize + ip::kStackTokens);
+        Ptr te = Rd<Ptr>(b + i * ip::kStackSize + ip::kStackTokens + 4);
+        for (Ptr t = tb; t && t < te && t < tb + 4 * 1000; t += 4)
+            if (Rd<int>(t) == token) stack = i;
     }
-    typedef Ptr(__thiscall * ItemFn)(Ptr, int);
-    typedef int16_t(__thiscall * IdFn)(Ptr);
-    typedef void(__thiscall * HandFn)(Ptr, int, int);
-    typedef Ptr(__cdecl * ToolbarFn)();
-    typedef void(__thiscall * PlaceFn)(Ptr, int, int);
-    Ptr obj = 0;
-    if (!Guarded([&] { obj = ((ItemFn)Va(ip::kItemObject))(proc, token & 0xffff); }) || !obj || !IsKindOf(obj, "cTSObject"))
-        return false;
-    Ptr idSlot = Rd<Ptr>(Rd<Ptr>(obj) + 4 * ip::kObjectSlotId);
-    if (idSlot != Va(ip::kObjectIdFn)) return false;
-    int id = 0;
-    if (!Guarded([&] { id = ((IdFn)idSlot)(obj); }) || id <= 0) return false;
-    // The panel's own hand first (keeps its buttons in step), else the toolbar's call it makes.
-    if (panel) Guarded([&] { ((HandFn)Va(ip::kPanelHand))(panel, id, 1); });
-    if (IsKindOf(CurrentTool(), "cTSUserToolInventoryObject")) return true;
-    Ptr toolbar = 0;
-    if (!Guarded([&] { toolbar = ((ToolbarFn)Va(ip::kToolbar))(); }) || !toolbar) return false;
-    Ptr placeSlot = Rd<Ptr>(Rd<Ptr>(toolbar) + 4 * ip::kToolbarSlotPlace);
-    if (placeSlot != Va(ip::kToolbarPlaceFn)) return false;
-    Guarded([&] { ((PlaceFn)placeSlot)(toolbar, id, 1); });
-    Log("inventory: token %d object %d, tool %s", token, id, ClassName(CurrentTool()).c_str());
-    return IsKindOf(CurrentTool(), "cTSUserToolInventoryObject");
+    Ptr button = 0;
+    for (Ptr cell : Children(inventoryWindow)) {
+        if ((int)WinId(cell) != stack || ProcClass(cell) != "cTSWinProcInventoryThumbnailNew") continue;
+        for (Ptr c : Children(cell))
+            if (WinId(c) == ip::kCellButton) button = c;
+    }
+    Log("inventory: token %d in stack %d of %d, cell button %p", token, stack, stacks, (void*)button);
+    return button && Visible(button) && ClickWindow(button);
 }
+
+bool InventoryToolActive() { return IsKindOf(CurrentTool(), "cTSUserToolInventoryObject"); }
 
 void InitBuyHooks() {
     HookGame("cTSUserToolBase::Pick", addr::tool::kPick, (void*)PickDetour, (void**)&g_pick);

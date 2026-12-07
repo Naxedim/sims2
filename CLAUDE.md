@@ -95,9 +95,15 @@ person data 228 by the game's own names (Live.package STR# 0x333) and Sim Bio re
 arrows follow the floor (out of a house on a foundation onto the yard: the cursor had stayed a
 level up, "as if in the air"), Alt+PageUp/PageDown change its floor, and a held object on a
 surface says the surface's facing; the fridge's leftovers dialog says each dish's food ("Bol para
-servir: Chili con carne", the stored dishes off the lot, STRUCTS.md "Leftovers"). The tester's crash putting a computer on a desk was **not
-reproduced** (17 placements on 7 desks, 4 computer models, every key path): the tester's save
-is to come.
+servir: Chili con carne", the stored dishes off the lot, STRUCTS.md "Leftovers"). The tester's crash putting a computer on a desk
+(2026-12-07) was the **inventory**: reproduced on his save (his N001, Vista Gentil, the schlude
+lot; ours is in `sims-backups\2026-12-07-our-N001`), caught with a read-only Frida exception
+handler (the game dies silently: no Windows event, no dump). The mod took items out by calling
+the hand-over itself; the page's item windows (+0x194) are only made by a click on the item's
+cell, and putting the item down refreshes them: null read, the game gone. Now the mod clicks the
+cell with the virtual mouse (`game::TakeFromInventory`, `placement::BeginTakeOut`; STRUCTS.md
+"inventory page"); checked live: the computer on the new desk, both MP3 players, the inventory
+emptied. After an inventory item goes down the game hands over the next one: the mod names it.
 **`tools/game.py restore` can give the game the keyboard**: on 2026-11-10 the user's typing went
 into the game after it (opening video capture); restore only when the user is away from the keyboard.
 Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARGETS.md`; layouts:

@@ -402,8 +402,14 @@ lot loaded holds 0 in its own +0x2f4 (its parts point at it) until the lot loads
   vector of 16-byte stacks (+4/+8 a vector<int> of token indices). The Sim's inventory: the object's
   interface 0x5a69d3d5, slot 146; tokens +0x14/+0x18, a token's GUID +8, u16 flags +0xc (shown: 1
   set, 2 and 4 clear). Read live on Carlos: empty. Taking one out: addresses.h `inventory_pick`
-  (reward mode, `cTSUserToolInventoryObject` subclassing the object tool). Not yet tried live: no
-  item could be put in an inventory on the Contreras lot.
+  (reward mode, `cTSUserToolInventoryObject` subclassing the object tool). Read live 2026-12-07 on
+  the tester's save: +0x180/+0x184 the stacks (stack 0 tokens [22], stack 1 [91, 95]); each cell
+  is a child window with proc `cTSWinProcInventoryThumbnailNew` and id = its stack's index, its
+  "overlay button" 0xa003 tooltip the item's name. +0x190 / +0x194 are null until a cell is
+  clicked (slot 40, 0xa0670201, builds them); 0xa066ab33 (slot 58 of the interface the page gets
+  through 0xd25193b6, called on message 0x98 after an item is put down) reads [+0x194]+8 at
+  0xa066ad47: null when the hand-over was called without the click (the tester's crash). Once
+  the item is down the page selects the next stack and the hand holds it.
 - Memories (static analysis 2026-11-15, not yet seen live): the Simology page's
   `cTSWinProcPanelMemories` (a cTSWinProcGrid; cells in the FlatRects 0x1006 / 0x2006 of UI
   0x49064820's "memories sub") keeps at +0x174/+0x178 a vector of `cITSMemoryInstance*` (the
