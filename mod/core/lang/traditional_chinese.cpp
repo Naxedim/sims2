@@ -473,6 +473,9 @@ const Translation kEntries[] = {
     {Str::WantLocked, "已鎖定"},
     {Str::WantUnlocked, "已解鎖"},
     {Str::KeysButton, "此畫面的按鍵"},
+    {Str::JobFriendsMissing, "%s：%d，下次升遷還需要%d"},
+    {Str::NoBio, "沒有寫簡介"},
+    {Str::KeysPlacingFloors, "按住Alt加Page Up或Page Down：上一層或下一層。方向鍵會自己跟著地面走，從房子出到院子再回來；樓層改變時會說出來。"},
 };
 
 }  // namespace

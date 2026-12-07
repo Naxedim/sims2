@@ -475,6 +475,9 @@ const Translation kEntries[] = {
     {Str::WantLocked, "ロック中"},
     {Str::WantUnlocked, "ロック解除"},
     {Str::KeysButton, "この画面のキー"},
+    {Str::JobFriendsMissing, "%s：%d、次の昇進にはあと%d必要"},
+    {Str::NoBio, "プロフィールは書かれていません"},
+    {Str::KeysPlacingFloors, "AltとPage UpまたはPage Down：上または下の階。矢印キーは自動で床に沿って進みます。家から庭へ出て、また戻ります。階が変わるとそれを言います。"},
 };
 
 }  // namespace

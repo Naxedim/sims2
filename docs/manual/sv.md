@@ -95,7 +95,9 @@ Sidan Kemi (Nattliv) säger varje egenskap med sin rubrik: preferens eller det s
 
 Spelets alternativ (knappen Alternativ på kontrollpanelen) läses på samma sätt: varje val säger sin inställning ("Skuggor: Hög") och skjutreglagen, som musikens volym, ändras med Pil vänster och Pil höger ("Musik, skjutreglage, 35 av 100"). En radiostations låtar är en egen grupp; Enter slår på eller av en låt.
 
-Jobbsidan säger simmens arbetstider; Enter på dem lägger till när samåkningen kommer. För att säga upp ett jobb, ring till jobbet på telefonen. Varje färdighet säger sin nivå och, när nästa befordran kräver mer, hur mycket: "Matlagning, 2 av 10, nästa befordran kräver 4".
+Jobbsidan säger simmens arbetstider; Enter på dem lägger till när samåkningen kommer. För att säga upp ett jobb, ring till jobbet på telefonen. Varje färdighet säger sin nivå och, när nästa befordran kräver mer, hur mycket: "Matlagning, 2 av 10, nästa befordran kräver 4". Prestationsstapeln säger hur full den är ("Prestation, 87 procent"), och familjevännerna hur många simmen har och hur många till som behövs för nästa befordran ("Familjevänner: 4, 1 till behövs för nästa befordran").
+
+Personligheten på sidan Simologi säger varje par av egenskaper med sitt värde; Enter på ett par säger beskrivningen av varje egenskap, den vänstra först. Rykte (Lägenhetsliv) säger simmens rykte med spelets ord ("Rykte: Respekterad invånare"), och Enter förklarar det. Enter på Sim-biografi läser simmens biografi.
 
 ### Välja simmar och kameran
 
@@ -202,6 +204,7 @@ Enter på en produkt plockar upp den. Modden hittar varje plats på tomten där 
 | Ctrl+Skift+Page Down, Page Up | Bredvid tomtens föremål, de närmaste först, vänd mot dem när det går. |
 | Pilar | Flyttar den i stället en ruta (Skift: fem): om den får plats, vad den krockar med, rummet när det byts, väggarna runt den, åt vilket håll den är vänd och vad den är vänd mot (även längre bort: "mot Soffa, 3 rutor bort"), rutan; sedan rutans ljud. Väggar, staket och fönster stoppar det; dörrar släpper igenom det. |
 | Alt+Pilar | Samma sak, genom väggar. |
+| Alt+Page Up, Alt+Page Down | Våningen över eller under. Piltangenterna följer också golvet av sig själva: från ett hus på en grund ner i trädgården och upp på grunden igen; våningen sägs när den ändras ("våning 0: får plats..."). |
 | Home | Tillbaka till den valda simmen. |
 | Enter | Köper den där; spelet ger dig ett nytt exemplar tills du trycker Escape. |
 | Escape | Slutar placera (ett flyttat föremål går tillbaka). |

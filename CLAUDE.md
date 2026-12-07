@@ -86,6 +86,17 @@ say when a family Sim is cold, freezing, hot or overheating (Seasons' body tempe
 data 20, the game's thresholds 29 / 84; dev `!setpd <index> <value> [id]` sets person data).
 The aspiration meter says its level's colour (platinum ... red), and Shift+Enter right-clicks
 the focused item (`nav::RightClick`): on a want or fear it is the game's hold (padlock).
+Since 2026-12-07 (a tester's messages; checked live on the Contreras lot): the job page says the
+performance bar ("Rendimiento, 87 por ciento") and the family friends with how many are missing
+(labels 0x4c3cc65c / 0x4c3cc65d: "4, faltan 1"); a label belongs to the step bar whose height it
+covers most (each personality description was the next trait's); Simology's Reputation says
+person data 228 by the game's own names (Live.package STR# 0x333) and Sim Bio reads the bio
+(the neighbor's slot 53); the "Go here" marker ("Destination") is no longer listed; placing's
+arrows follow the floor (out of a house on a foundation onto the yard: the cursor had stayed a
+level up, "as if in the air"), Alt+PageUp/PageDown change its floor, and a held object on a
+surface says the surface's facing. The tester's crash putting a computer on a desk was **not
+reproduced** (17 placements on 7 desks, 4 computer models, every key path): the tester's save
+is to come.
 **`tools/game.py restore` can give the game the keyboard**: on 2026-11-10 the user's typing went
 into the game after it (opening video capture); restore only when the user is away from the keyboard.
 Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARGETS.md`; layouts:

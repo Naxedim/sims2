@@ -88,6 +88,28 @@ bool SiblingShows(Ptr w, const std::string& text) {
     return false;
 }
 
+// The step bar on a label's row: of the bars beside it, the one whose height it covers most. A
+// label is taller than its row and overlaps the next one: a tester heard each personality bar's
+// description as the next trait's (2026-12-07). By the share of the bar's height, not pixels: the
+// tall fitness bar at the page's side overlaps every trait name more than its own row does.
+Ptr RowBar(Ptr label) {
+    RECT l = game::Area(label);
+    Ptr best = 0;
+    int bestOverlap = 0;
+    for (Ptr s : game::Children(game::Parent(label))) {
+        int step, steps;
+        if (s == label || !game::Visible(s) || !game::StepBar(s, &step, &steps)) continue;
+        RECT b = game::Area(s);
+        if (b.bottom <= b.top) continue;
+        int overlap = (std::min(l.bottom, b.bottom) - std::max(l.top, b.top)) * 1000 / (b.bottom - b.top);
+        if (overlap > bestOverlap) {
+            bestOverlap = overlap;
+            best = s;
+        }
+    }
+    return best;
+}
+
 // The trait names on a step bar's row (personality bars have two), empty for a plain meter.
 std::string StepBarLabels(Ptr bar) {
     RECT r = game::Area(bar);
@@ -95,7 +117,7 @@ std::string StepBarLabels(Ptr bar) {
     for (Ptr s : game::Children(game::Parent(bar))) {
         if (!game::Visible(s) || !game::IsKindOf(s, "cTSWinTextLabel")) continue;
         RECT l = game::Area(s);
-        if (l.bottom <= r.top || l.top >= r.bottom) continue;
+        if (RowBar(s) != bar) continue;
         if (l.right <= r.left + 4) left = game::Caption(s);
         else if (l.left >= r.right - 4) right = game::Caption(s);
     }
@@ -655,18 +677,22 @@ struct Walker {
         if (!game::StepBar(k, &step, &steps)) return false;
         if (game::Caption(k) == "total") return true;
         RECT r = game::Area(k);
-        std::string left, right, detail;
+        std::string left, right, leftRest, rightRest;
         for (Ptr s : game::Children(parent)) {
             if (!game::Visible(s) || !game::IsKindOf(s, "cTSWinTextLabel")) continue;
             RECT l = game::Area(s);
-            if (l.bottom <= r.top || l.top >= r.bottom) continue;  // another row
+            if (RowBar(s) != k) continue;  // another row
             std::string title, rest;
             SplitTip(game::Tooltip(s), &title, &rest);
             if (title.empty()) title = util::CleanForSpeech(game::Caption(s));
-            if (l.right <= r.left + 4) left = title;
-            else if (l.left >= r.right - 4) right = title;
-            util::AppendSentence(detail, rest);
+            if (l.right <= r.left + 4) left = title, leftRest = rest;
+            else if (l.left >= r.right - 4) right = title, rightRest = rest;
         }
+        // Each trait's description after its name, the left one first (the window order put the
+        // right one first: a tester heard "the next trait's" description).
+        std::string detail;
+        if (!leftRest.empty()) util::AppendSentence(detail, left + ": " + leftRest);
+        if (!rightRest.empty()) util::AppendSentence(detail, right + ": " + rightRest);
         // A bar without both trait names is a meter (the age's days) or a part of another bar.
         if (left.empty() || right.empty()) return true;
         // Only Create a Sim (where the points left show on a "total" bar) lets them change; the
@@ -780,6 +806,114 @@ struct Walker {
         return true;
     }
 
+    // The personality page's "Reputation" (0x100e) and "Sim Bio" (0x100d) buttons: the game
+    // shows each in a popup (cTSWinProcReputationDialog, cTSWinProcSimBioPopup) a tester could not
+    // read ("Enter does nothing, the mouse shows it"). Read-only items here: the reputation's
+    // name on the button, the bio on Enter (its details).
+    bool PersonalityExtra(Ptr k, Ptr groupKey) {
+        uint32_t id = game::WinId(k);
+        if ((id != 0x100e && id != 0x100d) || !game::IsButton(k)) return false;
+        if (game::ProcClass(game::Parent(k)) != "cTSWinProcPanelPersonality") return false;
+        int sim = game::SelectedSimId();
+        std::string title, rest;
+        SplitTip(game::Tooltip(k), &title, &rest);
+        if (!sim || title.empty()) return false;
+        Item it;
+        it.widget = k;
+        it.role = Role::Text;
+        it.rect = game::ScreenRect(k);
+        if (id == 0x100e) {
+            int value;
+            if (!game::PersonDatum(sim, game::addr::person::kDataReputation, &value)) return false;
+            std::string name = ReputationName(value);
+            it.label = util::Format(S(Str::LabelValue), title.c_str(), name.empty() ? std::to_string(value).c_str() : name.c_str());
+            it.detail = util::CleanForSpeech(game::GameString("Live.package", 0x333, 1));
+        } else {
+            it.label = title;
+            it.detail = util::CleanForSpeech(Bio(sim));
+            if (it.detail.empty()) it.detail = S(Str::NoBio);
+        }
+        Add(groupKey, it);
+        return true;
+    }
+
+    // The reputation's name: Live.package STR# 0x333 entries 3..13, "name|threshold", the first
+    // whose threshold t has value <= t (t < 0) or value < t + 20 (the popup's own rule).
+    static std::string ReputationName(int value) {
+        for (int i = 0; i <= 10; i++) {
+            std::string entry = game::GameString("Live.package", 0x333, 3 + i);
+            size_t bar = entry.rfind('|');
+            if (bar == std::string::npos) return "";
+            int t = atoi(entry.c_str() + bar + 1);
+            if ((t < 0 && value <= t) || (t >= 0 && (value < t + 20 || i == 10))) return entry.substr(0, bar);
+        }
+        return "";
+    }
+
+    // A Sim's bio, read again at most every few seconds (the page is collected often).
+    static std::string Bio(int sim) {
+        static int s_sim = 0;
+        static ULONGLONG s_at = 0;
+        static std::string s_bio;
+        ULONGLONG now = GetTickCount64();
+        if (sim != s_sim || now - s_at > 5000) {
+            s_bio.clear();
+            game::SimBio(sim, &s_bio);
+            s_sim = sim;
+            s_at = now;
+        }
+        return s_bio;
+    }
+
+    // The job page's family friends (window 0xa8): how many the Sim has (label 0x4c3cc65c) and, in
+    // brackets, how many more the next promotion needs (0x4c3cc65d; the game's own tooltip says
+    // so). One item: a tester heard only "0", without what it counted nor what was missing.
+    bool JobFriends(Ptr k, Ptr groupKey) {
+        if (game::WinId(k) != 0xa8 || game::Caption(k) != "Friends") return false;
+        std::string have, missing, title, rest;
+        for (Ptr c : game::Children(k)) {
+            if (!game::Visible(c) || !game::IsKindOf(c, "cTSWinTextLabel")) continue;
+            std::string digits;
+            for (char ch : game::Caption(c))
+                if (ch >= '0' && ch <= '9') digits += ch;
+            if (game::WinId(c) == 0x4c3cc65c) have = digits;
+            else if (game::WinId(c) == 0x4c3cc65d) missing = digits;
+            if (title.empty()) SplitTip(game::Tooltip(c), &title, &rest);
+        }
+        if (have.empty() || title.empty()) return true;
+        Item it;
+        it.widget = k;
+        it.role = Role::Text;
+        it.label = !missing.empty() && missing != "0"
+                       ? util::Format(S(Str::JobFriendsMissing), title.c_str(), atoi(have.c_str()), atoi(missing.c_str()))
+                       : util::Format(S(Str::LabelValue), title.c_str(), have.c_str());
+        it.detail = rest;
+        it.rect = game::ScreenRect(k);
+        Add(groupKey, it);
+        return true;
+    }
+
+    // A meter named by the button over it (the job page's "Performance Bar", a
+    // cTSWinProcGradientFillBar under a "Rendimiento" button): "Rendimiento, 87 por ciento". A
+    // tester could not read a Sim's performance at work: the button alone said nothing of it.
+    bool NamedMeter(Ptr k, Ptr groupKey) {
+        if (game::ProcClass(k) != "cTSWinProcGradientFillBar" || game::Caption(k) == "aspiration bar") return false;
+        int percent;
+        if (!game::MeterPercent(k, &percent)) return false;
+        std::string title, rest;
+        for (Ptr c : game::Children(k))
+            if (game::Visible(c) && game::IsButton(c) && title.empty()) SplitTip(game::Tooltip(c), &title, &rest);
+        if (title.empty()) return false;
+        Item it;
+        it.widget = k;
+        it.role = Role::Text;
+        it.label = util::Format(S(Str::MotiveValue), title.c_str(), percent);
+        it.detail = rest;
+        it.rect = game::ScreenRect(k);
+        Add(groupKey, it);
+        return true;
+    }
+
     // A song of a radio station's list (cTSWinProcTrackItem: an "Enable" box and the title): one
     // item, the title, on when the station plays it; Enter switches it.
     bool TrackItem(Ptr k, Ptr groupKey) {
@@ -856,6 +990,9 @@ struct Walker {
             if (RadioRow(k, w)) continue;
             if (ScrollSlider(k, w)) continue;
             if (AspirationMeter(k, w)) continue;
+            if (JobFriends(k, w)) continue;
+            if (PersonalityExtra(k, w)) continue;
+            if (NamedMeter(k, w)) continue;
             if (TrackItem(k, w)) continue;
             if (StepBarItem(k, w, w)) continue;
             std::vector<Ptr> grandKids = game::Children(k);

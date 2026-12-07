@@ -512,6 +512,9 @@ const Translation kEntries[] = {
     {Str::WantLocked, "gesperrt"},
     {Str::WantUnlocked, "entsperrt"},
     {Str::KeysButton, "Tasten für diesen Bildschirm"},
+    {Str::JobFriendsMissing, "%s: %d, für die nächste Beförderung fehlen noch %d"},
+    {Str::NoBio, "keine Biografie geschrieben"},
+    {Str::KeysPlacingFloors, "Alt mit Bild auf und Bild ab: die Etage darüber oder darunter. Die Pfeile folgen dem Boden von selbst, aus einem Haus in den Garten und zurück; die Etage wird gesagt, wenn sie sich ändert."},
 };
 
 }  // namespace

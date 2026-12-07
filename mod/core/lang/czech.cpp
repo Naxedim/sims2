@@ -497,6 +497,11 @@ const Translation kEntries[] = {
     {Str::WantLocked, "zamčeno"},
     {Str::WantUnlocked, "odemčeno"},
     {Str::KeysButton, "Klávesy této obrazovky"},
+    {Str::JobFriendsMissing, "%s: %d, do dalšího povýšení chybí ještě %d"},
+    {Str::NoBio, "životopis není napsaný"},
+    {Str::KeysPlacingFloors,
+     "Alt+Page Up a Page Down: podlaží nad nebo pod. Šipky samy sledují podlaží, z domu na zahradu a zpět; "
+     "podlaží se řekne, když se změní."},
 };
 
 }  // namespace

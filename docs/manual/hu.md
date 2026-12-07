@@ -130,7 +130,9 @@ A Kémia oldal (Éjszakai élet) minden tulajdonságot a címével mond: vonzer�
 
 A játék beállításait (a vezérlőpult Beállítások gombja) ugyanígy olvassa: minden választás elmondja a beállítását („Árnyékok: Magas”), a csúszkák, például a zene hangereje, a Balra és a Jobbra nyíllal változnak („Zene, csúszka, 35 / 100”). Egy rádióállomás dalai külön csoportot alkotnak; az Enter be- vagy kikapcsol egy dalt.
 
-A munka oldala megmondja a sim munkaidejét; az Enter rajta hozzáteszi, mikor jön a közös autó. Felmondáshoz telefonon hívd a munkahelyet. Minden képesség elmondja a szintjét, és ha a következő előléptetéshez több kell, mennyi: „Főzés, 2/10, a következő előléptetéshez 4 kell”.
+A munka oldala megmondja a sim munkaidejét; az Enter rajta hozzáteszi, mikor jön a közös autó. Felmondáshoz telefonon hívd a munkahelyet. Minden képesség elmondja a szintjét, és ha a következő előléptetéshez több kell, mennyi: „Főzés, 2/10, a következő előléptetéshez 4 kell”. A teljesítménysáv megmondja, mennyire telt meg („Munkahelyi teljesítmény, 87 százalék”), a baráti kapcsolatok pedig azt, hány barátja van a simnek, és hány kell még a következő előléptetéshez („Baráti kapcsolatok: 4, a következő előléptetéshez még 1 kell”).
+
+A Simológia oldal Személyiség része minden tulajdonságpárt az értékével mond; az Enter az egyiken mindkét tulajdonság leírását elmondja, előbb a bal oldaliét. A Hírnév (Nagyvárosi élet) a sim hírnevét a játék szavaival mondja („Hírnév: Lelkes lakos”), és az Enter elmagyarázza. Az Enter a Sim életrajzán felolvassa a sim életrajzát.
 
 ### Simek kiválasztása és a kamera
 
@@ -256,6 +258,7 @@ irányban, a kiválasztott Simhez legközelebbitől kezdve.
 | Control+Shift+Page Down, Page Up | A telek tárgyai mellé, a legközelebbitől, feléjük fordítva, ha elfér. |
 | Nyilak | Ehelyett egy mezővel mozgatja (Shift: öttel): elfér-e, mibe ütközik, a szobát, amikor megváltozik, a körülötte lévő falakat, merre néz és mi felé (távolabbra is: „felé: Kanapé, 3 mezőnyire”), a mezőt; aztán a mező hangjait. A falak, kerítések és ablakok megállítják; az ajtók átengedik. |
 | Alt+Nyilak | Ugyanez, falakon át. |
+| Alt+Page Up, Alt+Page Down | A fölötte vagy alatta lévő szint. A nyilak maguktól is követik a szintet: egy alapzaton álló házból le a kertbe, majd vissza fel az alapzatra; a szintet kimondja, amikor változik („0. szint: elfér...”). |
 | Home | Vissza a kiválasztott Simhez. |
 | Enter | Megveszi ott; a játék újabb példányt ad, amíg meg nem nyomod az Escape-et. |
 | Escape | Befejezi az elhelyezést (egy áthelyezett tárgy visszakerül). |

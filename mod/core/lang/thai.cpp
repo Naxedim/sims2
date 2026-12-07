@@ -494,6 +494,11 @@ const Translation kEntries[] = {
     {Str::WantLocked, "ล็อกแล้ว"},
     {Str::WantUnlocked, "ปลดล็อกแล้ว"},
     {Str::KeysButton, "ปุ่มของหน้าจอนี้"},
+    {Str::JobFriendsMissing, "%s: %d การเลื่อนตำแหน่งครั้งต่อไปต้องการอีก %d"},
+    {Str::NoBio, "ยังไม่ได้เขียนประวัติ"},
+    {Str::KeysPlacingFloors,
+     "Alt กับ Page Up และ Page Down: ชั้นบนหรือชั้นล่าง ลูกศรจะตามพื้นไปเอง ออกจากบ้านไปที่สนามแล้วกลับมา "
+     "และบอกชั้นเมื่อชั้นเปลี่ยน"},
 };
 
 }  // namespace

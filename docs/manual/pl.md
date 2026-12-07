@@ -126,7 +126,9 @@ Strona Chemia (Nocne życie) mówi każdą cechę z jej nagłówkiem: co pociąg
 
 Opcje gry (przycisk Opcje w panelu sterowania) są czytane tak samo: każdy wybór mówi swoje ustawienie („Cienie: Wysokie”), a suwaki, takie jak głośność muzyki, zmienia się strzałkami w lewo i w prawo („Muzyka, suwak, 35 z 100”). Utwory stacji radiowej są osobną grupą; Enter włącza lub wyłącza utwór.
 
-Strona pracy podaje godziny pracy Sima; Enter na nich dodaje, kiedy przyjeżdża wspólny transport. Aby rzucić pracę, zadzwoń do pracy przez telefon. Każda umiejętność mówi swój poziom i, gdy następny awans wymaga więcej, ile: „Gotowanie, 2 z 10, następny awans wymaga 4”.
+Strona pracy podaje godziny pracy Sima; Enter na nich dodaje, kiedy przyjeżdża wspólny transport. Aby rzucić pracę, zadzwoń do pracy przez telefon. Każda umiejętność mówi swój poziom i, gdy następny awans wymaga więcej, ile: „Gotowanie, 2 z 10, następny awans wymaga 4”. Pasek oceny pracy mówi, jak bardzo jest pełny („Ocena pracy, 87 procent”), a przyjaciele rodziny, ilu ich Sim ma i ilu brakuje do następnego awansu („Przyjaciele rodziny: 4, do następnego awansu brakuje 1”).
+
+Osobowość na stronie Simologia mówi każdą parę cech z jej wartością; Enter na jednej mówi opis każdej cechy, najpierw lewej. Reputacja (Osiedlowe życie) mówi reputację Sima słowami gry („Reputacja: Renomowany rezydent”), a Enter ją wyjaśnia. Enter na Biografii Sima czyta biografię Sima.
 
 ### Wybieranie Simów i kamera
 
@@ -250,6 +252,7 @@ każdym kierunku, najpierw najbliższe wybranego Sima.
 | Control+Shift+Page Down, Page Up | Obok obiektów na parceli, najpierw najbliższych, zwrócony w ich stronę, gdy się mieści. |
 | Strzałki | Zamiast tego przesuwa obiekt o jedno pole (Shift: o pięć): czy się mieści, z czym się zderza, pokój, gdy się zmienia, ściany wokół niego, w którą stronę jest zwrócony i co ma przed sobą (także dalej: „w stronę: Sofa, 3 pola dalej”), pole; potem dźwięki pola. Ściany, płoty i okna go zatrzymują; drzwi go przepuszczają. |
 | Alt+Strzałki | To samo, przez ściany. |
+| Alt+Page Up, Alt+Page Down | Kondygnacja wyżej lub niżej. Strzałki same też podążają za kondygnacją: z domu na fundamentach w dół do ogrodu i z powrotem na fundamenty; kondygnacja jest mówiona, gdy się zmienia („kondygnacja 0: mieści się...”). |
 | Home | Wraca do wybranego Sima. |
 | Enter | Kupuje go tam; gra daje kolejny egzemplarz aż do Escape. |
 | Escape | Kończy ustawianie (przenoszony obiekt wraca na miejsce). |

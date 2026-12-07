@@ -95,7 +95,9 @@ Die Seite Chemie (Nightlife) sagt jede Eigenschaft mit ihrer Überschrift: Antö
 
 Die Optionen des Spiels (der Schalter Optionen in der Steuerleiste) werden genauso gelesen: jede Auswahl sagt ihre Einstellung („Schatten: Hoch“), und die Schieberegler, etwa die Lautstärke der Musik, ändern sich mit Pfeil nach links und Pfeil nach rechts („Musik, Schieberegler, 35 von 100“). Die Lieder eines Radiosenders sind eine eigene Gruppe; die Eingabetaste schaltet ein Lied ein oder aus.
 
-Die Seite zum Job nennt die Arbeitszeiten des Sims; die Eingabetaste darauf ergänzt, wann die Fahrgemeinschaft kommt. Um einen Job zu kündigen, ruf per Telefon bei der Arbeit an. Jede Fähigkeit sagt ihre Stufe und, wenn die nächste Beförderung mehr verlangt, wie viel: „Kochen, 2 von 10, die nächste Beförderung verlangt 4“.
+Die Seite zum Job nennt die Arbeitszeiten des Sims; die Eingabetaste darauf ergänzt, wann die Fahrgemeinschaft kommt. Um einen Job zu kündigen, ruf per Telefon bei der Arbeit an. Jede Fähigkeit sagt ihre Stufe und, wenn die nächste Beförderung mehr verlangt, wie viel: „Kochen, 2 von 10, die nächste Beförderung verlangt 4“. Der Leistungsbalken sagt, wie voll er ist („Leistung, 87 Prozent“), und die Freunde der Familie, wie viele der Sim hat und wie viele für die nächste Beförderung noch fehlen („Freunde der Familie: 4, für die nächste Beförderung fehlen noch 1“).
+
+Die Persönlichkeit auf der Seite Simologie sagt jedes Merkmalspaar mit seinem Wert; die Eingabetaste auf einem sagt die Beschreibung jedes Merkmals, das linke zuerst. Ruf (Apartment-Leben) sagt den Ruf des Sims in den Worten des Spiels („Ruf: Angesehener Bewohner“), und die Eingabetaste erklärt ihn. Die Eingabetaste auf Sim-Biografie liest die Biografie des Sims.
 
 ### Sims auswählen und die Kamera
 
@@ -202,6 +204,7 @@ Eingabe auf einem Produkt nimmt es auf. Der Mod findet jeden Platz des Grundstü
 | Strg+Umschalt+Bild ab, Bild auf | Neben die Objekte des Grundstücks, die nächsten zuerst, ihnen zugewandt, wenn es passt. |
 | Pfeiltasten | Verschiebt es stattdessen um ein Feld (Umschalt: fünf): ob es passt, woran es stößt, das Zimmer, wenn es wechselt, die Wände ringsum, seine Ausrichtung und was ihm gegenübersteht (auch weiter weg: „zu Sofa hin, 3 Felder entfernt“), das Feld; dann die Klänge des Felds. Wände, Zäune und Fenster halten es an; Türen lassen es durch. |
 | Alt+Pfeiltasten | Dasselbe, durch Wände hindurch. |
+| Alt+Bild auf, Alt+Bild ab | Die Etage darüber oder darunter. Die Pfeile folgen dem Boden auch von selbst: aus einem Haus auf einem Fundament hinunter in den Garten, wieder hinauf auf das Fundament; die Etage wird gesagt, wenn sie sich ändert („Etage 0: passt...“). |
 | Pos1 | Zurück zum ausgewählten Sim. |
 | Eingabe | Kauft es dort; das Spiel gibt Dir ein weiteres Exemplar, bis Du Esc drückst. |
 | Esc | Beendet das Platzieren (ein verschobenes Objekt kehrt zurück). |

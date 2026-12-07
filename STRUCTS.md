@@ -181,6 +181,19 @@ subclass used for labels showing a value (tooltip names it).
   0x1005 mechanical, 0x1007 charisma, 0x1006 body, 0x1009 logic, 0x1008 creativity, 0x100b
   cleaning; table 0xa0de5d6c). Friends: window 0xa8, captions 0x4c3cc65c (now) and 0x4c3cc65d
   ("( + N )"). Career data: GUID person data 0x5a << 16 | 0x59, level 0x39, performance 0x3f.
+  Read live 2026-12-07: label 0x4c3cc65c is how many family friends the Sim has ("4"), 0x4c3cc65d
+  how many more the next promotion needs ("( 1 )"), as the game's tooltip says. The performance
+  bar is window 0xa7 "Performance Bar" (cTSWinProcGradientFillBar, -100..100) with a disabled
+  "Rendimiento" button (0xc1fc419) over it.
+- Simology's personality page (cTSWinProcPanelPersonality, message 0x287259f6 is a child
+  button's click: 0x100d Sim Bio -> 0xa065cc1b, 0x100e Reputation -> 0xa065cd62). Each opens a
+  popup (cTSWinProcSimBioPopup, UI 0x4906502c; cTSWinProcReputationDialog, UI 0xc11f0007) that
+  did not show for the mod's press. Reputation: person data 228 (0xe4), named by Live.package
+  STR# 0x333 entries 3..13 "name|threshold" (0xa0780bda). The bio: the neighbor's slot 53
+  (+0xd4) fills a cRZString (the popup's update, 0xa0780682; slot 49 is the first name).
+- Objects on a surface: a held object's container (+kContainer) is the surface while the tool
+  holds it over one, 0 elsewhere; it then faces the surface's direction turned by the tool's
+  rotation (computer at rotation 2: 0 on a table facing 0, 4 on a desk facing 4).
 
 ## The lot grid (world database; verified on the Contreras lot, 2026-11-01)
 

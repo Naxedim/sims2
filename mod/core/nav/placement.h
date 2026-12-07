@@ -32,6 +32,7 @@ namespace nav::placement {
 
 bool Active();
 void Move(int dx, int dy, bool throughWalls);  // the arrows (Alt: through walls)
+void ChangeFloor(int delta);  // Alt+PageUp / PageDown: the floor above / below
 void Begin(const std::string& productName);
 // Picks up an object of the lot (buy mode's hand, clicked on it through the object pick).
 void BeginMove(game::Ptr object, uint32_t guid, const std::string& name, float x, float y, int level);

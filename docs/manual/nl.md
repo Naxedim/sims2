@@ -95,7 +95,9 @@ De pagina Chemie (Nightlife) zegt elke eigenschap met haar kop: aantrekkingsfact
 
 De opties van het spel (de knop Opties op het bedieningspaneel) worden net zo gelezen: elke keuze noemt haar instelling ("Schaduwen: Hoog") en de schuifregelaars, zoals het volume van de muziek, veranderen met pijl links en pijl rechts ("Muziek, schuifregelaar, 35 van 100"). De nummers van een radiozender zijn een eigen groep; Enter zet een nummer aan of uit.
 
-De baanpagina noemt de werktijden van de Sim; Enter daarop voegt toe wanneer de carpool komt. Om een baan op te zeggen, bel je via de telefoon naar je werk. Elke vaardigheid zegt haar niveau en, als de volgende promotie meer vraagt, hoeveel: "Koken, 2 van 10, de volgende promotie vraagt 4".
+De baanpagina noemt de werktijden van de Sim; Enter daarop voegt toe wanneer de carpool komt. Om een baan op te zeggen, bel je via de telefoon naar je werk. Elke vaardigheid zegt haar niveau en, als de volgende promotie meer vraagt, hoeveel: "Koken, 2 van 10, de volgende promotie vraagt 4". De prestatiebalk zegt hoe vol hij is ("Prestaties, 87 procent"), en de vrienden van de familie hoeveel de Sim er heeft en hoeveel er nog nodig zijn voor de volgende promotie ("Vrienden van de familie: 4, nog 1 nodig voor de volgende promotie").
+
+De Persoonlijkheid op de pagina Simologie zegt elk paar eigenschappen met zijn waarde; Enter op een paar zegt de beschrijving van elke eigenschap, de linker eerst. Reputatie (Apartment Life) zegt de reputatie van de Sim in de woorden van het spel ("Reputatie: Gerespecteerde bewoner"), en Enter legt die uit. Enter op Sim-biografie leest de biografie van de Sim.
 
 ### Sims selecteren en de camera
 
@@ -202,6 +204,7 @@ Enter op een product pakt het op. De mod vindt elke plek op het kavel waar het p
 | Ctrl+Shift+Page Down, Page Up | Naast de objecten op het kavel, dichtstbijzijnde eerst, ernaartoe gericht als het past. |
 | Pijltjes | Het in plaats daarvan één vak verplaatsen (Shift: vijf): of het past, waar het tegenaan botst, de kamer als die verandert, de muren eromheen, welke kant het op kijkt en waar het naartoe gericht is (ook verderop: "naar Bank toe, 3 vakken verder"), het vak; daarna de geluiden van het vak. Muren, hekken en ramen houden het tegen; deuren laten het door. |
 | Alt+Pijltjes | Hetzelfde, door muren heen. |
+| Alt+Page Up, Alt+Page Down | Het niveau erboven of eronder. De pijltjes volgen de vloer ook vanzelf: uit een huis op een fundering naar beneden de tuin in, en weer omhoog op de fundering; het niveau wordt genoemd als het verandert ("niveau 0: past..."). |
 | Home | Terug naar de gekozen Sim. |
 | Enter | Het daar kopen; het spel geeft je nog een exemplaar tot je op Escape drukt. |
 | Escape | Stoppen met plaatsen (een verplaatst object gaat terug). |

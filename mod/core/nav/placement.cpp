@@ -21,6 +21,7 @@
 #include "../util/text.h"
 #include "buffers.h"
 #include "cues.h"
+#include "map.h"
 #include "reach.h"
 #include "world.h"
 
@@ -480,16 +481,24 @@ std::string SpotLine(bool withFacing, bool full = false) {
         g.lastRoomName = name;
     }
     std::string wall = WallPart(g.x, g.y, g.level);
+    // On a surface (a desk, a table) the object takes the surface's facing turned by the tool's
+    // rotation: the held object's container is the surface while it stands on one (read live
+    // 2026-12-07: a computer at rotation 2 faced 0 on a table facing 0 and 4 on a desk facing 4,
+    // where the line had said west).
+    int facing = held.direction;
+    game::LotObject surface;
+    if (int c = heldId ? game::ContainerOf(heldId) : 0)
+        if (game::ReadLotObject(c, &surface)) facing = (held.direction + surface.direction) & 7;
     if (!wall.empty()) parts.push_back(wall);
     else {
         std::string edges = cues::EdgesLine(cues::Sense(g.level, g.x, g.y, heldId));  // the walls around it
         if (!edges.empty()) parts.push_back(edges);
-        parts.push_back(Facing(held.direction));
+        parts.push_back(Facing(facing));
     }
     if (wall.empty()) {
-        std::string faced = NamesOn(FrontTiles(tiles, held.direction), g.level, heldId, true);
+        std::string faced = NamesOn(FrontTiles(tiles, facing), g.level, heldId, true);
         int distance = 0;
-        if (faced.empty()) faced = AheadNames(tiles, held.direction, heldId, &distance);
+        if (faced.empty()) faced = AheadNames(tiles, facing, heldId, &distance);
         if (!faced.empty() && distance > 1)
             parts.push_back(util::Format(S(Str::FacingThingAway), faced.c_str(), distance));
         else if (!faced.empty())
@@ -557,18 +566,32 @@ void Say(bool withFacing, bool full = false) {
 // An arrow: one tile (Shift five); the verdict, then the line and the tile's sounds. A wall, fence
 // or window stops it (a door does not), unless Alt is held: in the Sims 1 mod a tester left a
 // room by accident.
+// The level the cursor stands on at a tile, coming from `level`: down to the floor below when this
+// level has none there (out of a house on a foundation onto the yard, off an upper storey), up onto
+// a floor one level up from bare ground (into a house on a foundation: the ground beneath it has no
+// floor). A tester moving around the lot heard "does not fit" everywhere, "as if in the air": the
+// cursor had kept the Sim's level, the foundation's, over the yard.
+int GroundLevel(int x, int y, int level) {
+    int l = std::max(level, 0);
+    while (l > 0 && !game::FloorPatternAt(l, x, y)) l--;
+    if (l == 0 && level <= 0 && !game::FloorPatternAt(0, x, y) && game::FloorPatternAt(1, x, y)) l = 1;
+    return l;
+}
+
 void MoveBy(int dx, int dy, bool throughWalls = false) {
     int steps = std::max(std::abs(dx), std::abs(dy));
     int sx = dx > 0 ? 1 : dx < 0 ? -1 : 0, sy = dy > 0 ? 1 : dy < 0 ? -1 : 0;
-    int moved = 0;
+    int moved = 0, levelBefore = g.level;
     std::string wall;
     for (int i = 0; i < steps; i++) {
         if (cues::Sense(g.level, g.x + sx, g.y + sy).offLot) break;
         if (!throughWalls && cues::WallStops(g.level, g.x, g.y, sx, sy, &wall)) break;
         g.x += sx;
         g.y += sy;
+        g.level = GroundLevel(g.x, g.y, g.level);
         moved++;
     }
+    if (g.level != levelBefore) g.prefix = util::Format(S(Str::FloorNumber), g.level);
     if (moved == 0) {
         if (!wall.empty()) {
             speech::Say(wall);
@@ -905,6 +928,20 @@ std::string UsedHow(int placedId) {
 }  // namespace
 
 bool Active() { return g.active; }
+
+void ChangeFloor(int delta) {
+    if (!g.active || g.pickingUp || g.removing) return;
+    int want = g.level + delta;
+    if (want < 0 || want > kScanLevels || !map::FloorExists(want)) {
+        speech::Say(util::Format(S(Str::MapNoFloor), std::max(want, 1)));
+        return;
+    }
+    g.level = want;
+    g.spotIndex = -1;
+    g.cueAfter = true;
+    g.prefix = util::Format(S(Str::FloorNumber), g.level);
+    Send();
+}
 
 void Move(int dx, int dy, bool throughWalls) {
     if (!g.active || g.pickingUp || g.removing) return;

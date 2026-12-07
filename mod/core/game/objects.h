@@ -44,6 +44,8 @@ bool SimMotive(int objectId, int index, float* value);
 
 // A Sim's first and last name (UTF-8); false when it is no Sim.
 bool SimName(int objectId, std::string* first, std::string* last);
+// The Sim's bio as the Sim panel's "Sim Bio" popup shows it (empty when none was written).
+bool SimBio(int objectId, std::string* bio);
 // A Sim's current wants (or fears) by name, as the game words them ("Hacer ejercicios con
 // máquina"), with their aspiration points, from the want simulator: the panel need not be open,
 // nor the Sim selected.

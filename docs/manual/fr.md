@@ -95,7 +95,9 @@ La page Chimie (Nightlife) dit chaque trait avec son titre : attirance ou répul
 
 Les options du jeu (le bouton Options du panneau de contrôle) se lisent de la même façon : chaque choix dit son réglage (« Ombres : Elevé(e) ») et les glissières, comme le volume de la musique, changent avec flèche gauche et flèche droite (« Musique, glissière, 35 sur 100 »). Les morceaux d'une station de radio forment un groupe à part ; Entrée active ou désactive un morceau.
 
-La page de l'emploi indique les horaires du Sim ; Entrée dessus ajoute l'heure du covoiturage. Pour quitter un emploi, appelez le travail au téléphone. Chaque compétence dit son niveau et, quand la prochaine promotion demande davantage, combien : « Cuisine, 2 sur 10, la prochaine promotion demande 4 ».
+La page de l'emploi indique les horaires du Sim ; Entrée dessus ajoute l'heure du covoiturage. Pour quitter un emploi, appelez le travail au téléphone. Chaque compétence dit son niveau et, quand la prochaine promotion demande davantage, combien : « Cuisine, 2 sur 10, la prochaine promotion demande 4 ». La barre de performance dit à quel point elle est remplie (« Performance, 87 pour cent »), et les amis de la famille combien le Sim en a et combien il en faut encore pour la prochaine promotion (« Amis de la famille : 4, encore 1 pour la prochaine promotion »).
+
+La Personnalité de la page Simologie dit chaque paire de traits avec sa valeur ; Entrée sur l'une dit la description de chaque trait, celui de gauche d'abord. Réputation (La Vie en appartement) dit la réputation du Sim avec les mots du jeu (« Réputation : Résident respecté »), et Entrée l'explique. Entrée sur Biographie du Sim lit la biographie du Sim.
 
 ### Sélectionner des Sims et la caméra
 
@@ -202,6 +204,7 @@ Entrée sur un produit le prend. Le mod trouve toutes les places du terrain où 
 | Contrôle+Maj+Page suivante, Page précédente | À côté des objets du terrain, les plus proches d'abord, tourné vers eux quand il tient. |
 | Flèches | Le déplacent plutôt d'une case (Maj : cinq) : s'il tient, ce qu'il heurte, la pièce quand elle change, les murs autour, son orientation et vers quoi il est tourné (plus loin aussi : « vers Canapé, à 3 cases »), la case ; puis les sons de la case. Les murs, clôtures et fenêtres l'arrêtent ; les portes le laissent passer. |
 | Alt+Flèches | Pareil, à travers les murs. |
+| Alt+Page précédente, Alt+Page suivante | Le niveau au-dessus ou en dessous. Les flèches suivent aussi le sol d'elles-mêmes : d'une maison sur fondations elles descendent dans le jardin, puis remontent sur les fondations ; le niveau est annoncé quand il change (« niveau 0 : il tient... »). |
 | Origine | Revient au Sim sélectionné. |
 | Entrée | L'achète à cet endroit ; le jeu vous en donne un autre exemplaire jusqu'à Échap. |
 | Échap | Arrête le placement (un objet déplacé revient à sa place). |

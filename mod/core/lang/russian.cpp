@@ -504,6 +504,11 @@ const Translation kEntries[] = {
     {Str::WantLocked, "закреплено"},
     {Str::WantUnlocked, "откреплено"},
     {Str::KeysButton, "Клавиши этого экрана"},
+    {Str::JobFriendsMissing, "%s: %d, для следующего повышения нужно ещё %d"},
+    {Str::NoBio, "биография не написана"},
+    {Str::KeysPlacingFloors,
+     "Alt с Page Up и Page Down: этаж выше или ниже. Стрелки сами следуют за полом: из дома во двор и обратно; "
+     "этаж называется, когда меняется."},
 };
 
 }  // namespace

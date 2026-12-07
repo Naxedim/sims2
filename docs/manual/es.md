@@ -95,7 +95,9 @@ La página Química (Noctámbulos) dice cada rasgo con su título: lo que le pon
 
 Las opciones del juego (el botón Opciones del panel de control) se leen igual: cada opción dice su valor («Sombras: Alto») y los controles deslizantes, como el volumen de la música, cambian con Izquierda y Derecha («Música, control deslizante, 35 de 100»). Las canciones de una emisora de radio son un grupo aparte; Intro activa o desactiva una canción.
 
-La página del empleo dice el horario del Sim; Intro sobre él añade cuándo llega el coche compartido. Para dejar un empleo, llama al trabajo por teléfono. Cada habilidad dice su nivel y, cuando el próximo ascenso pide más, cuánto: «Cocina, 2 de 10, el próximo ascenso pide 4».
+La página del empleo dice el horario del Sim; Intro sobre él añade cuándo llega el coche compartido. Para dejar un empleo, llama al trabajo por teléfono. Cada habilidad dice su nivel y, cuando el próximo ascenso pide más, cuánto: «Cocina, 2 de 10, el próximo ascenso pide 4». La barra de rendimiento dice cuánto está llena («Rendimiento, 87 por ciento»), y los amigos de la familia cuántos tiene el Sim y cuántos le faltan para el próximo ascenso («Amigos de la familia: 4, faltan 1 para el próximo ascenso»).
+
+La Personalidad de la página de Simología dice cada par de rasgos con su valor; Intro sobre uno dice la descripción de cada rasgo, primero el de la izquierda. Reputación (Comparten piso) dice la reputación del Sim con las palabras del juego («Reputación: Residente respetable»), e Intro la explica. Intro sobre Biografía del Sim lee la biografía del Sim.
 
 ### Seleccionar Sims y la cámara
 
@@ -202,6 +204,7 @@ Intro sobre un producto lo recoge. El mod encuentra todos los sitios del solar d
 | Control+Mayúsculas+Avance de página, Retroceso de página | Junto a los objetos del solar, los más cercanos primero, mirando hacia ellos cuando cabe. |
 | Flechas | Lo mueven una casilla en su lugar (Mayúsculas: cinco): si cabe, con qué choca, la habitación cuando cambia, las paredes de alrededor, su orientación y hacia qué mira (también más lejos: «hacia Sofá, a 3 casillas»), la casilla; luego los sonidos de la casilla. Las paredes, vallas y ventanas lo detienen; las puertas lo dejan pasar. |
 | Alt+Flechas | Lo mismo, atravesando paredes. |
+| Alt+Retroceso de página, Alt+Avance de página | El piso de arriba o de abajo. Las flechas también siguen el suelo solas: de una casa sobre cimientos bajan al jardín y vuelven a subir a los cimientos; el piso se dice cuando cambia («piso 0: cabe...»). |
 | Inicio | Vuelve al Sim seleccionado. |
 | Intro | Lo compra ahí; el juego te da otra copia hasta que pulses Escape. |
 | Escape | Deja de colocar (un objeto movido vuelve a su sitio). |

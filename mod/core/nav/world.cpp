@@ -213,6 +213,9 @@ bool Listed(const LotObject& o) {
     if (o.person || IsMess(o.name) || VehicleName(o) != Str::Count) return true;
     if (o.catalogName.empty() || o.catalogName[0] == '*') return false;  // internal objects
     if (o.name == "PlumbBob") return false;  // the selected Sim's marker
+    // The marker "Go here" leaves where a Sim walks to ("Destination - For Go Here & Shoo", catalog
+    // name "Destination"): a tester found it under other objects and could only walk to it.
+    if (o.name.rfind("Destination", 0) == 0) return false;
     return true;
 }
 

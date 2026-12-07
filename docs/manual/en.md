@@ -120,7 +120,9 @@ The Chemistry page (Nightlife) says each trait with its heading, turn-ons or tur
 
 The game's options (the control panel's Options button) are read the same way: each choice says its setting ("Shadows: High") and the sliders, such as the music volume, change with Left and Right ("Music, slider, 35 of 100"). A radio station's songs are a group of their own; Enter switches a song on or off.
 
-The job page says the Sim's hours; Enter on them adds when the carpool comes. To quit a job, call work on the phone. Each skill says its level and, when the next promotion needs more, how much: "Cooking, 2 of 10, the next promotion needs 4".
+The job page says the Sim's hours; Enter on them adds when the carpool comes. To quit a job, call work on the phone. Each skill says its level and, when the next promotion needs more, how much: "Cooking, 2 of 10, the next promotion needs 4". The performance bar says how full it is ("Performance, 87 percent"), and the family friends how many the Sim has and how many more the next promotion needs ("Family Friends: 4, 1 more needed for the next promotion").
+
+The Simology page's Personality says each pair of traits with its value; Enter on one says the description of each trait, the left one first. Reputation (Apartment Life) says the Sim's reputation in the game's words ("Reputation: Respected Resident"), and Enter explains it. Enter on Sim Bio reads the Sim's bio.
 
 ### Selecting Sims and the camera
 
@@ -245,6 +247,7 @@ direction, nearest to the selected Sim first.
 | Control+Shift+Page Down, Page Up | Beside the lot's things, nearest first, facing them when it fits. |
 | Arrows | Move it one tile instead (Shift: five): whether it fits, what it runs into, the room when it changes, the walls around it, its facing and what it faces (further off too: "toward Sofa, 3 tiles away"), the tile; then the tile's sounds. Walls, fences and windows stop it; doors let it through. |
 | Alt+Arrows | The same, through walls. |
+| Alt+Page Up, Alt+Page Down | The floor above or below. The arrows also follow the floor on their own: out of a house on a foundation down onto the yard, back up onto the foundation; the floor is said when it changes ("floor 0: fits..."). |
 | Home | Back to the selected Sim. |
 | Enter | Buy it there; the game hands you another copy until Escape. |
 | Escape | Stop placing (a moved object goes back). |

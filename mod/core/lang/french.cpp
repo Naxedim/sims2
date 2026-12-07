@@ -511,6 +511,9 @@ const Translation kEntries[] = {
     {Str::WantLocked, "verrouillé"},
     {Str::WantUnlocked, "déverrouillé"},
     {Str::KeysButton, "Touches de cet écran"},
+    {Str::JobFriendsMissing, "%s : %d, encore %d pour la prochaine promotion"},
+    {Str::NoBio, "aucune biographie écrite"},
+    {Str::KeysPlacingFloors, "Alt avec Page précédente et Page suivante : le niveau au-dessus ou en dessous. Les flèches suivent le sol d'elles-mêmes, d'une maison au jardin et retour ; le niveau est dit quand il change."},
 };
 
 }  // namespace

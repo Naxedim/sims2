@@ -505,6 +505,9 @@ const Translation kEntries[] = {
     {Str::WantLocked, "låst"},
     {Str::WantUnlocked, "låst op"},
     {Str::KeysButton, "Taster på denne skærm"},
+    {Str::JobFriendsMissing, "%s: %d, der mangler %d til den næste forfremmelse"},
+    {Str::NoBio, "ingen biografi skrevet"},
+    {Str::KeysPlacingFloors, "Alt med Page Up og Page Down: etagen over eller under. Piletasterne følger selv gulvet, ud af et hus til haven og tilbage; etagen siges, når den skifter."},
 };
 
 }  // namespace

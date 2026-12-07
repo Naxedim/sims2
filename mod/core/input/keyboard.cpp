@@ -91,7 +91,7 @@ void SayCharacter(const std::string& utf8) {
 void SayKeyHelp() {
     bool lot = !nav::TextEntryActive() && nav::world::LotViewActive();
     if (lot && nav::placement::Active())
-        speech::Say(std::string(S(Str::KeysPlacement)) + " " + S(Str::KeysPlacingWalls) + " " + S(Str::KeysPlacingThings) + " " + S(Str::KeysCuesHint));
+        speech::Say(std::string(S(Str::KeysPlacement)) + " " + S(Str::KeysPlacingWalls) + " " + S(Str::KeysPlacingFloors) + " " + S(Str::KeysPlacingThings) + " " + S(Str::KeysCuesHint));
     else if (lot && nav::build::Active()) speech::Say(std::string(S(Str::KeysBuild)) + " " + S(Str::KeysCuesHint));
     else if (lot && nav::map::Active()) speech::Say(std::string(S(Str::KeysMap)) + " " + S(Str::KeysMapMore));
     else if (lot && nav::FindActive()) speech::Say(S(Str::FindPrompt));
@@ -433,6 +433,11 @@ bool OnSysKeyDown(WPARAM vk, LPARAM lp) {
         int dx = vk == VK_LEFT ? -n : vk == VK_RIGHT ? n : 0, dy = vk == VK_UP ? -n : vk == VK_DOWN ? n : 0;
         if (placing) nav::placement::Move(dx, dy, true);
         else nav::map::Move(dx, dy, true);
+        return true;
+    }
+    // Alt+PageUp / PageDown: placing's floor (its PageUp / PageDown are the spots).
+    if ((vk == VK_PRIOR || vk == VK_NEXT) && lot && nav::placement::Active()) {
+        nav::placement::ChangeFloor(vk == VK_PRIOR ? +1 : -1);
         return true;
     }
     if (vk < 'A' || vk > 'Z' || Held(VK_CONTROL)) return false;

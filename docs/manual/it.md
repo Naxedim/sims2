@@ -95,7 +95,9 @@ La pagina Chimica (Nightlife) dice ogni tratto con il suo titolo: attrazione o r
 
 Le opzioni del gioco (il pulsante Opzioni del pannello di controllo) si leggono allo stesso modo: ogni scelta dice la sua impostazione («Ombre: Alto») e i cursori, come il volume della musica, cambiano con freccia sinistra e freccia destra («Musica, cursore, 35 su 100»). I brani di una stazione radio sono un gruppo a parte; Invio attiva o disattiva un brano.
 
-La pagina del lavoro dice gli orari del Sim; Invio su di essi aggiunge quando arriva l'auto di servizio. Per lasciare un lavoro, chiama il lavoro al telefono. Ogni abilità dice il suo livello e, quando la prossima promozione chiede di più, quanto: «Cucina, 2 su 10, la prossima promozione chiede 4».
+La pagina del lavoro dice gli orari del Sim; Invio su di essi aggiunge quando arriva l'auto di servizio. Per lasciare un lavoro, chiama il lavoro al telefono. Ogni abilità dice il suo livello e, quando la prossima promozione chiede di più, quanto: «Cucina, 2 su 10, la prossima promozione chiede 4». La barra del rendimento dice quanto è piena («Rendimento, 87 per cento»), e gli amici di famiglia quanti ne ha il Sim e quanti altri ne servono per la prossima promozione («Amici di famiglia: 4, ne servono altri 1 per la prossima promozione»).
+
+La Personalità della pagina Simologia dice ogni coppia di tratti con il suo valore; Invio su una dice la descrizione di ogni tratto, prima quello di sinistra. Reputazione (Apartment Life) dice la reputazione del Sim con le parole del gioco («Reputazione: Residente rispettato»), e Invio la spiega. Invio su Biografia del Sim legge la biografia del Sim.
 
 ### Selezionare i Sim e la telecamera
 
@@ -202,6 +204,7 @@ Invio su un prodotto lo prende. La mod trova tutti i posti del lotto dove entra,
 | Control+Maiusc+Pagina giù, Pagina su | Accanto agli oggetti del lotto, prima i più vicini, rivolto verso di loro quando entra. |
 | Frecce | Lo spostano invece di una casella (Maiusc: cinque): se entra, contro cosa urta, la stanza quando cambia, i muri intorno, il suo orientamento e verso cosa è rivolto (anche più lontano: "verso Divano, a 3 caselle"), la casella; poi i suoni della casella. Muri, recinzioni e finestre lo fermano; le porte lo lasciano passare. |
 | Alt+Frecce | Lo stesso, attraverso i muri. |
+| Alt+Pagina su, Alt+Pagina giù | Il livello sopra o sotto. Le frecce seguono anche il pavimento da sole: da una casa su fondamenta scendono in giardino e risalgono sulle fondamenta; il livello viene detto quando cambia («livello 0: ci sta...»). |
 | Inizio | Torna al Sim selezionato. |
 | Invio | Lo compra lì; il gioco te ne dà un'altra copia fino a Esc. |
 | Esc | Smette di posizionare (un oggetto spostato torna al suo posto). |

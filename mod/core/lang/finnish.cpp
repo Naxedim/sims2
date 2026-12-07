@@ -504,6 +504,11 @@ const Translation kEntries[] = {
     {Str::WantLocked, "lukittu"},
     {Str::WantUnlocked, "lukitus avattu"},
     {Str::KeysButton, "Tämän näkymän näppäimet"},
+    {Str::JobFriendsMissing, "%s: %d, seuraava ylennys vaatii vielä %d"},
+    {Str::NoBio, "elämäkertaa ei ole kirjoitettu"},
+    {Str::KeysPlacingFloors,
+     "Alt+Page Up ja Page Down: kerros ylempänä tai alempana. Nuolet seuraavat kerrosta itse, talosta pihalle "
+     "ja takaisin; kerros kerrotaan, kun se vaihtuu."},
 };
 
 }  // namespace

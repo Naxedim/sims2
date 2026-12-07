@@ -478,6 +478,9 @@ const Translation kEntries[] = {
     {Str::WantLocked, "잠김"},
     {Str::WantUnlocked, "잠금 해제됨"},
     {Str::KeysButton, "이 화면의 키"},
+    {Str::JobFriendsMissing, "%s: %d, 다음 승진에 %d 더 필요"},
+    {Str::NoBio, "소개가 작성되지 않았습니다"},
+    {Str::KeysPlacingFloors, "Alt와 Page Up, Page Down: 위 또는 아래 층. 화살표는 스스로 바닥을 따라갑니다. 집에서 마당으로 나가고 다시 돌아옵니다. 층이 바뀌면 말합니다."},
 };
 
 }  // namespace

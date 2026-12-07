@@ -432,7 +432,13 @@ constexpr int kSlotSim = 8;
 constexpr int kSimSlotNeighbor = 61;
 constexpr int kNeighborSlotFirstName = 49;
 constexpr int kNeighborSlotLastName = 51;
+// The neighbor's bio, the same way (slot 53): what the Sim panel's "Sim Bio" popup shows
+// (cTSWinProcSimBioPopup slot 26, 0xa0780682, on the neighbor at its +0x98).
+constexpr int kNeighborSlotBio = 53;
 constexpr uintptr_t kRZStringVtable = 0xa0d9b470;
+// The std::string inside a cRZString (+4) frees its block with this (thiscall, no arguments; the
+// game's own cRZString destructors call it): 0xa0141455.
+constexpr uintptr_t kStringTidyFn = 0xa0141455;
 constexpr uint32_t kIid = 0x5a69d3d5;
 constexpr int kSlotMotive = 13;
 constexpr int kMotiveCount = 16;
@@ -451,6 +457,10 @@ constexpr int kDataOutfit = 8, kDataNeighborId = 31, kDataAge = 58, kDataGender 
 // (-100..100, the live panel's aspiration bar), 162 aspiration reward points / 10 not spent.
 // The Lua table names 161 "Aspiration Reward Points Spent (/10)", but it holds the points the
 // rewards panel shows (read live: 1010, the panel's "10.100").
+// 228 reputation (Apartment Life, -100..100): the Sim panel's "Reputation" popup
+// (cTSWinProcReputationDialog 0xa0780bda) names it from Live.package STR# 0x333 entries 3..13,
+// "moniker|threshold": the first whose threshold t has value <= t (t < 0) or value < t + 20.
+constexpr int kDataReputation = 228;
 constexpr int kDataGreetStatus = 34, kDataNpcType = 155, kDataAspirationScore = 160, kDataRewardPoints = 161;
 // 20 body temperature (Seasons; the Lua table's old name "xxxi: Style ( Hot Date )"), -100 frozen
 // to 100 heatstroke: the social worker controller (objects group 0x7f029114, BHAV 0x1002) warns

@@ -73,6 +73,11 @@ def main(argv):
         last = spoken()[-1] if spoken() else ""
         if "lots," in last or "solares," in last:
             break
+        # The neighborhood view opened on another group (its info panel): Tab to the lots.
+        if (" elementos. " in last or " items. " in last) and not any(
+                w in last for w in ("Aceptar", "Listo", "Cerrar", "Continuar", "Siguiente")):
+            if nav_to("tab", "solares", 20) or nav_to("tab", "lots", 20):
+                break
         if any(w in last for w in ("Aceptar", "Listo", "Cerrar", "Continuar")):
             if "Listo" not in last and "Siguiente" in last:
                 keys("end")

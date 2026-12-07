@@ -504,6 +504,11 @@ const Translation kEntries[] = {
     {Str::WantLocked, "zablokowane"},
     {Str::WantUnlocked, "odblokowane"},
     {Str::KeysButton, "Klawisze tego ekranu"},
+    {Str::JobFriendsMissing, "%s: %d, do następnego awansu brakuje %d"},
+    {Str::NoBio, "brak napisanej biografii"},
+    {Str::KeysPlacingFloors,
+     "Alt+Page Up i Page Down: kondygnacja wyżej lub niżej. Strzałki same podążają za kondygnacją, z domu do "
+     "ogrodu i z powrotem; kondygnacja jest mówiona, gdy się zmienia."},
 };
 
 }  // namespace

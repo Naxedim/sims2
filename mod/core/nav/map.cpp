@@ -140,6 +140,8 @@ bool AtSim() {
     return true;
 }
 
+}  // namespace
+
 // Whether a floor has anything built on it: a floor tile (the terrain always counts).
 bool FloorExists(int level) {
     if (level == 0) return true;
@@ -150,6 +152,8 @@ bool FloorExists(int level) {
             if (game::FloorPatternAt(level, x, y)) return true;
     return false;
 }
+
+namespace {
 
 void NextLayer(int delta) {
     g.layer = ((g.layer + delta) % kLayers + kLayers) % kLayers;

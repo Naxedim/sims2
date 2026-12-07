@@ -512,6 +512,9 @@ const Translation kEntries[] = {
     {Str::WantLocked, "vergrendeld"},
     {Str::WantUnlocked, "ontgrendeld"},
     {Str::KeysButton, "Toetsen voor dit scherm"},
+    {Str::JobFriendsMissing, "%s: %d, nog %d nodig voor de volgende promotie"},
+    {Str::NoBio, "geen biografie geschreven"},
+    {Str::KeysPlacingFloors, "Alt met Page Up en Page Down: het niveau erboven of eronder. De pijltjes volgen de vloer vanzelf, uit een huis de tuin in en terug; het niveau wordt gezegd als het verandert."},
 };
 
 }  // namespace

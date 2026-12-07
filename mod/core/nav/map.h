@@ -31,6 +31,7 @@ bool OnKey(WPARAM vk, bool shift, bool ctrl);  // the map's keys while it is on
 void Toggle();
 void End();
 void Move(int dx, int dy, bool throughWalls = false);  // walls, fences and windows stop it
+bool FloorExists(int level);  // a floor tile on that level (the terrain, 0, always)
 void FollowFocus();  // after the Page keys: the cursor goes to the thing they focused
 
 }  // namespace nav::map

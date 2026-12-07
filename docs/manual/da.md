@@ -95,7 +95,9 @@ Siden Kemi (Natteliv) siger hver egenskab med sin overskrift: tiltrækning eller
 
 Spillets indstillinger (knappen Indstillinger på kontrolpanelet) læses på samme måde: hvert valg siger sin indstilling ("Skygger: Høj"), og skyderne, som musikkens lydstyrke, ændres med Venstre pil og Højre pil ("Musik, skyder, 35 af 100"). En radiostations sange er en gruppe for sig; Enter slår en sang til eller fra.
 
-Jobsiden siger simmens arbejdstider; Enter på dem tilføjer, hvornår samkørslen kommer. For at sige et job op, ring til arbejdet på telefonen. Hver færdighed siger sit niveau og, når den næste forfremmelse kræver mere, hvor meget: "Madlavning, 2 af 10, den næste forfremmelse kræver 4".
+Jobsiden siger simmens arbejdstider; Enter på dem tilføjer, hvornår samkørslen kommer. For at sige et job op, ring til arbejdet på telefonen. Hver færdighed siger sit niveau og, når den næste forfremmelse kræver mere, hvor meget: "Madlavning, 2 af 10, den næste forfremmelse kræver 4". Præstationsbjælken siger, hvor fuld den er ("Præstation, 87 procent"), og familievennerne, hvor mange simmen har, og hvor mange der mangler til den næste forfremmelse ("Familievenner: 4, der mangler 1 til den næste forfremmelse").
+
+Personligheden på siden Simologi siger hvert par af træk med sin værdi; Enter på et par siger beskrivelsen af hvert træk, det venstre først. Omdømme (Lejlighedsliv) siger simmens omdømme med spillets ord ("Omdømme: Respekteret beboer"), og Enter forklarer det. Enter på Sim-biografi læser simmens biografi.
 
 ### Vælg Sims og kameraet
 
@@ -202,6 +204,7 @@ Enter på et produkt samler det op. Modden finder hver plads på grunden, hvor d
 | Ctrl+Skift+Page Down, Page Up | Ved siden af grundens genstande, de nærmeste først, vendt mod dem når det kan lade sig gøre. |
 | Piletaster | Flytter den i stedet ét felt (Skift: fem): om den kan stå der, hvad den støder mod, værelset når det skifter, væggene omkring den, hvilken vej den vender og hvad den vender mod (også længere væk: "mod Sofa, 3 felter væk"), feltet; derefter feltets lyde. Vægge, hegn og vinduer stopper den; døre lader den komme igennem. |
 | Alt+Piletaster | Det samme, gennem vægge. |
+| Alt+Page Up, Alt+Page Down | Etagen over eller under. Piletasterne følger også selv gulvet: fra et hus på et fundament ned i haven og op på fundamentet igen; etagen siges, når den skifter ("etage 0: kan stå her..."). |
 | Home | Tilbage til den valgte Sim. |
 | Enter | Køber den der; spillet giver dig et nyt eksemplar, indtil du trykker Escape. |
 | Escape | Stopper placeringen (en flyttet genstand går tilbage). |

@@ -95,7 +95,9 @@ A página Química (Vida Noturna) diz cada traço com o seu título: atração o
 
 As opções do jogo (o botão Opções do painel de controle) são lidas da mesma forma: cada escolha diz sua configuração ("Sombras: Alta") e os controles deslizantes, como o volume da música, mudam com Seta para a esquerda e Seta para a direita ("Música, controle deslizante, 35 de 100"). As músicas de uma estação de rádio são um grupo próprio; Enter liga ou desliga uma música.
 
-A página do emprego diz o horário do Sim; Enter sobre ele acrescenta quando chega a carona. Para deixar um emprego, ligue para o trabalho pelo telefone. Cada habilidade diz o seu nível e, quando a próxima promoção pede mais, quanto: «Culinária, 2 de 10, a próxima promoção pede 4».
+A página do emprego diz o horário do Sim; Enter sobre ele acrescenta quando chega a carona. Para deixar um emprego, ligue para o trabalho pelo telefone. Cada habilidade diz o seu nível e, quando a próxima promoção pede mais, quanto: «Culinária, 2 de 10, a próxima promoção pede 4». A barra de desempenho diz o quanto está cheia («Desempenho no Emprego, 87 por cento»), e os amigos da família quantos o Sim tem e quantos faltam para a próxima promoção («Amigos da Família: 4, faltam 1 para a próxima promoção»).
+
+A Personalidade da página de Simologia diz cada par de traços com o seu valor; Enter sobre um diz a descrição de cada traço, primeiro o da esquerda. Reputação (Vida de Apartamento) diz a reputação do Sim com as palavras do jogo («Reputação: Residente Respeitável»), e Enter a explica. Enter sobre Biografia do Sim lê a biografia do Sim.
 
 ### Selecionar Sims e a câmera
 
@@ -202,6 +204,7 @@ Enter em um produto o pega. O mod encontra todos os lugares do lote onde ele cab
 | Control+Shift+Page Down, Page Up | Ao lado dos objetos do lote, os mais próximos primeiro, virado para eles quando cabe. |
 | Setas | Movem o objeto um quadrado em vez disso (Shift: cinco): se cabe, no que esbarra, o cômodo quando muda, as paredes em volta, sua direção e para o que está virado (também mais longe: "para Sofá, a 3 quadrados"), o quadrado; depois os sons do quadrado. Paredes, cercas e janelas param-no; as portas deixam-no passar. |
 | Alt+Setas | O mesmo, através das paredes. |
+| Alt+Page Up, Alt+Page Down | O andar de cima ou de baixo. As setas também seguem o andar sozinhas: de uma casa sobre uma fundação descem para o quintal e voltam a subir para a fundação; o andar é dito quando muda ("andar 0: cabe..."). |
 | Home | Volta ao Sim selecionado. |
 | Enter | Compra ali; o jogo entrega outra cópia até você pressionar Esc. |
 | Esc | Para de posicionar (um objeto movido volta ao lugar). |

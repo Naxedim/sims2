@@ -95,7 +95,9 @@ Siden Kjemi (Nattliv) sier hver egenskap med overskriften sin: Digger eller Digg
 
 Spillets alternativer (kontrollpanelets Alternativer-knapp) leses på samme måte: hvert valg sier innstillingen sin ("Skygger: Høy"), og glidebryterne, som musikkvolumet, endres med Venstre pil og Høyre pil ("Musikk, glidebryter, 35 av 100"). En radiostasjons sanger er en egen gruppe; Enter slår en sang på eller av.
 
-Jobbsiden sier simmens arbeidstider; Enter på dem legger til når samkjøringen kommer. For å si opp en jobb, ring til jobben på telefonen. Hver ferdighet sier nivået sitt og, når neste forfremmelse krever mer, hvor mye: "Matlaging, 2 av 10, neste forfremmelse krever 4".
+Jobbsiden sier simmens arbeidstider; Enter på dem legger til når samkjøringen kommer. For å si opp en jobb, ring til jobben på telefonen. Hver ferdighet sier nivået sitt og, når neste forfremmelse krever mer, hvor mye: "Matlaging, 2 av 10, neste forfremmelse krever 4". Prestasjonslinjen sier hvor full den er ("Jobbprestasjon, 87 prosent"), og familievennene hvor mange simen har og hvor mange flere neste forfremmelse krever ("Familievenner: 4, neste forfremmelse krever 1 til").
+
+Personlighet på Simologi-siden sier hvert par egenskaper med verdien sin; Enter på et av dem sier beskrivelsen av hver egenskap, den venstre først. Rykte (Byliv) sier simens rykte med spillets ord ("Rykte: Grei gjennomsnittssim"), og Enter forklarer det. Enter på Simbiografi leser simens biografi.
 
 ### Velge simmer og kameraet
 
@@ -202,6 +204,7 @@ Enter på et produkt plukker det opp. Modden finner hver plass på tomten der de
 | Ctrl+Skift+Page Down, Page Up | Ved siden av tomtens gjenstander, de nærmeste først, vendt mot dem når det går. |
 | Piltaster | Flytter den i stedet én rute (Skift: fem): om den får plass, hva den støter mot, rommet når det skifter, veggene rundt den, hvilken vei den vender og hva den vender mot (også lenger unna: "mot Sofa, 3 ruter unna"), ruten; deretter rutens lyder. Vegger, gjerder og vinduer stopper den; dører slipper den gjennom. |
 | Alt+Piltaster | Det samme, gjennom vegger. |
+| Alt+Page Up, Alt+Page Down | Etasjen over eller under. Pilene følger også etasjen av seg selv: ut av et hus på en grunnmur ned i hagen, tilbake opp på grunnmuren; etasjen sies når den endres ("etasje 0: får plass..."). |
 | Home | Tilbake til den valgte simen. |
 | Enter | Kjøper den der; spillet gir deg et nytt eksemplar til du trykker Escape. |
 | Escape | Slutter å plassere (en flyttet gjenstand går tilbake). |

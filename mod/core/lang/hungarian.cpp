@@ -505,6 +505,11 @@ const Translation kEntries[] = {
     {Str::WantLocked, "zárolva"},
     {Str::WantUnlocked, "feloldva"},
     {Str::KeysButton, "Ennek a képernyőnek a billentyűi"},
+    {Str::JobFriendsMissing, "%s: %d, a következő előléptetéshez még %d kell"},
+    {Str::NoBio, "nincs megírt életrajz"},
+    {Str::KeysPlacingFloors,
+     "Alt+Page Up és Page Down: a fölötte vagy alatta lévő szint. A nyilak maguktól követik a szintet, a házból "
+     "ki a kertbe és vissza; a szintet kimondja, amikor változik."},
 };
 
 }  // namespace

@@ -427,6 +427,35 @@ bool SimName(int objectId, std::string* first, std::string* last) {
     return !first->empty() || !last->empty();
 }
 
+bool SimBio(int objectId, std::string* bio) {
+    LotObject o;
+    if (!ReadLotObject(objectId, &o) || !o.person) return false;
+    Ptr iface = o.ptr + addr::person::kInterface;
+    if (!IsKindOf(iface, "cTSPerson")) return false;
+    typedef Ptr(__thiscall * GetFn)(Ptr);
+    typedef void(__thiscall * TextFn)(Ptr, RZString*);
+    RZString a = {};
+    a.vtable = Va(addr::person::kRZStringVtable);
+    a.cap = 15;
+    bool got = false;
+    bool ok = Guarded([&] {
+        Ptr sim = Slot<GetFn>(iface, addr::person::kSlotSim)(iface);
+        if (!sim) return;
+        Ptr nb = Slot<GetFn>(sim, addr::person::kSimSlotNeighbor)(sim);
+        if (!nb) return;
+        Slot<TextFn>(nb, addr::person::kNeighborSlotBio)(nb, &a);
+        got = true;
+    });
+    if (!ok || !got) return false;
+    *bio = Text(a);
+    // A bio is long: its block is given back (a name's few bytes are left, see RZString).
+    if (a.cap > 15) {
+        typedef void(__thiscall * TidyFn)(void*);
+        Guarded([&] { ((TidyFn)Va(addr::person::kStringTidyFn))(a.buf); });
+    }
+    return true;
+}
+
 bool SimInventory(int objectId, std::vector<InventoryItem>* out) {
     out->clear();
     Ptr o = ObjectById(objectId);

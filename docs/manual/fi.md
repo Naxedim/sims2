@@ -125,7 +125,9 @@ Kemia-sivu (Yöelämä) kertoo jokaisen piirteen otsikkonsa kanssa: viehätystek
 
 Pelin asetukset (ohjauspaneelin Asetukset-painike) luetaan samalla tavalla: jokainen valinta kertoo asetuksensa ("Varjot: Korkea"), ja liukusäätimet, kuten musiikin äänenvoimakkuus, muuttuvat nuolella vasemmalle ja nuolella oikealle ("Musiikki, liukusäädin, 35/100"). Radioaseman kappaleet ovat oma ryhmänsä; Enter kytkee kappaleen päälle tai pois.
 
-Työsivu kertoo simin työajat; Enter niiden kohdalla lisää, milloin kimppakyyti tulee. Irtisanoutuaksesi soita puhelimella töihin. Jokainen taito kertoo tasonsa ja, kun seuraava ylennys vaatii enemmän, kuinka paljon: "Ruoanlaitto, 2/10, seuraava ylennys vaatii 4".
+Työsivu kertoo simin työajat; Enter niiden kohdalla lisää, milloin kimppakyyti tulee. Irtisanoutuaksesi soita puhelimella töihin. Jokainen taito kertoo tasonsa ja, kun seuraava ylennys vaatii enemmän, kuinka paljon: "Ruoanlaitto, 2/10, seuraava ylennys vaatii 4". Työsuorituspalkki kertoo, kuinka täynnä se on ("Työssäkäynti, 87 prosenttia"), ja perhetuttavat, montako simillä on ja montako lisää seuraava ylennys vaatii ("Perhetuttavat: 4, seuraava ylennys vaatii vielä 1").
+
+Simologia-sivun Luonne kertoo jokaisen piirreparin arvoineen; Enter yhden kohdalla kertoo kummankin piirteen kuvauksen, vasemman ensin. Maine (Kaupunkikämppä) kertoo simin maineen pelin sanoin ("Maine: Piristävä persoona"), ja Enter selittää sen. Enter Simin elämäkerran kohdalla lukee simin elämäkerran.
 
 ### Simien valinta ja kamera
 
@@ -248,6 +250,7 @@ suuntaan, lähimmät valittua simiä ensin.
 | Control+Vaihto+Page Down, Page Up | Tontin esineiden vieressä, lähin ensin, niitä kohti käännettynä, kun se mahtuu. |
 | Nuolinäppäimet | Siirrä sitä sen sijaan ruutu kerrallaan (Vaihto: viisi): mahtuuko se, mihin se osuu, huone kun se vaihtuu, sitä ympäröivät seinät, mihin suuntaan se on käännetty ja mitä kohti se on (kauempanakin: "kohti: Sohva, 3 ruudun päässä"), ruutu; sitten ruudun äänet. Seinät, aidat ja ikkunat pysäyttävät sen; ovet päästävät sen läpi. |
 | Alt+Nuolinäppäimet | Sama, seinien läpi. |
+| Alt+Page Up, Alt+Page Down | Kerros ylempänä tai alempana. Nuolet seuraavat myös kerrosta itse: perustuksilla olevasta talosta alas pihalle ja takaisin ylös perustuksille; kerros kerrotaan, kun se vaihtuu ("kerros 0: mahtuu..."). |
 | Home | Takaisin valitun simin luo. |
 | Enter | Osta se siihen; peli antaa uuden kappaleen, kunnes painat Escape. |
 | Escape | Lopeta sijoittaminen (siirretty esine palaa paikalleen). |

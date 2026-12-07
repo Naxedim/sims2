@@ -457,4 +457,8 @@
     X(MemoryBad, "bad memory")                                                                                         \
     X(WantLocked, "locked")                                                                                            \
     X(WantUnlocked, "unlocked")                                                                                        \
-    X(KeysButton, "Keys for this screen")                                                                           \
+    X(KeysButton, "Keys for this screen")                                                                              \
+    /* Sim panel, 2026-12-07 */                                                                                        \
+    X(JobFriendsMissing, "%s: %d, %d more needed for the next promotion")                                              \
+    X(NoBio, "no bio written")                                                                                         \
+    X(KeysPlacingFloors, "Alt with Page Up and Page Down: the floor above or below. The arrows follow the floor on their own, out of a house onto the yard and back; the floor is said when it changes.") \

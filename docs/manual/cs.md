@@ -122,7 +122,9 @@ Stránka Chemie (Noční život) řekne každou vlastnost s nadpisem, pod který
 
 Možnosti hry (tlačítko Možnosti na ovládacím panelu) se čtou stejně: každá volba řekne své nastavení („Stíny: Vysoké“) a posuvníky, například hlasitost hudby, se mění šipkami vlevo a vpravo („Hudba, posuvník, 35 ze 100“). Skladby rozhlasové stanice jsou samostatná skupina; Enter skladbu zapne nebo vypne.
 
-Stránka zaměstnání říká pracovní dobu Simíka; Enter na ní přidá, kdy přijede společné auto. Chcete-li dát výpověď, zavolejte do práce telefonem. Každá dovednost řekne svou úroveň a, když další povýšení potřebuje víc, kolik: „Vaření, 2 z 10, další povýšení potřebuje 4“.
+Stránka zaměstnání říká pracovní dobu Simíka; Enter na ní přidá, kdy přijede společné auto. Chcete-li dát výpověď, zavolejte do práce telefonem. Každá dovednost řekne svou úroveň a, když další povýšení potřebuje víc, kolik: „Vaření, 2 z 10, další povýšení potřebuje 4“. Ukazatel pracovního výkonu řekne, jak je plný („Pracovní výkon, 87 procent“), a rodinní přátelé, kolik jich Simík má a kolik ještě chybí do dalšího povýšení („Rodinní přátelé: 4, do dalšího povýšení chybí ještě 1“).
+
+Osobnost na stránce Simologie řekne každou dvojici vlastností s její hodnotou; Enter na jedné řekne popis obou vlastností, levou první. Reputace (Život v bytě) řekne reputaci Simíka slovy hry („Reputace: Respektovaný resident“) a Enter ji vysvětlí. Enter na Životopisu Simíka přečte Simíkův životopis.
 
 ### Výběr Simů a kamera
 
@@ -243,6 +245,7 @@ nejbližší k vybranému Simovi první.
 | Control+Shift+Page Down, Page Up | Vedle předmětů pozemku, nejbližší první, natočený k nim, když se vejde. |
 | Šipky | Místo toho ho posune o jedno pole (Shift: o pět): zda se vejde, na co naráží, místnost, když se změní, zdi kolem něj, kam je natočený a k čemu (i dál: „k: Pohovka, 3 pole daleko“), pole; potom zvuky pole. Zdi, ploty a okna ho zastaví; dveře ho pustí. |
 | Alt+Šipky | Totéž, skrz zdi. |
+| Alt+Page Up, Alt+Page Down | Podlaží nad nebo pod. Šipky také samy sledují podlaží: z domu na základech dolů na zahradu a zpět nahoru na základy; podlaží se řekne, když se změní („podlaží 0: vejde se...“). |
 | Home | Zpět k vybranému Simovi. |
 | Enter | Koupí ho tam; hra vám dává další kus, dokud nestisknete Escape. |
 | Escape | Ukončí umísťování (přesouvaný předmět se vrátí). |
