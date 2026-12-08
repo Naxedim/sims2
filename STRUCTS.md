@@ -277,6 +277,58 @@ subclass used for labels showing a value (tooltip names it).
   (cTSWinProcAspirationRewardsCatalog) keeps its rewards elsewhere: each
   cTSWinProcAspirationRewardThumbnail (0x28 bytes) holds only its window, button and bitmap, the
   price as the overlay button's tooltip (names not found yet).
+- Influence (University; static analysis 2026-12-08, the meter read live): person data 176 the
+  bar's level, 177 minimum, 178 score. The live panel's "Influence Bar" (FlatRect) holds one
+  "capacity N influence" bar per level, each with an "influence gradient fill". The popup
+  (cTSWinProcInfluenceScorePopup, vtable 0xa0df81a0) names the Sim from Live.package STR# 0x9e
+  [level * 2 + female] (level: the want simulator's slot 14 of the person; PD 176 read the same
+  for Carlos and ana), says STR# 0x9f [9] at level 4, else the friends still needed (0x9f [5] / [6]:
+  person slot 64, 0xa05191d0, global BCON 0x143 [PD176 + 1] minus a family count, minus the
+  friend count, UI bridge slot 14 0xa061764a; not done). Score 0xa0496a20: max(PD178, PD177)
+  clamped to a tuning maximum ((min(PD176, 4) + 1) * 15 without the callback). Read live: Carlos
+  PD178 = 500, the bar 5 per cent.
+- Lifetime aspiration (FreeTime; static analysis 2026-12-08, the meter read live): person data 216
+  the score, 217 benefit points earned, 218 spent. The live panel's "LTA bar" (0xa0642e42) fills to
+  PD216 * 100 / 30000; the popup (0xa075c460) takes the level L as the last of UIText.package STR#
+  0x2c1 [0] "0,5000,...,30000" the score reaches, names it [2L + 1] and describes it [2L + 2]. Read
+  live: ana 10030 = "Cutre salchichero", 33 per cent.
+- Secondary aspiration (FreeTime; static analysis 2026-12-08, not seen live): 0xa054add0 returns
+  it as a bit mask (0xffff none) from the Sim's inventory (`game::SimInventory`'s cTSInventory):
+  the token of GUID 0x53d08989 (hidden: no "shown" flag), its first property (vector<uint16> at
+  token +0x10). Person data 46 is primary | secondary; the game takes the primary as PD46 ^
+  secondary. Bits: 1 Romance, 2 Family, 4 Fortune, 8 Power (unused), 0x10 Popularity, 0x20
+  Knowledge, 0x40 Grow Up, 0x80 Pleasure, 0x100 Grilled Cheese; Live.package STR# 0x91 names (0-based)
+  12, 8, 10, -, 9, 11, 13, 39, 40. The live panel's "Aspirations" box (0xa0643d7c) shows one of
+  0xcd8b8b11..18, the primary's button; a press toggles the wants and fears panel (0xa063f599).
+- Star signs (static analysis 2026-12-08): person data 70 (1 Aries .. 12 Pisces). The Simology
+  page's button 0x1007 takes Live.package STR# 0x90 [sign - 1] as its tooltip, "Name|Description|
+  0xab2025xx||0x4906500f" (the rich tooltip UI 0x4906500f). Create a Sim's sign buttons
+  0xacdc0000 | sign have only the name (CAS.package STR# 0x8a); 0xa05ee643 shows two compatible and
+  two incompatible signs, int16 pairs at 0xa10804e8 + sign * 8 and 0xa1080548 + sign * 8 (decoded in
+  `StarSignDetail`, `nav/collect.cpp`).
+- Needs' arrows (static analysis 2026-12-08): each need of the needs panel is a window with proc
+  cTSWinProcMotiveBar (UI 0x4906500b): GZWinBMP children 3, 2, 1 the up arrows (3 nearest the
+  meter), 4, 5, 6 the down ones, shown and hidden. Its tick (slot 24, 0xa0623f37, only while
+  visible, every 500 ms of its stopwatch at +0x98) samples the motive (+0x70 the person, +0x28 the
+  index) into the last 10 samples (+0x78, sum +0x90) and their rounded averages (+0x84, 10 kept);
+  0xa0622c37 compares the newest average with the oldest: 1-2 one arrow, 3-4 two, 5+ three, the
+  count at +0xb0 (-3..3). The mod repeats the computation for the selected Sim (`nav/live.cpp`).
+- Relationships (static analysis 2026-12-08, read live on Carlos's page): each person is a
+  cTSWinProcRelationshipThumbnail (UI 0x49065005, attach 0xa0660f5c; its UI bridge
+  cITSUIBridgeRelationshipInfo at proc +0x90: +0x0c daily, +0x10 lifetime, +0x14 chemistry 0..7,
+  +0x24 flags: bit 0 crush, 1 love, 2 engaged, 3 married, 4 friend, 5 best friend, 6 going steady,
+  7 enemy, 9 pack, 10 master, 11 mine, 12 pet friend, 13 pet best friend; +0x28 the other's
+  species, +0x2c bit 0 best friends forever, +0x30 family, +0x35 the other is female). The kind
+  icons 0xa5 (crush), 0xa6 (friend), 0xa7 (married, engaged, going steady, love, first that
+  applies), 0xa8 (best friends forever, best friend, enemy) are cells of one strip (0xa065fe1f),
+  which writes the kind's name from Live.package STR# 0x84 into the window's caption as it shows
+  it (a hidden one keeps a stale caption). Shown or hidden only: 0xab family; chemistry 0xc0 bad
+  (levels 1-3), 0xc1 none (4), 0xc2 mild, 0xc3 medium, 0xc4 strong (5-7; Live STR# 0xd3 18, 15, 16,
+  17); pets (all kinds hidden then): 0xc5 pack, 0xc6 master, 0xc7 family, 0xc8 pet friend, 0xcb
+  mine, 0xcc enemy, 0xcd pet best friend (Live STR# 0xe9 6, 10, 14, 18, 20, 0), 0xc9 / 0xca the pet's
+  gender (CAS STR# 0x85 0 / 1); 0xf0 "Enemies/rivals" while the float +0x1c > 0.001 (a fading
+  strip), 0xfa "Contacts" while +0x20 > 0.001 (Nightlife's furious and contact, by Live STR# 0x84
+  37 / 36: a guess). Game strings: a UI script's captionres index is 1-based, `GameString`'s 0-based.
 - The options panels: sliders are `cGZWinScrollbar2` (game/addresses.h `scrollbar`), the radio
   choices plain buttons under a heading (a text or a word-like button: "Sombras"). The sound
   panel (cTSWinProcOptionsPanelSound) saves the volumes to `Config/userProps.xml` (MusicVolume...)

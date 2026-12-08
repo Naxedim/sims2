@@ -93,7 +93,7 @@ Create a Family, Create a Sim and Create a Pet are groups like any screen:
 - Age, sex, skin, body and the grids of heads, hair and clothes ("3 of 6"; pet breeds by name).
 - **Personality**: Left and Right add or take a point from each pair of traits ("6 of 10, 4
   points left").
-- Aspiration, star sign and turn-ons are buttons. Each turn-on slot says whether it is a turn-on or the turn-off, then the trait in it, or "blank".
+- Aspiration, star sign and turn-ons are buttons. Each star sign puts its description in the details buffer, with the signs it gets on with and those it does not. Each turn-on slot says whether it is a turn-on or the turn-off, then the trait in it, or "blank".
 - **The family tree** (Family relationships): Enter on a Sim picks it up, Enter on another Sim
   joins them (the game then asks how they are related), Enter on the same Sim puts it down.
 
@@ -101,18 +101,20 @@ Create a Family, Create a Sim and Create a Pet are groups like any screen:
 
 On a lot the screen is a ring of groups like any other. Tab goes through them in this order:
 
-1. **needs** of the selected Sim, each with its level.
+1. **needs** of the selected Sim, each with its level and, while it moves, the game's arrows: "Hunger, 40 percent, rising fast".
 2. **action queue**: what the selected Sim will do; Enter cancels an action.
 3. **things by kind** and **things by room**: the lot's things (see below).
 4. The game's panels: the control panel, the Sim panel (needs, relationships, job, skills,
    personality, interests...), the family, wants and fears, and any panel you open.
 5. **mod help**.
 
-The Sim panel says the Sim's aspiration ("Aspiration: 24 percent"); the rewards panel (Rewards, then Aspiration rewards) says the aspiration points to spend, and each reward its name, its price in aspiration points and whether the Sim has enough ("can't afford"); its description is in the details buffer.
+The Sim panel says the Sim's aspiration ("Aspiration: 24 percent"). With University the influence meter says the name the game gives the Sim's influence and how full it is ("The Influence Meter: Suave String-Puller, 40 percent"); with FreeTime the lifetime aspiration meter says its level and how full it is. Enter on either puts the game's description in the details buffer. The aspiration button also names the secondary aspiration (FreeTime); its wants and fears are in the same lists as the primary's. The rewards panel (Rewards, then Aspiration rewards) says the aspiration points to spend, and each reward its name, its price in aspiration points and whether the Sim has enough ("can't afford"); its description is in the details buffer.
 
 The aspiration meter also says its colour, the game's aspiration level: platinum, gold, dark green, light green, red, or "red, failing" when the Sim is near an aspiration failure. Shift+Enter on a want or fear in the wants and fears panel puts a hold on it, as the game's right click does (the game shows a padlock): it stays when the day changes until it comes true; Shift+Enter again takes the hold off. A held want says "locked".
 
 Career rewards say their career and whether the Sim has unlocked them ("Surgical Dummy, career: Medicine, locked"). With FreeTime, the aspiration rewards' lifetime aspiration benefits button opens the benefits: each says its name and whether it is owned, chosen or locked, with its description in the details buffer; Enter chooses or unchooses one, and Accept buys what is chosen. The Inventory page lists what the Sim carries ("Mobile phone, 2"); Enter takes it out to place it on the lot, with the same keys as placing in buy mode. When a Sim takes leftovers out of the fridge, each dish in the game's "Select a plate" says what is on it ("Serving Bowl: Chili con Carne").
+
+The Relationships page says each person's daily and lifetime relationship and then the icons the game shows: friend, best friend, best friends forever, crush, love, going steady, engaged, married, enemy, family, the chemistry, and with pets their gender and the pet relationships (master, pack, mine, pet friend).
 
 The Memories page says after each memory's name whether it is a "good memory" or a "bad memory", which the game shows with a green or a red background.
 
@@ -211,7 +213,7 @@ the events buffer:
 - **Visitors at the door**: "Elvira is at the door waiting to be greeted"; greet her (her interaction menu) to let her in.
 - **Wants and fears**: "Carlos fulfilled a want: Go swimming, 500 aspiration points", "Carlos: a fear came true: ...".
 - **Cold and heat** (Seasons): "Carlos is cold", "Carlos is freezing: warm them up or bring them inside", "Carlos is hot", "Carlos is overheating", and when it passes. Sighted players see the Sim shiver or sweat.
-- **Actions** of the family, **needs** falling low, **visitors**, and money paid or received. When an action is interrupted and waits in the queue, that is said: "Carlos stopped Sit for Panic; it waits in the queue".
+- **Actions** of the family, **needs** falling low or starting to rise or fall fast ("Carlos: Hunger rising fast"), **visitors**, and money paid or received. When an action is interrupted and waits in the queue, that is said: "Carlos stopped Sit for Panic; it waits in the queue".
 - **Furniture leaving the lot** (a burglar, the repo man), with its value.
 
 Your family's thoughts and screams are spoken, and anyone's screams. Conversations (what Sims say and the relationship headlines) are spoken as Control+Shift+N chooses; the rest only goes to the events buffer.

@@ -39,10 +39,77 @@ constexpr int kLowPercent = 35;  // a need at or below this is "low" in the stat
 
 std::string NeedName(const Need& n) { return game::GameString("Live.package", kNeedNames, n.nameIndex); }
 
+// Whether a need rises or falls, as the needs panel's arrows show it (a tester asked for them):
+// the game's cTSWinProcMotiveBar samples the motive (int, -100..100) every 500 ms, keeps the last
+// 10 samples and the last 10 of their rounded averages, and compares the newest average with the
+// oldest (0xa0622c37): a difference of 1-2 is one arrow, 3-4 two, 5 or more three. The mod does
+// the same for the selected Sim, whether the panel is open or not (the panel's own count, its
+// proc's +0xb0, only moves while it is on screen).
+struct Trend {
+    std::vector<int> samples, averages;
+    int level = 0;  // -3..3, the arrows: negative falling
+};
+std::map<int, Trend> g_trends;  // by motive index, for g_trendSim
+int g_trendSim = 0;
+ULONGLONG g_trendAt = 0;
+
+int TrendLevel(int d) {
+    int a = d < 0 ? -d : d;
+    int n = a >= 5 ? 3 : a >= 3 ? 2 : a >= 1 ? 1 : 0;
+    return d < 0 ? -n : n;
+}
+
+void SampleTrends(int simId) {
+    if (simId != g_trendSim) {
+        g_trends.clear();
+        g_trendSim = simId;
+    }
+    if (!simId) return;
+    for (const Need& n : kNeeds) {
+        float v = 0;
+        if (!game::SimMotive(simId, n.motive, &v)) continue;
+        Trend& t = g_trends[n.motive];
+        t.samples.push_back((int)v);
+        if (t.samples.size() > 10) t.samples.erase(t.samples.begin());
+        int sum = 0;
+        for (int x : t.samples) sum += x;
+        double avg = (double)sum / t.samples.size();
+        t.averages.push_back((int)(avg < 0 ? avg - 0.5 : avg + 0.5));
+        if (t.averages.size() > 10) t.averages.erase(t.averages.begin());
+        t.level = TrendLevel(t.averages.back() - t.averages.front());
+    }
+}
+
+int NeedTrend(int motive) {
+    auto it = g_trends.find(motive);
+    return it == g_trends.end() ? 0 : it->second.level;
+}
+
+}  // namespace
+
+// "rising", "falling fast"... for a trend level, empty for none.
+const char* TrendWord(int level) {
+    static const Str kUp[] = {Str::NeedRising1, Str::NeedRising2, Str::NeedRising3};
+    static const Str kDown[] = {Str::NeedFalling1, Str::NeedFalling2, Str::NeedFalling3};
+    if (level > 0) return S(kUp[std::min(level, 3) - 1]);
+    if (level < 0) return S(kDown[std::min(-level, 3) - 1]);
+    return "";
+}
+
+namespace {
+
 struct NeedValue {
     std::string name;
     int percent;
+    int trend = 0;  // -3..3 (the selected Sim's only)
 };
+
+// "Hambre, 40 por ciento, sube deprisa".
+std::string NeedLine(const NeedValue& n) {
+    std::string line = util::Format(S(Str::MotiveValue), n.name.c_str(), n.percent);
+    if (n.trend) line += std::string(", ") + TrendWord(n.trend);
+    return line;
+}
 
 std::vector<NeedValue> Needs(int simId) {
     std::vector<NeedValue> out;
@@ -50,7 +117,7 @@ std::vector<NeedValue> Needs(int simId) {
         float v = 0;
         if (!game::SimMotive(simId, n.motive, &v)) continue;
         int percent = (int)((v + 100.0f) / 2.0f + 0.5f);
-        out.push_back({NeedName(n), std::clamp(percent, 0, 100)});
+        out.push_back({NeedName(n), std::clamp(percent, 0, 100), simId == g_trendSim ? NeedTrend(n.motive) : 0});
     }
     return out;
 }
@@ -438,6 +505,33 @@ void WatchFamily() {
         if (level > g_needLevels[i] && !first) (level == 2 ? urgent : low) += (level == 2 ? (urgent.empty() ? "" : ", ") : (low.empty() ? "" : ", ")) + needs[i].name;
         g_needLevels[i] = level;
     }
+    // A need that starts rising or falling by two arrows or more (eating, sleeping, a workout):
+    // "Carmen: Hambre sube deprisa". Said again for the same need and way after 2 minutes (relaxing,
+    // comfort stops at the top and starts again: it was said every minute and a half).
+    struct Said {
+        int active = 0;  // the way being said now (-1, 0, 1)
+        int last = 0;    // the way said last, and when
+        ULONGLONG at = 0;
+    };
+    static std::map<int, Said> s_said;
+    if (first) s_said.clear();
+    std::string moving;
+    ULONGLONG now = GetTickCount64();
+    for (const Need& n : kNeeds) {
+        // The room (Entorno) jumps each time the Sim walks into another room: the list has it.
+        if (n.nameIndex == 15) continue;
+        int level = NeedTrend(n.motive);
+        int way = level >= 2 ? 1 : level <= -2 ? -1 : 0;
+        Said& st = s_said[n.motive];
+        if (level == 0) st.active = 0;  // stopped: the next start is news
+        if (way == 0 || way == st.active) continue;
+        st.active = way;
+        if (way == st.last && now - st.at < 120000) continue;  // stopped and went on: once is enough
+        st.last = way;
+        st.at = now;
+        moving += (moving.empty() ? "" : ", ") + NeedName(n) + " " + TrendWord(level);
+    }
+    if (!moving.empty()) Narrate(util::Format(S(Str::NeedsMoving), name.c_str(), moving.c_str()), false);
     if (!urgent.empty()) Narrate(util::Format(S(Str::NeedUrgent), name.c_str(), urgent.c_str()), true);
     if (!low.empty()) Narrate(util::Format(S(Str::NeedLow), name.c_str(), low.c_str()), false);
 }
@@ -456,7 +550,7 @@ Group NeedsGroup() {
         Item it;
         it.role = Role::Text;
         it.number = ++order;  // identifies the row across refreshes
-        it.label = util::Format(S(Str::MotiveValue), n.name.c_str(), n.percent);
+        it.label = NeedLine(n);
         g.items.push_back(it);
     }
     return g;
@@ -515,7 +609,7 @@ void SayStatus() {
         if (band != 0) line += "; " + util::Format(S(Str::StatusTemperature), S(TemperatureWord(band)));
     }
     std::vector<std::string> details = {line};
-    for (const NeedValue& n : needs) details.push_back(util::Format(S(Str::MotiveValue), n.name.c_str(), n.percent));
+    for (const NeedValue& n : needs) details.push_back(NeedLine(n));
     buffers::SetDetails(details);
     speech::Say(line);
 }
@@ -725,6 +819,11 @@ void WatchFunds() {
 void Tick() {
     if (world::LotViewActive()) balloons::Tick();
     ULONGLONG now = GetTickCount64();
+    // The needs' arrows: sampled every 500 ms as the game's needs panel does.
+    if (now - g_trendAt >= 500) {
+        g_trendAt = now;
+        SampleTrends(world::LotViewActive() ? game::SelectedSimId() : 0);
+    }
     if (now - g_lastCheck < 300) return;
     g_lastCheck = now;
     if (!world::LotViewActive()) {

@@ -70,24 +70,26 @@ Um eine Familie einziehen zu lassen, wähle die Familie im Familienbehälter (de
 - Tippe den Familiennamen und die Namen jedes Sims in ihre Textfelder.
 - Alter, Geschlecht, Haut, Körper und die Raster der Köpfe, Frisuren und Kleidung („3 von 6“; Haustierrassen mit Namen).
 - **Persönlichkeit**: Pfeil nach links und Pfeil nach rechts geben jedem Merkmalspaar einen Punkt oder nehmen ihn weg („6 von 10, 4 Punkte übrig“).
-- Laufbahn, Sternzeichen und Antörner sind Schalter. Jedes Feld sagt, ob es ein Antörner oder der Abtörner ist, dann die Eigenschaft darin oder „leer“.
+- Laufbahn, Sternzeichen und Antörner sind Schalter. Jedes Sternzeichen legt seine Beschreibung in den Details-Puffer, mit den Zeichen, mit denen es sich versteht, und denen, mit denen nicht. Jedes Feld sagt, ob es ein Antörner oder der Abtörner ist, dann die Eigenschaft darin oder „leer“.
 - **Der Stammbaum** (Familienbeziehungen): Eingabe auf einem Sim nimmt ihn auf, Eingabe auf einem anderen Sim verbindet sie (das Spiel fragt dann, wie sie verwandt sind), Eingabe auf demselben Sim legt ihn wieder ab.
 
 ## Das Grundstück: der Live-Modus
 
 Auf einem Grundstück ist die Oberfläche ein Ring von Gruppen wie jeder andere. Tab geht in dieser Reihenfolge durch sie:
 
-1. **Bedürfnisse** des ausgewählten Sims, jedes mit seinem Stand.
+1. **Bedürfnisse** des ausgewählten Sims, jedes mit seinem Stand und, solange es sich bewegt, den Pfeilen des Spiels: „Hunger, 40 Prozent, steigt schnell“.
 2. **Warteschlange**: was der ausgewählte Sim tun wird; Eingabe bricht eine Aktion ab.
 3. **Objekte nach Art** und **Objekte nach Zimmer**: die Objekte des Grundstücks (siehe unten).
 4. Die Leisten des Spiels: die Steuerleiste, die Sim-Leiste (Bedürfnisse, Beziehungen, Beruf, Fähigkeiten, Persönlichkeit, Hobbys...), die Familie, Wünsche und Ängste und jede Leiste, die Du öffnest.
 5. **Mod-Hilfe**.
 
-Die Sim-Leiste sagt die Laufbahn des Sims („Laufbahn: 24 Prozent“); die Belohnungsleiste (Belohnungen, dann Laufbahn-Belohnungen) sagt die Laufbahnpunkte, die Du ausgeben kannst, und jede Belohnung ihren Namen, ihren Preis in Laufbahnpunkten und ob der Sim genug hat („zu teuer“); ihre Beschreibung steht im Details-Puffer.
+Die Sim-Leiste sagt die Laufbahn des Sims („Laufbahn: 24 Prozent“). Mit der Uni-Erweiterung (University) sagt die Einfluss-Anzeige den Namen, den das Spiel dem Einfluss des Sims gibt, und wie voll sie ist („Die Einfluss-Anzeige: Überredungskünstler, 40 Prozent“); mit der Freizeit-Erweiterung (FreeTime) sagt die Lebensziel-Anzeige ihre Stufe und wie voll sie ist. Eingabe auf einer der beiden legt die Beschreibung des Spiels in den Details-Puffer. Die Laufbahn-Schaltfläche nennt auch die zweite Laufbahn (FreeTime); deren Wünsche und Ängste stehen in denselben Listen wie die der ersten. Die Belohnungsleiste (Belohnungen, dann Laufbahn-Belohnungen) sagt die Laufbahnpunkte, die Du ausgeben kannst, und jede Belohnung ihren Namen, ihren Preis in Laufbahnpunkten und ob der Sim genug hat („zu teuer“); ihre Beschreibung steht im Details-Puffer.
 
 Die Laufbahnanzeige sagt auch ihre Farbe, die Laufbahnstufe des Spiels: Platin, Gold, dunkelgrün, hellgrün, rot oder „rot, kurz vor dem Scheitern“, wenn dem Sim ein Laufbahnversagen droht. Umschalt+Eingabe auf einem Wunsch oder einer Angst in der Wünsche-und-Ängste-Leiste sperrt ihn wie der Rechtsklick des Spiels (das Spiel zeigt ein Schloss): er bleibt beim Tageswechsel, bis er erfüllt ist; noch einmal Umschalt+Eingabe entsperrt ihn. Ein gesperrter Wunsch sagt „gesperrt“.
 
 Karrierebelohnungen nennen ihre Karriere und ob der Sim sie freigeschaltet hat („Chirurgische Puppe, Karriere: Medizin, gesperrt“). Mit der Freizeit-Erweiterung (FreeTime) öffnet die Schaltfläche für die Lebensziel-Vorteile die Vorteile: Jeder nennt seinen Namen und ob er erworben, gewählt oder gesperrt ist, die Beschreibung steht im Detailpuffer; Eingabe wählt ihn oder nimmt ihn zurück, und Annehmen kauft das Gewählte. Die Inventarseite listet, was der Sim bei sich trägt („Handy, 2“); Eingabe nimmt es heraus, um es auf dem Grundstück zu platzieren, mit denselben Tasten wie beim Platzieren im Kaufmodus. Wenn ein Sim Reste aus dem Kühlschrank nimmt, sagt jeder Teller im „Teller auswählen“ des Spiels, was darauf ist („Servierschüssel: Chili con Carne“).
+
+Die Seite Beziehungen sagt für jede Person die tägliche und die lebenslange Beziehung und dann die Symbole, die das Spiel zeigt: Freund, Bester Freund, Freunde fürs Leben, Verknallt, Liebe, Feste Beziehung, Verlobt, (Ehe-)Paar, Feind, Familie, die Chemie, und bei Haustieren ihr Geschlecht und die Haustierbeziehungen (Herr und Meister, Zarte Bande, Mein Ein und Alles, Tierfreund).
 
 Die Seite Erinnerungen sagt nach dem Namen jeder Erinnerung, ob es eine „gute Erinnerung“ oder eine „schlechte Erinnerung“ ist, was das Spiel mit einem grünen oder roten Hintergrund zeigt.
 
@@ -172,7 +174,7 @@ Das Spiel zeigt vieles nur als Bild. Der Mod sagt es, wenn es passiert, und beh�
 - **Besucher an der Tür**: „Elvira ist an der Tür und wartet darauf, begrüßt zu werden“; begrüße sie (ihr Interaktionsmenü), um sie hereinzulassen.
 - **Wünsche und Ängste**: „Carlos hat einen Wunsch erfüllt: Schwimmen gehen, 500 Laufbahnpunkte“, „Carlos: eine Angst ist eingetreten: ...“.
 - **Kälte und Hitze** (Jahreszeiten): „Carlos friert“, „Carlos erfriert gleich: warm anziehen oder ins Haus bringen“, „Carlos ist heiß“, „Carlos überhitzt“, und wenn es vorbei ist. Sehende sehen den Sim zittern oder schwitzen.
-- **Aktionen** der Familie, **Bedürfnisse**, die niedrig werden, **Besucher** und gezahltes oder erhaltenes Geld. Wird eine Aktion unterbrochen und wartet in der Warteschlange, wird das gesagt: „Carlos hat Hinsetzen für Panik unterbrochen; es wartet in der Warteschlange“.
+- **Aktionen** der Familie, **Bedürfnisse**, die niedrig werden oder schnell zu steigen oder zu sinken beginnen („Carlos: Hunger steigt schnell“), **Besucher** und gezahltes oder erhaltenes Geld. Wird eine Aktion unterbrochen und wartet in der Warteschlange, wird das gesagt: „Carlos hat Hinsetzen für Panik unterbrochen; es wartet in der Warteschlange“.
 - **Möbel, die das Grundstück verlassen** (ein Einbrecher, der Gerichtsvollzieher), mit ihrem Wert.
 
 Die Gedanken und Schreie deiner Familie werden gesagt, und die Schreie von allen. Gespräche (was Sims sagen und die Beziehungs-Schlagzeilen) werden gesagt, wie Strg+Umschalt+N es wählt; der Rest kommt nur in den Ereignispuffer.

@@ -100,7 +100,7 @@ képernyő:
   fajtái névvel).
 - **Személyiség**: a Balra és a Jobbra nyíl hozzáad vagy elvesz egy pontot minden
   tulajdonságpárból ("6 / 10, 4 pont maradt").
-- A törekvés, a csillagjegy és a vonzerők gombok. Minden hely megmondja, hogy vonzerő vagy taszító, aztán a benne lévő tulajdonságot, vagy hogy „üres”.
+- A törekvés, a csillagjegy és a vonzerők gombok. Minden csillagjegy a részletek pufferbe teszi a leírását, azokkal a jegyekkel együtt, amelyekkel kijön, és azokkal, amelyekkel nem. Minden hely megmondja, hogy vonzerő vagy taszító, aztán a benne lévő tulajdonságot, vagy hogy „üres”.
 - **A családfa** (Családi kapcsolatok): az Enter egy Simen felveszi, az Enter egy másik Simen
   összeköti őket (a játék ezután megkérdezi, milyen rokonságban vannak), az Enter ugyanazon a
   Simen leteszi.
@@ -110,7 +110,7 @@ képernyő:
 A telken a képernyő ugyanúgy csoportok köre, mint bármelyik másik. A Tab ebben a sorrendben megy
 végig rajtuk:
 
-1. A kiválasztott Sim **szükségletei**, mindegyik a szintjével.
+1. A kiválasztott Sim **szükségletei**, mindegyik a szintjével, és amíg változik, a játék nyilaival: „Éhség, 40 százalék, gyorsan nő”.
 2. **cselekvési sor**: mit fog csinálni a kiválasztott Sim; az Enter megszakít egy cselekvést.
 3. **tárgyak fajta szerint** és **tárgyak szoba szerint**: a telek tárgyai (lásd lent).
 4. A játék paneljei: a vezérlőpult, a Sim-panel (szükségletek, kapcsolatok, munka, képességek,
@@ -118,11 +118,13 @@ végig rajtuk:
    amelyet megnyitsz.
 5. **a mod súgója**.
 
-A Sim-panel elmondja a Sim törekvését („Törekvés: 24 százalék”); a jutalmak panelje (Jutalmak, aztán Törekvésjutalmak) elmondja, mennyi elkölthető törekvéspont van, minden jutalom pedig a nevét, az árát törekvéspontban, és hogy elég-e hozzá a Sim pontja („nincs rá elég”); a leírása a részletek pufferben van.
+A Sim-panel elmondja a Sim törekvését („Törekvés: 24 százalék”). Az egyetemi kiegészítővel (University) a befolyásmérő megmondja, milyen nevet ad a játék a Sim befolyásának, és mennyire van tele („Befolyásszint-mutató: Nyájas irányító, 40 százalék”); a hobbis kiegészítővel (FreeTime) az életcélmérő megmondja a szintjét, és hogy mennyire van tele. Az Enter bármelyiken a részletek pufferbe teszi a játék leírását. A törekvés gombja a másodlagos törekvést is megnevezi (FreeTime); annak vágyai és félelmei ugyanazokban a listákban vannak, mint az elsődlegeséi. A jutalmak panelje (Jutalmak, aztán Törekvésjutalmak) elmondja, mennyi elkölthető törekvéspont van, minden jutalom pedig a nevét, az árát törekvéspontban, és hogy elég-e hozzá a Sim pontja („nincs rá elég”); a leírása a részletek pufferben van.
 
 A törekvésmérő a színét is megmondja, a játék törekvésszintjét: platina, arany, sötétzöld, világoszöld, piros, vagy „piros, a kudarc szélén”, ha a Simet törekvési kudarc fenyegeti. A Shift+Enter egy vágyon vagy félelmen a vágyak és félelmek paneljén zárolja, mint a játék jobb kattintása (a játék lakatot mutat): napváltáskor megmarad, amíg teljesül; újabb Shift+Enter feloldja. A zárolt vágy azt mondja: „zárolva”.
 
 A karrierjutalmak megmondják a karrierjüket, és hogy a Sim feloldotta-e őket („Sebészeti bábu, karrier: Orvoslás, zárolva”). A hobbis kiegészítővel (FreeTime) az életcél-előnyök gombja megnyitja az előnyöket: mindegyik megmondja a nevét, és hogy megszerezted, kiválasztottad vagy zárolva van, a leírása a részletek pufferében van; az Enter kiválasztja vagy visszavonja, az Elfogadás megveszi a kiválasztottakat. A leltár oldala felsorolja, mi van a Simnél („Mobiltelefon, 2”); az Enter kiveszi, hogy letehesd a telken, ugyanazokkal a billentyűkkel, mint a vásárlás módban való elhelyezésnél. Amikor egy Sim maradékot vesz ki a hűtőből, a játék „Válassz tányért” ablakában minden étel megmondja, mi van rajta („Tálalótál: Chili con carne”).
+
+A Kapcsolatok oldal minden személynél elmondja a napi és az életre szóló kapcsolatot, aztán a játék által mutatott ikonokat: barát, legjobb barát, Mindörökké Legjobb Barátod, rajongás, szerelem, komoly kapcsolat, eljegyezve, házas, ellenség, család, a kémia, háziállatoknál pedig a nemüket és a háziállat-kapcsolatokat (gazdi, falka, jóbarát, állat barát).
 
 Az Emlékek oldal minden emlék neve után megmondja, hogy „jó emlék” vagy „rossz emlék”, amit a játék zöld vagy piros háttérrel mutat.
 
@@ -221,7 +223,7 @@ pufferben tartja őket:
 - **Látogatók az ajtóban**: „Elvira az ajtóban vár, hogy üdvözöljék”; üdvözöld (az interakciós menüjéből), hogy beengedd.
 - **Vágyak és félelmek**: „Carlos teljesített egy vágyat: Menj úszni, 500 törekvéspont”, „Carlos: egy félelem valóra vált: ...”.
 - **Hideg és hőség** (Évszakok): „Carlos fázik”, „Carlos megfagy: melegítsd fel vagy vidd be”, „Carlosnak melege van”, „Carlos túlhevül”, és amikor elmúlik. A látó játékosok látják, hogy a Sim reszket vagy izzad.
-- A család **cselekvései**, alacsonyra csökkenő **szükségletek**, **látogatók**, valamint a
+- A család **cselekvései**, alacsonyra csökkenő vagy gyorsan nőni, illetve csökkenni kezdő **szükségletek** („Carlos: Éhség gyorsan nő”), **látogatók**, valamint a
   kifizetett vagy kapott pénz. Ha egy cselekvés megszakad és a sorban vár, ezt elmondja: „Carlos abbahagyta ezt: Leülés, emiatt: Pánik; a sorban vár”.
 - **A telekről eltűnő bútorok** (betörő, végrehajtó), az értékükkel.
 

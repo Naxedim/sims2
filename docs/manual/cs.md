@@ -95,7 +95,7 @@ Vytvořit rodinu, Vytvořit Sima a Vytvořit zvíře jsou skupiny jako kterákol
   názvu).
 - **Povaha**: šipky vlevo a vpravo přidají nebo uberou bod z každé dvojice vlastností ("6 z 10,
   zbývá bodů: 4").
-- Aspirace, znamení zvěrokruhu a to, co Sima přitahuje, jsou tlačítka. Každé políčko řekne, zda Sima přitahuje, nebo odpuzuje, a pak vlastnost, která v něm je, nebo „prázdné“.
+- Aspirace, znamení zvěrokruhu a to, co Sima přitahuje, jsou tlačítka. Každé znamení dá svůj popis do paměti podrobností spolu se znameními, se kterými si rozumí, a těmi, se kterými ne. Každé políčko řekne, zda Sima přitahuje, nebo odpuzuje, a pak vlastnost, která v něm je, nebo „prázdné“.
 - **Rodokmen** (Rodinné vztahy): Enter na Simovi ho zvedne, Enter na jiném Simovi je propojí (hra
   se pak zeptá, jak jsou příbuzní), Enter na stejném Simovi ho pustí.
 
@@ -103,18 +103,20 @@ Vytvořit rodinu, Vytvořit Sima a Vytvořit zvíře jsou skupiny jako kterákol
 
 Na pozemku je obrazovka kruh skupin jako kterákoli jiná. Tab je prochází v tomto pořadí:
 
-1. **potřeby** vybraného Sima, každá se svou úrovní.
+1. **potřeby** vybraného Sima, každá se svou úrovní, a když se mění, se šipkami hry: „Hlad, 40 procent, stoupá rychle“.
 2. **fronta akcí**: co vybraný Sim udělá; Enter akci zruší.
 3. **předměty podle druhu** a **předměty podle místnosti**: předměty pozemku (viz níže).
 4. Panely hry: ovládací panel, panel simíka (potřeby, vztahy, práce, dovednosti, povaha,
    zájmy...), rodina, přání a obavy a každý panel, který otevřete.
 5. **nápověda modu**.
 
-Panel simíka řekne Simovu aspiraci („Aspirace: 24 procent“); panel odměn (Odměny, potom Odměny za aspiraci) řekne aspirační body, které lze utratit, a každá odměna svůj název, cenu v aspiračních bodech a to, zda na ni Sim má („nemáš dost“); její popis je v paměti podrobností.
+Panel simíka řekne Simovu aspiraci („Aspirace: 24 procent“). S rozšířením o univerzitě (University) řekne ukazatel vlivu jméno, které hra dává Simovu vlivu, a jak je plný („Ukazatel vlivu: Uhlazený tahač za nitky, 40 procent“); s rozšířením o koníčcích (FreeTime) řekne ukazatel celoživotní aspirace svou úroveň a jak je plný. Enter na kterémkoli z nich dá popis ze hry do paměti podrobností. Tlačítko aspirace jmenuje i vedlejší aspiraci (FreeTime); její přání a obavy jsou ve stejných seznamech jako přání a obavy hlavní aspirace. Panel odměn (Odměny, potom Odměny za aspiraci) řekne aspirační body, které lze utratit, a každá odměna svůj název, cenu v aspiračních bodech a to, zda na ni Sim má („nemáš dost“); její popis je v paměti podrobností.
 
 Ukazatel aspirace řekne i svou barvu, úroveň aspirace ve hře: platinová, zlatá, tmavě zelená, světle zelená, červená, nebo „červená, blízko selhání“, když Simovi hrozí selhání aspirace. Shift+Enter na přání nebo obavě v panelu přání a obav ho zamkne jako pravé tlačítko ve hře (hra ukáže zámek): při změně dne nezmizí, dokud se nesplní; další Shift+Enter ho odemkne. Zamčené přání řekne „zamčeno“.
 
 Odměny za kariéru říkají svou kariéru a zda je Sim odemkl („Chirurgická figurína, kariéra: Medicína, zamčeno“). S rozšířením o koníčcích (FreeTime) otevře tlačítko výhod celoživotní aspirace výhody: každá řekne svůj název a zda je získaná, vybraná nebo zamčená, popis je ve vyrovnávací paměti podrobností; Enter ji vybere nebo zruší výběr a Přijmout koupí vybrané. Stránka inventáře vypíše, co Sim nosí („Mobilní telefon, 2“); Enter předmět vyndá, abys ho položil na pozemek, stejnými klávesami jako při umisťování v režimu nákupu. Když Sim vyndá z lednice zbytky, každý pokrm v herní nabídce „Vyber talíř“ řekne, co na něm je („Servírovací mísa: Chili con carne“).
+
+Stránka Vztahy řekne u každé osoby denní a celoživotní vztah a pak ikony, které hra ukazuje: přítel, nejlepší přítel, nejlepší přítel navždy, zamilovanost, láska, chození spolu, zasnoubení, manželé, nepřítel, rodina, chemie, a u zvířat jejich pohlaví a zvířecí vztahy (páníček, smečka, můj Simík, zvířecí kamarád).
 
 Stránka Vzpomínky po názvu každé vzpomínky řekne, zda je to „dobrá vzpomínka“, nebo „špatná vzpomínka“, což hra ukazuje zeleným nebo červeným pozadím.
 
@@ -209,7 +211,7 @@ Hra mnoho věcí ukazuje jen obrázky. Mod je říká, když se dějí, a uklád
 - **Návštěvy u dveří**: „Elvira stojí u dveří a čeká na přivítání“; pozdravte ji (její nabídka interakcí), abyste ji pustili dovnitř.
 - **Přání a obavy**: „Carlos splnil přání: Jít si zaplavat, 500 aspiračních bodů“, „Carlos: obava se naplnila: ...“.
 - **Zima a horko** (Roční období): „Carlosovi je zima“, „Carlos mrzne: zahřejte ho nebo ho vezměte dovnitř“, „Carlosovi je horko“, „Carlos se přehřívá“ a kdy to přejde. Vidící hráči vidí, jak se Sim třese nebo potí.
-- **Akce** rodiny, klesající **potřeby**, **návštěvy** a zaplacené nebo přijaté peníze. Když se akce přeruší a čeká ve frontě, řekne se to: „Carlos přerušil Posadit se kvůli Panika; čeká to ve frontě“.
+- **Akce** rodiny, klesající **potřeby** a ty, které začnou rychle stoupat nebo klesat („Carlos: Hlad stoupá rychle“), **návštěvy** a zaplacené nebo přijaté peníze. Když se akce přeruší a čeká ve frontě, řekne se to: „Carlos přerušil Posadit se kvůli Panika; čeká to ve frontě“.
 - **Nábytek, který opouští pozemek** (zloděj, exekutor), s jeho hodnotou.
 
 Říkají se myšlenky a výkřiky tvé rodiny a výkřiky kohokoli. Rozhovory (co Simíci říkají a titulky o vztazích) se říkají podle volby Control+Shift+N; zbytek jde jen do vyrovnávací paměti událostí.

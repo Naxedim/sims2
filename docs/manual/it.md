@@ -70,24 +70,26 @@ Crea una famiglia, Crea un Sim e Crea un animale sono gruppi come qualsiasi sche
 - Scrivi il cognome della famiglia e i nomi di ogni Sim nei loro campi di testo.
 - Età, sesso, carnagione, corporatura e le griglie di teste, acconciature e vestiti ("3 di 6"; le razze degli animali per nome).
 - **Personalità**: freccia sinistra e freccia destra aggiungono o tolgono un punto a ogni coppia di tratti ("6 di 10, 4 punti rimasti").
-- L'aspirazione, il segno zodiacale e le attrazioni sono pulsanti. Ogni casella dice se è un'attrazione o la repulsione, poi il tratto che contiene, o "vuoto".
+- L'aspirazione, il segno zodiacale e le attrazioni sono pulsanti. Ogni segno zodiacale mette la sua descrizione nel buffer dei dettagli, con i segni con cui va d'accordo e quelli con cui no. Ogni casella dice se è un'attrazione o la repulsione, poi il tratto che contiene, o "vuoto".
 - **L'albero genealogico** (Relazioni familiari): Invio su un Sim lo prende, Invio su un altro Sim li unisce (il gioco chiede poi che parentela hanno), Invio sullo stesso Sim lo posa.
 
 ## Il lotto: la modalità Vivi
 
 In un lotto la schermata è un anello di gruppi come qualsiasi altra. Tab li scorre in questo ordine:
 
-1. **bisogni** del Sim selezionato, ognuno con il suo livello.
+1. **bisogni** del Sim selezionato, ognuno con il suo livello e, mentre si muove, le frecce del gioco: «Fame, 40 per cento, sale in fretta».
 2. **coda delle azioni**: ciò che farà il Sim selezionato; Invio annulla un'azione.
 3. **oggetti per tipo** e **oggetti per stanza**: gli oggetti del lotto (vedi sotto).
 4. I pannelli del gioco: il pannello di controllo, il pannello del Sim (bisogni, relazioni, lavoro, abilità, personalità, interessi...), la famiglia, i desideri e le paure, e qualsiasi pannello tu apra.
 5. **aiuto della mod**.
 
-Il pannello del Sim dice l'aspirazione del Sim («Aspirazione: 24 per cento»); il pannello dei premi (Premi e Inventario, poi Premi per le aspirazioni) dice i punti di aspirazione da spendere, e ogni premio il suo nome, il suo prezzo in punti di aspirazione e se il Sim ne ha abbastanza («denaro insufficiente»); la sua descrizione è nel buffer dei dettagli.
+Il pannello del Sim dice l'aspirazione del Sim («Aspirazione: 24 per cento»). Con l'espansione universitaria (University), l'indicatore di influenza dice il nome che il gioco dà all'influenza del Sim e quanto è pieno («Indicatore di influenza: Meritevole motivatore, 40 per cento»); con l'espansione degli hobby (FreeTime), l'indicatore dell'aspirazione di vita dice il suo livello e quanto è pieno. Invio su uno dei due mette la descrizione del gioco nel buffer dei dettagli. Il pulsante dell'aspirazione nomina anche l'aspirazione secondaria (FreeTime); i suoi desideri e le sue paure sono nelle stesse liste di quelli della principale. Il pannello dei premi (Premi e Inventario, poi Premi per le aspirazioni) dice i punti di aspirazione da spendere, e ogni premio il suo nome, il suo prezzo in punti di aspirazione e se il Sim ne ha abbastanza («denaro insufficiente»); la sua descrizione è nel buffer dei dettagli.
 
 Il misuratore dell'aspirazione dice anche il suo colore, il livello di aspirazione del gioco: platino, oro, verde scuro, verde chiaro, rosso, o "rosso, sul punto di fallire" quando il Sim è vicino a un fallimento dell'aspirazione. Maiusc+Invio su un desiderio o una paura nel pannello di desideri e paure lo blocca, come il clic destro del gioco (il gioco mostra un lucchetto): resta al cambio del giorno finché non si avvera; di nuovo Maiusc+Invio lo sblocca. Un desiderio bloccato dice "bloccato".
 
 Le ricompense di carriera dicono la loro carriera e se il Sim le ha sbloccate ("Manichino chirurgico, carriera: Medicina, bloccata"). Con l'espansione degli hobby (FreeTime), il pulsante dei benefici delle aspirazioni di vita apre i benefici: ognuno dice il suo nome e se è ottenuto, scelto o bloccato, con la descrizione nel buffer dei dettagli; Invio lo sceglie o lo toglie, e Accetta compra ciò che è scelto. La pagina dell'inventario elenca ciò che il Sim porta con sé ("Telefono cellulare, 2"); Invio lo tira fuori per posizionarlo sul lotto, con gli stessi tasti del posizionamento in modalità Compra. Quando un Sim prende gli avanzi dal frigorifero, ogni piatto del "Seleziona un piatto" del gioco dice cosa contiene ("Zuppiera: Chili con carne").
+
+La pagina Socialità (le relazioni) dice per ogni persona la relazione giornaliera e quella di tutta la vita, poi le icone che il gioco mostra: amico/a, migliore amico/a, amicizia eterna, infatuazione, amore, coppia fissa, fidanzato/a, coniuge, nemico/a, famiglia, l'alchimia, e con gli animali il loro sesso e le relazioni degli animali (padrone, branco, mio, amico di zampa).
 
 La pagina Ricordi dice dopo il nome di ogni ricordo se è un "bel ricordo" o un "brutto ricordo", che il gioco mostra con uno sfondo verde o rosso.
 
@@ -172,7 +174,7 @@ Il gioco mostra molte cose solo con immagini. La mod le dice quando accadono e l
 - **I visitatori alla porta**: "Elvira è alla porta e aspetta di essere salutata"; salutala (il suo menu delle interazioni) per farla entrare.
 - **Desideri e timori**: "Carlos ha esaudito un desiderio: Andare a nuotare, 500 punti di aspirazione", "Carlos: un timore si è avverato: ...".
 - **Freddo e caldo** (Quattro stagioni): "Carlos ha freddo", "Carlos sta congelando: scaldalo o portalo dentro", "Carlos ha caldo", "Carlos si sta surriscaldando", e quando passa. Chi vede lo schermo vede il Sim tremare o sudare.
-- **Le azioni** della famiglia, **i bisogni** che calano, **i visitatori**, e il denaro pagato o ricevuto. Quando un'azione viene interrotta e aspetta in coda, viene detto: «Carlos ha interrotto Sedersi per Panico; aspetta in coda».
+- **Le azioni** della famiglia, **i bisogni** che calano o iniziano a salire o scendere in fretta («Carlos: Fame sale in fretta»), **i visitatori**, e il denaro pagato o ricevuto. Quando un'azione viene interrotta e aspetta in coda, viene detto: «Carlos ha interrotto Sedersi per Panico; aspetta in coda».
 - **I mobili che lasciano il lotto** (un ladro, l'ufficiale giudiziario), con il loro valore.
 
 Vengono detti i pensieri e le urla della tua famiglia, e le urla di chiunque. Le conversazioni (cosa dicono i Sim e i titoli sulle relazioni) vengono dette come sceglie Control+Maiusc+N; il resto va solo nel buffer degli eventi.

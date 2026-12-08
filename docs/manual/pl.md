@@ -98,7 +98,7 @@ Stwórz rodzinę, Stwórz Sima i Stwórz zwierzę to grupy jak każdy ekran:
   nazwie).
 - **Osobowość**: strzałki w lewo i w prawo dodają lub odejmują punkt w każdej parze cech ("6 z
   10, pozostało punktów: 4").
-- Aspiracja, znak zodiaku i rzeczy, które Sima pociągają, to przyciski. Każde pole mówi, czy to coś, co Sima pociąga, czy odpycha, a potem cechę w nim albo „puste”.
+- Aspiracja, znak zodiaku i rzeczy, które Sima pociągają, to przyciski. Każdy znak zodiaku wkłada swój opis do bufora szczegółów, razem ze znakami, z którymi się dogaduje, i tymi, z którymi nie. Każde pole mówi, czy to coś, co Sima pociąga, czy odpycha, a potem cechę w nim albo „puste”.
 - **Drzewo genealogiczne** (Relacje rodzinne): Enter na Simie podnosi go, Enter na innym Simie
   łączy ich (gra pyta wtedy, jak są spokrewnieni), Enter na tym samym Simie odkłada go.
 
@@ -107,18 +107,20 @@ Stwórz rodzinę, Stwórz Sima i Stwórz zwierzę to grupy jak każdy ekran:
 Na parceli ekran jest pierścieniem grup jak każdy inny. Tab przechodzi przez nie w tej
 kolejności:
 
-1. **potrzeby** wybranego Sima, każda ze swoim poziomem.
+1. **potrzeby** wybranego Sima, każda ze swoim poziomem, a gdy się zmienia, ze strzałkami gry: „Głód, 40 procent, rośnie szybko”.
 2. **kolejka działań**: co zrobi wybrany Sim; Enter anuluje działanie.
 3. **obiekty według rodzaju** i **obiekty według pokoju**: obiekty na parceli (patrz niżej).
 4. Panele gry: panel sterowania, panel Sima (potrzeby, relacje, praca, umiejętności, osobowość,
    zainteresowania...), rodzina, pragnienia i lęki oraz każdy panel, który otworzysz.
 5. **pomoc moda**.
 
-Panel Sima mówi aspirację Sima („Aspiracja: 24 procent”); panel nagród (Nagrody, potem Nagrody aspiracji) mówi, ile punktów aspiracji można wydać, a każda nagroda swoją nazwę, cenę w punktach aspiracji i to, czy Simowi ich wystarczy („za mało pieniędzy”); jej opis jest w buforze szczegółów.
+Panel Sima mówi aspirację Sima („Aspiracja: 24 procent”). Z dodatkiem o studiach (University) wskaźnik reputacji mówi nazwę, jaką gra nadaje wpływom Sima, i jak bardzo jest wypełniony („Wskaźnik reputacji: Elokwentny manipulator, 40 procent”); z dodatkiem o hobby (FreeTime) miernik aspiracji życiowej mówi swój poziom i jak bardzo jest wypełniony. Enter na którymkolwiek z nich wkłada opis z gry do bufora szczegółów. Przycisk aspiracji podaje też drugą aspirację (FreeTime); jej pragnienia i lęki są na tych samych listach co pragnienia i lęki głównej. Panel nagród (Nagrody, potem Nagrody aspiracji) mówi, ile punktów aspiracji można wydać, a każda nagroda swoją nazwę, cenę w punktach aspiracji i to, czy Simowi ich wystarczy („za mało pieniędzy”); jej opis jest w buforze szczegółów.
 
 Miernik aspiracji mówi też swój kolor, poziom aspiracji w grze: platynowy, złoty, ciemnozielony, jasnozielony, czerwony albo „czerwony, bliski porażki”, gdy Simowi grozi porażka aspiracji. Shift+Enter na pragnieniu lub lęku w panelu pragnień i lęków blokuje je, jak prawy przycisk w grze (gra pokazuje kłódkę): zostaje po zmianie dnia, aż się spełni; ponowny Shift+Enter je odblokowuje. Zablokowane pragnienie mówi „zablokowane”.
 
 Nagrody za karierę mówią, do jakiej kariery należą i czy Sim je odblokował („Manekin chirurgiczny, kariera: Medycyna, zablokowana”). Z dodatkiem o hobby (FreeTime) przycisk korzyści z aspiracji życiowych otwiera korzyści: każda mówi swoją nazwę oraz czy jest posiadana, wybrana czy zablokowana, a jej opis jest w buforze szczegółów; Enter ją wybiera lub odznacza, a Akceptuj kupuje to, co wybrane. Strona ekwipunku wymienia, co Sim nosi przy sobie („Telefon komórkowy, 2”); Enter wyjmuje przedmiot, by postawić go na parceli, tymi samymi klawiszami co przy stawianiu w trybie kupowania. Gdy Sim wyjmuje resztki z lodówki, każde danie w oknie gry „Wybierz talerz” mówi, co na nim jest („Półmisek: Chili con carne”).
+
+Strona Związki mówi przy każdej osobie dzienną i trwałą relację, a potem ikony, które pokazuje gra: przyjaciel, najlepszy przyjaciel, najlepsi przyjaciele na zawsze, zauroczenie, miłość, stała sympatia, zaręczony(a), małżeństwo, wróg, rodzina, chemia, a przy zwierzętach ich płeć i relacje zwierząt (opiekun, stado, mój, zwierzęcy przyjaciel).
 
 Strona Wspomnienia mówi po nazwie każdego wspomnienia, czy to „dobre wspomnienie”, czy „złe wspomnienie”, co gra pokazuje zielonym lub czerwonym tłem.
 
@@ -216,7 +218,7 @@ zdarzeń:
 - **Goście przy drzwiach**: „Elvira stoi przy drzwiach i czeka na powitanie”; przywitaj ją (jej menu działań), aby ją wpuścić.
 - **Pragnienia i lęki**: „Carlos spełnił pragnienie: Idź popływać, 500 punktów aspiracji”, „Carlos: spełnił się lęk: ...”.
 - **Zimno i upał** (Cztery pory roku): „Carlos marznie”, „Carlos zamarza: ogrzej albo zabierz do środka”, „Carlosowi jest gorąco”, „Carlos się przegrzewa”, i kiedy to mija. Widzący gracze widzą, jak Sim drży albo się poci.
-- **Działania** rodziny, spadające **potrzeby**, **goście** oraz zapłacone lub otrzymane pieniądze. Gdy czynność zostaje przerwana i czeka w kolejce, jest to mówione: „Carlos przerwał Usiądź dla Panika; czeka w kolejce”.
+- **Działania** rodziny, spadające **potrzeby** i te, które zaczynają szybko rosnąć lub spadać („Carlos: Głód rośnie szybko”), **goście** oraz zapłacone lub otrzymane pieniądze. Gdy czynność zostaje przerwana i czeka w kolejce, jest to mówione: „Carlos przerwał Usiądź dla Panika; czeka w kolejce”.
 - **Meble znikające z parceli** (włamywacz, komornik), z ich wartością.
 
 Mówione są myśli i krzyki twojej rodziny oraz krzyki każdego. Rozmowy (co mówią Simowie i nagłówki relacji) są mówione tak, jak wybierze Control+Shift+N; reszta trafia tylko do bufora zdarzeń.

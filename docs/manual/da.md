@@ -70,24 +70,26 @@ Lav familie, Lav en simmer og Lav et kæledyr er grupper som enhver skærm:
 - Skriv familienavnet og hver Sims navne i deres tekstfelter.
 - Alder, køn, hud, krop og gitrene med hoveder, frisurer og tøj ("3 af 6"; kæledyrsracer med navn).
 - **Personlighed**: Venstre pil og Højre pil giver eller tager et point fra hvert par af træk ("6 af 10, 4 point tilbage").
-- Stræben, stjernetegn og tiltrækning er knapper. Hver plads siger, om den er tiltrækning eller frastødning, og så egenskaben i den, eller "tomt".
+- Stræben, stjernetegn og tiltrækning er knapper. Hvert stjernetegn lægger sin beskrivelse i detaljebufferen, med de tegn, det kommer godt ud af det med, og dem, det ikke gør. Hver plads siger, om den er tiltrækning eller frastødning, og så egenskaben i den, eller "tomt".
 - **Stamtræet** (Familieforhold): Enter på en Sim samler den op, Enter på en anden Sim forbinder dem (spillet spørger så, hvordan de er i familie), Enter på den samme Sim lægger den ned igen.
 
 ## Grunden: Lev!
 
 På en grund er skærmen en ring af grupper som enhver anden. Tab går gennem dem i denne rækkefølge:
 
-1. **behov** for den valgte Sim, hver med sit niveau.
+1. **behov** for den valgte Sim, hver med sit niveau og, mens det bevæger sig, spillets pile: "Sult, 40 procent, stiger hurtigt".
 2. **handlingskø**: hvad den valgte Sim vil gøre; Enter annullerer en handling.
 3. **genstande efter slags** og **genstande efter værelse**: grundens genstande (se nedenfor).
 4. Spillets paneler: kontrolpanelet, Sim-panelet (behov, forhold, job, færdigheder, personlighed, interesser...), familien, ønsker og frygt, og ethvert panel du åbner.
 5. **hjælp til modden**.
 
-Sim-panelet siger simmens stræben ("Stræben: 24 procent"); belønningspanelet (Belønninger, så Stræberbelønninger) siger de stræberpoint, der kan bruges, og hver belønning sit navn, sin pris i stræberpoint og om simmen har råd ("har ikke råd"); beskrivelsen er i detaljebufferen.
+Sim-panelet siger simmens stræben ("Stræben: 24 procent"). Med universitetsudvidelsen (University) siger indflydelsesmåleren det navn, spillet giver simmens indflydelse, og hvor fuld den er ("Indflydelsesmåleren: Smart kuglestøber, 40 procent"); med hobbyudvidelsen (FreeTime) siger livsmålsmåleren sit niveau, og hvor fuld den er. Enter på en af dem lægger spillets beskrivelse i detaljebufferen. Stræbensknappen nævner også den sekundære stræben (FreeTime); dens ønsker og frygt er i de samme lister som den primæres. Belønningspanelet (Belønninger, så Stræberbelønninger) siger de stræberpoint, der kan bruges, og hver belønning sit navn, sin pris i stræberpoint og om simmen har råd ("har ikke råd"); beskrivelsen er i detaljebufferen.
 
 Stræbensmåleren siger også sin farve, spillets stræbensniveau: platin, guld, mørkegrøn, lysegrøn, rød eller "rød, tæt på at mislykkes", når simmen er tæt på et stræbensnederlag. Skift+Enter på et ønske eller en frygt i panelet med ønsker og frygt låser det, som spillets højreklik (spillet viser en hængelås): det bliver, når dagen skifter, indtil det opfyldes; Skift+Enter igen låser det op. Et låst ønske siger "låst".
 
 Karrierebelønninger siger deres karriere, og om simmen har låst dem op ("Kirurgisk dukke, karriere: Medicin, låst"). Med hobbyudvidelsen (FreeTime) åbner knappen for livsmålsfordele fordelene: hver siger sit navn, og om den er ejet, valgt eller låst, med beskrivelsen i detaljebufferen; Enter vælger den eller fravælger den, og Accepter køber det valgte. Inventarsiden viser, hvad simmen bærer på ("Mobiltelefon, 2"); Enter tager det ud for at placere det på grunden, med de samme taster som ved placering i købstilstand. Når en sim tager rester ud af køleskabet, siger hver ret i spillets "Vælg en tallerken", hvad der er på den ("Serveringsskål: Chili con carne").
+
+Siden Forhold siger for hver person det daglige og det livslange forhold og så de ikoner, spillet viser: ven, bedste ven, nære venner for evigt, forelskelse, kærlighed, kommer sammen, forlovet, gift, fjende, familie, kemien, og for kæledyr deres køn og kæledyrsforholdene (herre, med i flokken, min, kæledyrsven).
 
 Siden Minder siger efter hvert mindes navn, om det er et "godt minde" eller et "dårligt minde", hvilket spillet viser med en grøn eller rød baggrund.
 
@@ -172,7 +174,7 @@ Spillet viser mange ting kun som billeder. Modden siger dem, når de sker, og ge
 - **Besøgende ved døren**: "Elvira står ved døren og venter på at blive hilst på"; hils på hende (hendes handlingsmenu) for at lukke hende ind.
 - **Ønsker og bekymringer**: "Carlos opfyldte et ønske: Tag ud at svømme, 500 stræberpoint", "Carlos: en bekymring gik i opfyldelse: ...".
 - **Kulde og varme** (Årstider): "Carlos fryser", "Carlos er ved at fryse ihjel: varm op eller tag med indenfor", "Carlos har det varmt", "Carlos overophedes", og når det går over. Seende spillere ser simmen ryste eller svede.
-- Familiens **handlinger**, **behov** der bliver lave, **besøgende** og penge, der betales eller modtages. Når en handling afbrydes og venter i køen, siges det: "Carlos stoppede Sæt dig for Panik; den venter i køen".
+- Familiens **handlinger**, **behov** der bliver lave eller begynder at stige eller falde hurtigt ("Carlos: Sult stiger hurtigt"), **besøgende** og penge, der betales eller modtages. Når en handling afbrydes og venter i køen, siges det: "Carlos stoppede Sæt dig for Panik; den venter i køen".
 - **Møbler der forlader grunden** (en indbrudstyv, fogeden), med deres værdi.
 
 Din families tanker og skrig siges, og alles skrig. Samtaler (hvad Sims siger og forholdsoverskrifterne) siges som Ctrl+Skift+N vælger; resten går kun til hændelsesbufferen.

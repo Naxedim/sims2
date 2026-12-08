@@ -70,24 +70,26 @@ Lag familie, Lag sim og Lag kjæledyr er grupper som alle andre skjermer:
 - Skriv familienavnet og hver sims navn i tekstfeltene deres.
 - Alder, kjønn, hud, kropp og rutenettene med hoder, frisyrer og klær ("3 av 6"; kjæledyrraser med navn).
 - **Personlighet**: Venstre pil og Høyre pil gir eller tar et poeng fra hvert par av egenskaper ("6 av 10, 4 poeng igjen").
-- Ambisjon, stjernetegn og Digger/Digger ikke er knapper. Hver plass sier om den er Digger eller Digger ikke, og så egenskapen i den, eller "tomt".
+- Ambisjon, stjernetegn og Digger/Digger ikke er knapper. Hvert stjernetegn legger beskrivelsen sin i detaljbufferen, med tegnene det kommer overens med og dem det ikke kommer overens med. Hver plass sier om den er Digger eller Digger ikke, og så egenskapen i den, eller "tomt".
 - **Slektstreet** (Familieforhold): Enter på en sim plukker den opp, Enter på en annen sim kobler dem sammen (spillet spør så hvordan de er i slekt), Enter på samme sim setter den ned igjen.
 
 ## Tomten: Lev livet!
 
 På en tomt er skjermen en ring av grupper som alle andre. Tab går gjennom dem i denne rekkefølgen:
 
-1. **behov** for den valgte simen, hvert med sitt nivå.
+1. **behov** for den valgte simen, hvert med sitt nivå og, mens det beveger seg, spillets piler: "Sult, 40 prosent, stiger raskt".
 2. **handlingskø**: hva den valgte simen skal gjøre; Enter avbryter en handling.
 3. **gjenstander etter slag** og **gjenstander etter rom**: tomtens gjenstander (se nedenfor).
 4. Spillets paneler: kontrollpanelet, Sim-panelet (behov, forhold, jobb, ferdigheter, personlighet, interesser...), familien, ønsker og frykt, og alle paneler du åpner.
 5. **modhjelp**.
 
-Sim-panelet sier simmens ambisjon ("Ambisjon: 24 prosent"); belønningspanelet (Belønninger, så Ambisjonsbelønninger) sier ambisjonspoengene du kan bruke, og hver belønning navnet sitt, prisen i ambisjonspoeng og om simen har råd ("har ikke råd"); beskrivelsen er i detaljbufferen.
+Sim-panelet sier simmens ambisjon ("Ambisjon: 24 prosent"). Med universitetsutvidelsen (University) sier innflytelsesmåleren navnet spillet gir simmens innflytelse, og hvor full den er ("Innflytelsesmåleren: Fengende frister, 40 prosent"); med hobbyutvidelsen (FreeTime) sier livsmålsmåleren nivået sitt og hvor full den er. Enter på en av dem legger spillets beskrivelse i detaljbufferen. Ambisjonsknappen nevner også den sekundære ambisjonen (FreeTime); ønskene og frykten dens er i de samme listene som den førstes. Belønningspanelet (Belønninger, så Ambisjonsbelønninger) sier ambisjonspoengene du kan bruke, og hver belønning navnet sitt, prisen i ambisjonspoeng og om simen har råd ("har ikke råd"); beskrivelsen er i detaljbufferen.
 
 Ambisjonsmåleren sier også fargen sin, spillets ambisjonsnivå: platina, gull, mørkegrønn, lysegrønn, rød, eller "rød, nær ved å mislykkes" når simmen er nær et ambisjonsnederlag. Skift+Enter på et ønske eller en frykt i panelet for ønsker og frykt låser det, som spillets høyreklikk (spillet viser en hengelås): det blir værende når dagen skifter til det oppfylles; Skift+Enter igjen låser det opp. Et låst ønske sier "låst".
 
 Karrierebelønninger sier karrieren sin og om simmen har låst dem opp ("Kirurgisk dukke, karriere: Medisin, låst"). Med hobbyutvidelsen (FreeTime) åpner knappen for livsmålsfordeler fordelene: hver sier navnet sitt og om den er eid, valgt eller låst, med beskrivelsen i detaljbufferen; Enter velger den eller fjerner den, og Godta kjøper det som er valgt. Inventarsiden viser hva simmen bærer på ("Mobiltelefon, 2"); Enter tar det ut for å plassere det på tomten, med de samme tastene som ved plassering i kjøpemodus. Når en sim tar rester ut av kjøleskapet, sier hver rett i spillets "Velg en tallerken" hva som er på den ("Serveringsbolle: Chili con carne").
+
+Siden Forhold sier for hver person det daglige og det livslange forholdet og så ikonene spillet viser: venn, bestevenn, bestevenner for alltid, forelskelse, Den Store Kjærligheten, kjæreste, forlovet, gift, fiende, familie, kjemien, og for kjæledyr kjønnet deres og kjæledyrforholdene (mester, flokk, min, kjæledyrvenn).
 
 Siden Minner sier etter hvert minnes navn om det er et "godt minne" eller et "dårlig minne", noe spillet viser med en grønn eller rød bakgrunn.
 
@@ -172,7 +174,7 @@ Spillet viser mange ting bare som bilder. Modden sier dem når de skjer, og tar 
 - **Besøkende ved døren**: "Elvira står ved døren og venter på å bli hilst på"; hils på henne (handlingsmenyen hennes) for å slippe henne inn.
 - **Ønsker og frykt**: "Carlos oppfylte et ønske: Gå og svømme, 500 ambisjonspoeng", "Carlos: en frykt ble virkelig: ...".
 - **Kulde og varme** (Årstider): "Carlos fryser", "Carlos holder på å fryse: varm opp eller ta med inn", "Carlos er varm", "Carlos blir overopphetet", og når det går over. Seende spillere ser simmen skjelve eller svette.
-- Familiens **handlinger**, **behov** som blir lave, **besøkende** og penger som betales eller mottas. Når en handling blir avbrutt og venter i køen, sies det: "Carlos stoppet Sett deg for Panikk; den venter i køen".
+- Familiens **handlinger**, **behov** som blir lave eller begynner å stige eller synke raskt ("Carlos: Sult stiger raskt"), **besøkende** og penger som betales eller mottas. Når en handling blir avbrutt og venter i køen, sies det: "Carlos stoppet Sett deg for Panikk; den venter i køen".
 - **Møbler som forlater tomten** (en innbruddstyv, namsmannen), med verdien sin.
 
 Familiens tanker og skrik sies, og alles skrik. Samtaler (hva simmer sier og forholdsoverskriftene) sies slik Ctrl+Skift+N velger; resten går bare til hendelsesbufferen.

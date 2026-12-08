@@ -70,24 +70,26 @@ Crear una familia, Crear un Sim y Crear una mascota son grupos como cualquier pa
 - Escribe el apellido de la familia y los nombres de cada Sim en sus campos de texto.
 - Edad, sexo, piel, cuerpo y las cuadrículas de cabezas, peinados y ropa («3 de 6»; las razas de las mascotas, por su nombre).
 - **Personalidad**: Izquierda y Derecha añaden o quitan un punto a cada par de rasgos («6 de 10, quedan 4 puntos»).
-- La aspiración, el signo del zodiaco y lo que le atrae son botones. Cada casilla dice si es de lo que le pone o de lo que le corta, y luego el rasgo que tiene, o "vacío".
+- La aspiración, el signo del zodiaco y lo que le atrae son botones. Cada signo del zodiaco pone su descripción en el búfer de detalles, con los signos con los que se lleva bien y con los que no. Cada casilla dice si es de lo que le pone o de lo que le corta, y luego el rasgo que tiene, o "vacío".
 - **El árbol familiar** (Relaciones de familia): Intro sobre un Sim lo selecciona, Intro sobre otro Sim los une (el juego pregunta entonces qué relación tienen), Intro sobre el mismo Sim lo suelta.
 
 ## El solar: el modo Vivir
 
 En un solar, la pantalla es un anillo de grupos como cualquier otra. Tab los recorre en este orden:
 
-1. **necesidades** del Sim seleccionado, cada una con su nivel.
+1. **necesidades** del Sim seleccionado, cada una con su nivel y, mientras se mueve, las flechas del juego: «Hambre, 40 por ciento, sube deprisa».
 2. **cola de acciones**: lo que va a hacer el Sim seleccionado; Intro cancela una acción.
 3. **objetos por tipo** y **objetos por habitación**: los objetos del solar (ver más abajo).
 4. Los paneles del juego: el panel de control, el panel del Sim (necesidades, relaciones, empleo, habilidades, personalidad, intereses...), la familia, los deseos y miedos, y cualquier panel que abras.
 5. **ayuda del mod**.
 
-El panel del Sim dice la aspiración del Sim («Aspiración: 24 por ciento»); el panel de recompensas (Recompensas, luego Recompensas por aspiraciones) dice los puntos de aspiración que puedes gastar, y cada recompensa su nombre, su precio en puntos de aspiración y si al Sim le alcanza («no te alcanza»); su descripción está en el búfer de detalles.
+El panel del Sim dice la aspiración del Sim («Aspiración: 24 por ciento»). Con la expansión universitaria (University), el medidor de influencia dice el nombre que el juego da a la influencia del Sim y cuánto está lleno («El medidor de influencia: Manipulador discreto, 40 por ciento»); con la expansión de aficiones (FreeTime), el medidor de aspiraciones vitales dice su nivel y cuánto está lleno. Intro en cualquiera de los dos pone la descripción del juego en el búfer de detalles. El botón de aspiración también nombra la aspiración secundaria (FreeTime); sus deseos y miedos están en las mismas listas que los de la principal. El panel de recompensas (Recompensas, luego Recompensas por aspiraciones) dice los puntos de aspiración que puedes gastar, y cada recompensa su nombre, su precio en puntos de aspiración y si al Sim le alcanza («no te alcanza»); su descripción está en el búfer de detalles.
 
 El medidor de aspiración dice también su color, el nivel de aspiración del juego: platino, oro, verde oscuro, verde claro, rojo, o "rojo, a punto de fallar" cuando el Sim está cerca de un fracaso de aspiración. Mayúsculas+Intro en un deseo o miedo del panel de deseos y miedos lo bloquea, como el clic derecho del juego (el juego muestra un candado): no se quita al cambiar de día hasta que se cumpla; Mayúsculas+Intro otra vez lo desbloquea. Un deseo bloqueado dice "bloqueado".
 
 Las recompensas de profesión dicen su profesión y si el Sim ya las desbloqueó ("Maniquí quirúrgico, profesión: Medicina, bloqueada"). Con la expansión de aficiones (FreeTime), el botón de recompensas por aspiraciones vitales abre los beneficios: cada uno dice su nombre y si está obtenido, elegido o bloqueado, con su descripción en el búfer de detalles; Intro lo elige o lo quita, y Aceptar compra lo elegido. La página del inventario lista lo que lleva el Sim ("Teléfono móvil, 2"); Intro lo saca para colocarlo en el solar, con las mismas teclas que al colocar en el modo Comprar. Cuando un Sim coge sobras de la nevera, cada plato del "Selecciona un plato" del juego dice qué lleva ("Bol para servir: Chili con carne").
+
+La página Relaciones dice de cada persona la relación diaria y la de toda la vida, y luego los iconos que muestra el juego: amigo, mejor amigo, amigos para siempre, encaprichado, amor, con pareja estable, comprometido, casado/a, enemigo, familia, la química, y con las mascotas su sexo y las relaciones de mascota (amo, manada, mío, mascota amiga).
 
 La página Recuerdos dice tras el nombre de cada recuerdo si es un "buen recuerdo" o un "mal recuerdo", lo que el juego muestra con un fondo verde o rojo.
 
@@ -172,7 +174,7 @@ El juego muestra muchas cosas solo con imágenes. El mod las dice cuando pasan y
 - **Las visitas en la puerta**: «Elvira está en la puerta esperando que lo saluden»; salúdala (su menú de interacciones) para dejarla entrar.
 - **Deseos y miedos**: «Carlos cumplió un deseo: Ir a nadar, 500 puntos de aspiración», «Carlos: se cumplió un miedo: ...».
 - **Frío y calor** (Cuatro Estaciones): "Carlos tiene frío", "Carlos se está congelando: abrígalo o llévalo dentro", "Carlos tiene calor", "Carlos se está asfixiando de calor", y cuando se le pasa. Quien ve la pantalla ve al Sim tiritar o sudar.
-- **Las acciones** de la familia, **las necesidades** que bajan, **las visitas** y el dinero pagado o recibido. Cuando una acción se interrumpe y espera en la cola, se dice: «Carlos dejó Sentarse por Pánico; espera en la cola».
+- **Las acciones** de la familia, **las necesidades** que bajan o empiezan a subir o bajar deprisa («Carlos: Hambre sube deprisa»), **las visitas** y el dinero pagado o recibido. Cuando una acción se interrumpe y espera en la cola, se dice: «Carlos dejó Sentarse por Pánico; espera en la cola».
 - **Los muebles que salen del solar** (un ladrón, el embargador), con su valor.
 
 Se dicen los pensamientos y gritos de tu familia, y los gritos de cualquiera. Las conversaciones (lo que dicen los Sims y los titulares de relación) se dicen según elijas con Control+Mayúsculas+N; lo demás solo va al búfer de eventos.

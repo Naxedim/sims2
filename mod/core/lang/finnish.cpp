@@ -144,6 +144,13 @@ const Translation kEntries[] = {
     {Str::ActionFinished, "%1$s lopetti: %2$s"},
     {Str::NeedLow, "%1$s, matala tarve: %2$s"},
     {Str::NeedUrgent, "%1$s, kiireellinen tarve: %2$s"},
+    {Str::NeedsMoving, "%1$s: %2$s"},
+    {Str::NeedRising1, "nousee"},
+    {Str::NeedRising2, "nousee nopeasti"},
+    {Str::NeedRising3, "nousee hyvin nopeasti"},
+    {Str::NeedFalling1, "laskee"},
+    {Str::NeedFalling2, "laskee nopeasti"},
+    {Str::NeedFalling3, "laskee hyvin nopeasti"},
     {Str::TempCold, "%s palelee"},
     {Str::TempVeryCold, "%s on jäätymässä: lämmitä tai vie sisälle"},
     {Str::TempHot, "%s on kuuma"},
@@ -170,6 +177,7 @@ const Translation kEntries[] = {
     {Str::AspirationLevel4, "tummanvihreä"},
     {Str::AspirationLevel5, "kulta"},
     {Str::AspirationLevel6, "platina"},
+    {Str::StarSignMatches, "Tulee hyvin toimeen: %1$s; ei tule toimeen: %2$s."},
     {Str::RoleBartender, "baarimikko"},
     {Str::RoleBurglar, "murtovaras"},
     {Str::RoleDriver, "kuljettaja"},
@@ -504,11 +512,12 @@ const Translation kEntries[] = {
     {Str::WantLocked, "lukittu"},
     {Str::WantUnlocked, "lukitus avattu"},
     {Str::KeysButton, "Tämän näkymän näppäimet"},
+    // Sim panel, 2026-12-07
     {Str::JobFriendsMissing, "%s: %d, seuraava ylennys vaatii vielä %d"},
     {Str::NoBio, "elämäkertaa ei ole kirjoitettu"},
     {Str::KeysPlacingFloors,
-     "Alt+Page Up ja Page Down: kerros ylempänä tai alempana. Nuolet seuraavat kerrosta itse, talosta pihalle "
-     "ja takaisin; kerros kerrotaan, kun se vaihtuu."},
+     "Alt+Page Up ja Page Down: kerros ylempänä tai alempana. Nuolet seuraavat kerrosta itse, talosta pihalle ja "
+     "takaisin; kerros kerrotaan, kun se vaihtuu."},
 };
 
 }  // namespace

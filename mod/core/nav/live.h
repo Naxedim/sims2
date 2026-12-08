@@ -19,6 +19,7 @@ void Tick();                        // speed and pause changes, the family watch
 void SelectMember(int index);       // Ctrl+1..9: the n-th Sim of the family (its portrait)
 std::string RatingName(int rating);  // a catalog rating (game::Product::ratings index): the need's name
 std::string FundsText();
+const char* TrendWord(int level);  // a need's arrows, -3..3: "falling fast"; "" for 0
 // "cámara: vista media, 3 de 6, mirando al noreste": the control panel's item (empty: no camera yet).
 std::string CameraLine();
 // Ctrl+Shift+F: the camera follows the selected Sim (the game's Return, when the Sim has moved away:

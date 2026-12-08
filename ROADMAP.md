@@ -191,6 +191,38 @@ review buffers on Ctrl+arrows). Screen status lives in `SCREENS.md`.
   left the hand empty ("held object 0") until the camera was turned (with Period) to look
   south; a catalog product the player picks would then go nowhere.
 
+- 2026-12-08, the tester's voice notes of 2026-11-26/27 and 2026-12-05 (Sims 2; static analysis by
+  three agents, then checked live on his save: ana's lot and the Contreras lot):
+  - The needs' arrows: the needs group and Control+E say "Hambre, 40 por ciento, sube deprisa"
+    (the game's own count, STRUCTS.md "Needs' arrows"), and the narrator says when a need of the
+    selected Sim starts rising or falling by two arrows or more ("Carlos: Comodidad sube deprisa"),
+    the room need left out (it jumps at every door). Heard: reading (fun rising), a bubble bath
+    (hygiene rising fast), relaxing (comfort rising fast).
+  - The influence meter (University) and the lifetime aspiration meter (FreeTime) were not read at
+    all: "El medidor de influencia: Manipulador discreto, 5 por ciento", "El medidor de
+    aspiraciones vitales: Inútil deprimente, 24 por ciento"; Enter puts the popups' texts in the
+    details ("Influencia actual: 500. El medidor de influencia muestra...", the level's
+    description and the benefit points left). Names and texts are the game's (STRUCTS.md
+    "People"). Heard on ana (Pringada, 0; Cutre salchichero, 33) and Carlos. The influence
+    percentage is the bar's own fill; the 5 per cent with a score of 500 was not compared with
+    the popup: ask the tester whether it matches what the mouse shows.
+  - The aspiration button said the primary aspiration only ("Aspiraciones románticas"); it is the
+    game's (it opens the wants and fears, which mix both aspirations). It now adds the
+    secondary, "Aspiración secundaria: Placer", from FreeTime's hidden inventory token. **Not
+    seen live**: neither ana nor Carlos has a secondary aspiration.
+  - The Relationships page says each person's icons after the numbers: "Silvina Corrales, diaria
+    81, de por vida 81, Amigo, Amigos para siempre", "Gretel Menéndez, ..., Mejor amigo, Química
+    leve", "Familia" (STRUCTS.md "Relationships"). Heard on Carlos's page. Not seen: love,
+    engaged, married, enemy, the pets' icons and gender, Nightlife's "Con furia" / "Contacto"
+    (their meaning is a guess from the strings).
+  - The star sign's description: already on the Simology page (Enter on the sign, heard: "Los
+    Acuario saben cómo hacer amigos..."). Create a Sim's sign buttons only had the name: their
+    details now have the description and the signs it gets on with and not, which the game shows
+    as icons ("Se lleva bien con Géminis, Tauro; no se lleva bien con Cáncer, Libra"). **Not seen
+    live** (Create a Sim not opened).
+  - Holding a want (his 2026-11-27 note): done on 2026-12-05 (Shift+Enter). The word, face and
+    rhythm minigames worked for him.
+
 ## Next
 
 - The 2026-12-07 tester feedback, still open: the game crashed for a tester putting a computer on

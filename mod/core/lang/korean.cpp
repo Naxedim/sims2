@@ -137,6 +137,13 @@ const Translation kEntries[] = {
     {Str::ActionFinished, "%1$s, 끝냄: %2$s"},
     {Str::NeedLow, "%1$s, 낮은 욕구: %2$s"},
     {Str::NeedUrgent, "%1$s, 급한 욕구: %2$s"},
+    {Str::NeedsMoving, "%1$s: %2$s"},
+    {Str::NeedRising1, "오르는 중"},
+    {Str::NeedRising2, "빠르게 오르는 중"},
+    {Str::NeedRising3, "매우 빠르게 오르는 중"},
+    {Str::NeedFalling1, "내려가는 중"},
+    {Str::NeedFalling2, "빠르게 내려가는 중"},
+    {Str::NeedFalling3, "매우 빠르게 내려가는 중"},
     {Str::TempCold, "%s 추워합니다"},
     {Str::TempVeryCold, "%s 얼어 가고 있습니다: 따뜻하게 하거나 안으로 데려가세요"},
     {Str::TempHot, "%s 더워합니다"},
@@ -163,6 +170,7 @@ const Translation kEntries[] = {
     {Str::AspirationLevel4, "진녹색"},
     {Str::AspirationLevel5, "금색"},
     {Str::AspirationLevel6, "플래티넘"},
+    {Str::StarSignMatches, "잘 맞는 별자리: %1$s. 안 맞는 별자리: %2$s."},
     {Str::RoleBartender, "바텐더"},
     {Str::RoleBurglar, "도둑"},
     {Str::RoleDriver, "운전기사"},
@@ -478,9 +486,11 @@ const Translation kEntries[] = {
     {Str::WantLocked, "잠김"},
     {Str::WantUnlocked, "잠금 해제됨"},
     {Str::KeysButton, "이 화면의 키"},
+    // Sim panel, 2026-12-07
     {Str::JobFriendsMissing, "%s: %d, 다음 승진에 %d 더 필요"},
     {Str::NoBio, "소개가 작성되지 않았습니다"},
-    {Str::KeysPlacingFloors, "Alt와 Page Up, Page Down: 위 또는 아래 층. 화살표는 스스로 바닥을 따라갑니다. 집에서 마당으로 나가고 다시 돌아옵니다. 층이 바뀌면 말합니다."},
+    {Str::KeysPlacingFloors,
+     "Alt와 Page Up, Page Down: 위 또는 아래 층. 화살표는 스스로 바닥을 따라갑니다. 집에서 마당으로 나가고 다시 돌아옵니다. 층이 바뀌면 말합니다."},
 };
 
 }  // namespace

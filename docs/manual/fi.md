@@ -97,7 +97,7 @@ Luo perhe, Luo simi ja Luo lemmikki ovat ryhmiä kuten mikä tahansa näkymä:
   lemmikkien rodut nimeltä).
 - **Luonne**: nuoli vasemmalle ja nuoli oikealle lisäävät tai poistavat pisteen kustakin
   ominaisuusparista ("6, enintään 10, 4 pistettä jäljellä").
-- Tavoite, tähtimerkki ja viehätystekijät ovat painikkeita. Jokainen paikka kertoo, onko se viehätystekijä vai karkote, ja sitten siinä olevan piirteen tai "tyhjä".
+- Tavoite, tähtimerkki ja viehätystekijät ovat painikkeita. Jokainen tähtimerkki laittaa kuvauksensa tiedot-puskuriin yhdessä niiden merkkien kanssa, joiden kanssa se tulee toimeen, ja niiden, joiden kanssa ei. Jokainen paikka kertoo, onko se viehätystekijä vai karkote, ja sitten siinä olevan piirteen tai "tyhjä".
 - **Sukupuu** (Perhesuhteet): Enter simin kohdalla nostaa sen, Enter toisen simin kohdalla
   yhdistää heidät (peli kysyy sitten, miten he ovat sukua), Enter saman simin kohdalla laskee sen
   alas.
@@ -106,18 +106,20 @@ Luo perhe, Luo simi ja Luo lemmikki ovat ryhmiä kuten mikä tahansa näkymä:
 
 Tontilla näkymä on ryhmien kehä kuten mikä tahansa muu. Sarkain käy ne läpi tässä järjestyksessä:
 
-1. Valitun simin **tarpeet**, kukin tasoineen.
+1. Valitun simin **tarpeet**, kukin tasoineen ja liikkuessaan pelin nuolineen: "Nälkä, 40 prosenttia, nousee nopeasti".
 2. **toimintojono**: mitä valittu simi aikoo tehdä; Enter peruuttaa toiminnon.
 3. **esineet lajeittain** ja **esineet huoneittain**: tontin esineet (katso alempaa).
 4. Pelin paneelit: ohjauspaneeli, Sim-paneeli (tarpeet, suhteet, työ, taidot, luonne,
    kiinnostukset...), perhe, toiveet ja pelot sekä mikä tahansa avaamasi paneeli.
 5. **modin ohje**.
 
-Sim-paneeli kertoo simin tavoitteen ("Tavoite: 24 prosenttia"); palkintopaneeli (Palkinnot, sitten Tavoitepalkinnot) kertoo käytettävissä olevat tavoitepisteet, ja jokainen palkinto nimensä, hintansa tavoitepisteinä ja sen, riittävätkö simin pisteet ("ei varaa"); sen kuvaus on tiedot-puskurissa.
+Sim-paneeli kertoo simin tavoitteen ("Tavoite: 24 prosenttia"). Yliopistolaajennuksen (University) kanssa vaikutusvaltamittari kertoo nimen, jonka peli antaa simin vaikutusvallalle, ja kuinka täynnä mittari on ("Vaikutusvalta: Pätevä perustelija, 40 prosenttia"); harrastuslaajennuksen (FreeTime) kanssa elämänpäämäärän mittari kertoo tasonsa ja kuinka täynnä se on. Enter kummankin kohdalla laittaa pelin kuvauksen tiedot-puskuriin. Tavoitepainike kertoo myös toissijaisen tavoitteen (FreeTime); sen toiveet ja pelot ovat samoissa luetteloissa kuin ensisijaisen. Palkintopaneeli (Palkinnot, sitten Tavoitepalkinnot) kertoo käytettävissä olevat tavoitepisteet, ja jokainen palkinto nimensä, hintansa tavoitepisteinä ja sen, riittävätkö simin pisteet ("ei varaa"); sen kuvaus on tiedot-puskurissa.
 
 Tavoitemittari kertoo myös värinsä, pelin tavoitetason: platina, kulta, tummanvihreä, vaaleanvihreä, punainen tai "punainen, epäonnistumassa", kun simiä uhkaa tavoitteen epäonnistuminen. Vaihto+Enter toiveen tai pelon kohdalla toiveiden ja pelkojen paneelissa lukitsee sen kuten pelin oikea napsautus (peli näyttää lukon): se säilyy päivän vaihtuessa, kunnes se täyttyy; uusi Vaihto+Enter avaa lukon. Lukittu toive sanoo "lukittu".
 
 Urapalkinnot kertovat uransa ja sen, onko simi avannut ne ("Kirurgin harjoitusnukke, ura: Lääketiede, lukittu"). Harrastuslaajennuksen (FreeTime) kanssa elämänpäämäärän etujen painike avaa edut: jokainen kertoo nimensä ja sen, onko se omistettu, valittu vai lukittu, ja sen kuvaus on tietopuskurissa; Enter valitsee sen tai poistaa valinnan, ja Hyväksy ostaa valitut. Tavaraluettelosivu luettelee, mitä simi kantaa mukanaan ("Matkapuhelin, 2"); Enter ottaa sen esiin tontille asetettavaksi samoilla näppäimillä kuin asettaminen ostotilassa. Kun simi ottaa jääkaapista tähteitä, pelin "Valitse lautanen" -valikon jokainen annos kertoo, mitä siinä on ("Tarjoilukulho: Chili con carne").
+
+Suhteet-sivu kertoo jokaisen henkilön päivittäisen ja elinikäisen suhteen ja sitten pelin näyttämät kuvakkeet: ystävä, hyvä ystävä, bestikset, ihastus, rakastettu, seurustelusuhde, kihloissa, avio-/avoliitto, vihamies, sukulainen, yhteensopivuus, ja lemmikeillä niiden sukupuolen ja lemmikkisuhteet (johtaja, lauman jäsen, oma, lemmikkikamu).
 
 Muistot-sivu kertoo jokaisen muiston nimen jälkeen, onko se "hyvä muisto" vai "huono muisto"; peli näyttää sen vihreällä tai punaisella taustalla.
 
@@ -214,7 +216,7 @@ tapahtumat-puskuriin:
 - **Vieraat ovella**: "Elvira on ovella ja odottaa tervehdystä"; tervehdi häntä (hänen toimintovalikostaan) päästääksesi hänet sisään.
 - **Toiveet ja pelot**: "Carlos toteutti toiveen: Mene uimaan, 500 tavoitepistettä", "Carlos: pelko kävi toteen: ...".
 - **Kylmä ja kuuma** (Vuodenajat): "Carlos palelee", "Carlos on jäätymässä: lämmitä tai vie sisälle", "Carlos on kuuma", "Carlos ylikuumenee", ja kun se menee ohi. Näkevät pelaajat näkevät simin värisevän tai hikoilevan.
-- Perheen **toiminnot**, laskevat **tarpeet**, **vieraat** sekä maksetut tai saadut rahat. Kun toiminto keskeytyy ja jää odottamaan jonoon, se kerrotaan: "Carlos keskeytti Istu toiminnon Paniikki vuoksi; se odottaa jonossa".
+- Perheen **toiminnot**, laskevat **tarpeet** ja ne, jotka alkavat nousta tai laskea nopeasti ("Carlos: Nälkä nousee nopeasti"), **vieraat** sekä maksetut tai saadut rahat. Kun toiminto keskeytyy ja jää odottamaan jonoon, se kerrotaan: "Carlos keskeytti Istu toiminnon Paniikki vuoksi; se odottaa jonossa".
 - **Tontilta lähtevät huonekalut** (murtovaras, ulosottomies) arvoineen.
 
 Perheesi ajatukset ja huudot sanotaan, ja kenen tahansa huudot. Keskustelut (mitä simit sanovat ja suhdeotsikot) sanotaan sen mukaan, mitä Control+Vaihto+N valitsee; muu menee vain tapahtumapuskuriin.

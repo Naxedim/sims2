@@ -37,7 +37,7 @@ Tested live unless marked **not yet seen**.
 | Action queue | dedicated group; Enter cancels |
 | Interaction (pie) menus | dedicated: a list of the game's entries; Enter chooses (sub-levels too) |
 | Objects of the lot | dedicated browser: PageUp/PageDown, Shift categories, Ctrl rooms; Enter menus; Ctrl+Enter walks there |
-| Relationships panel | generic plus: each person with the daily and lifetime values ("Carlos Contreras, diaria 22, de por vida 9"); filters, family tree |
+| Relationships panel | generic plus: each person with the daily and lifetime values and the icons ("Silvina Corrales, diaria 81, de por vida 81, Amigo, Amigos para siempre"; `RelationshipIcons`, seen live); filters, family tree |
 | Job panel | generic plus: skills as values ("Habilidad 'Cocina': 0 de 10"); job details **not yet seen** (the test Sim is unemployed) |
 | Simology: personality, interests, hobbies, memories, chemistry | generic plus: personality and interests as values; memories say good or bad (the cell's green or red background, `Memory` in `nav/collect.cpp`, seen live); chemistry: each trait under its heading ("Me pone: Trajes de baño", seen live); a pet's Petology page: each trait pair as the pet has it (`PetTraitRow`, seen live), its interests, job, learned behaviors; the star sign and fitness as text; hobbies **not yet checked** |
 | Game tips, notices (visitors, clubs), dialogs | generic; notices' buttons (Trasladar, Centrar, Cerrar) |

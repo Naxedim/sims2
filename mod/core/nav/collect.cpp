@@ -451,6 +451,9 @@ struct Walker {
         it.widget = w;
         it.role = Role::Text;
         it.label = util::Format(S(Str::MotiveValue), name.c_str(), percent);
+        // Its arrows (the proc's +0xb0, -3..3: 0xa0622c37, static analysis 2026-12-08).
+        int trend = game::Rd<int>(game::Proc(w) + game::addr::motivebar::kTrend, 0);
+        if (trend >= -3 && trend <= 3 && trend != 0) it.label += std::string(", ") + live::TrendWord(trend);
         it.rect = game::ScreenRect(w);
         Add(groupKey, it);
         return true;
@@ -777,6 +780,49 @@ struct Walker {
         return true;
     }
 
+    // The icons of a person on the relationships panel, in the game's words (a tester heard only
+    // the numbers): cTSWinProcRelationshipThumbnail (0xa0660f5c and the functions it calls, static
+    // analysis 2026-12-08) shows or hides one window per icon. The relationship kinds, 0xa5 crush,
+    // 0xa6 friend, 0xa7 married / engaged / going steady / love, 0xa8 best friends forever / best
+    // friend / enemy, are cells of one strip, and the game writes each one's name into the
+    // window's caption (Live.package STR# 0x84) as it shows it. The others are their own pictures:
+    // 0xab family, 0xc0..0xc4 chemistry (bad, none, mild, medium, strong; Live STR# 0xd3), the pet
+    // bits (Live STR# 0xe9), a pet's gender (CAS STR# 0x85), 0xf0 / 0xfa Nightlife's furious and
+    // contact (the fading strip; the meaning from the strings beside them, not seen).
+    static std::string RelationshipIcons(Ptr thumb) {
+        struct Icon {
+            uint32_t id;
+            const char* file;  // 0: the caption the game wrote
+            unsigned table;
+            int index;
+        };
+        static const Icon kIcons[] = {
+            {0xa5, 0, 0, 0},  {0xa6, 0, 0, 0},  {0xa7, 0, 0, 0},  {0xa8, 0, 0, 0},
+            {0xab, "Live.package", 0x84, 34},   {0xc7, "Live.package", 0x84, 34},
+            {0xc0, "Live.package", 0xd3, 18},   {0xc2, "Live.package", 0xd3, 15},
+            {0xc3, "Live.package", 0xd3, 16},   {0xc4, "Live.package", 0xd3, 17},
+            {0xc6, "Live.package", 0xe9, 10},   {0xcb, "Live.package", 0xe9, 14},
+            {0xc5, "Live.package", 0xe9, 6},    {0xc8, "Live.package", 0xe9, 18},
+            {0xcd, "Live.package", 0xe9, 20},   {0xcc, "Live.package", 0xe9, 0},
+            {0xc9, "CAS.package", 0x85, 0},     {0xca, "CAS.package", 0x85, 1},
+            {0xf0, "Live.package", 0x84, 37},   {0xfa, "Live.package", 0x84, 36},
+        };
+        std::vector<Ptr> kids = game::Children(thumb);
+        std::string out;
+        std::vector<std::string> said;
+        for (const Icon& icon : kIcons) {
+            for (Ptr c : kids) {
+                if (game::WinId(c) != icon.id || !game::Visible(c)) continue;
+                std::string name = icon.file ? game::GameString(icon.file, icon.table, icon.index) : game::Caption(c);
+                name = util::CleanForSpeech(name);
+                if (name.empty() || std::find(said.begin(), said.end(), name) != said.end()) continue;
+                said.push_back(name);
+                out += (out.empty() ? "" : ", ") + name;
+            }
+        }
+        return out;
+    }
+
     // A person of the relationships panel: the name (its button's tooltip) and the two numbers the
     // thumbnail shows, the daily relationship above the bars and the lifetime one below.
     bool Relationship(Ptr k, Ptr groupKey) {
@@ -790,6 +836,7 @@ struct Walker {
         }
         if (!button) return true;
         std::sort(numbers.begin(), numbers.end());
+        std::string icons = RelationshipIcons(k);
         std::string title, rest;
         SplitTip(game::Tooltip(button), &title, &rest);
         Item it;
@@ -799,6 +846,7 @@ struct Walker {
         if (numbers.size() >= 2)
             it.label = util::Format(S(Str::RelationshipValues), title.c_str(), numbers[0].second.c_str(),
                                     numbers[1].second.c_str());
+        if (!icons.empty()) it.label += ", " + icons;
         it.detail = rest;
         it.rect = game::ScreenRect(k);
         Add(groupKey, it);
@@ -850,6 +898,131 @@ struct Walker {
         it.rect = game::ScreenRect(k);
         Add(groupKey, it);
         return true;
+    }
+
+    // A game string with one "%s" or "%d" filled in (the game's own phrasing in every language).
+    static std::string FillGameString(std::string text, const std::string& value) {
+        size_t at = text.find("%s");
+        if (at == std::string::npos) at = text.find("%d");
+        if (at != std::string::npos) text.replace(at, 2, value);
+        return util::CleanForSpeech(text);
+    }
+
+    // Two texts read one after the other, with one full stop between them.
+    static std::string JoinSentences(std::string a, const std::string& b) {
+        while (!a.empty() && a.back() == ' ') a.pop_back();
+        if (a.empty() || b.empty()) return a.empty() ? b : a;
+        char last = a.back();
+        return a + (last == '.' || last == '!' || last == '?' ? " " : ". ") + b;
+    }
+
+    // University's influence meter (the live panel's "Influence Bar", one "capacity N influence"
+    // bar shown per level): a tester could not read it, nor the name the game gives the Sim's
+    // influence ("Manipulador discreto", the popup sighted players get by pointing at it).
+    // "El medidor de influencia: Manipulador discreto, 40 por ciento"; Enter says the popup's
+    // texts. The name and score from person data (addresses.h person).
+    bool InfluenceMeter(Ptr k, Ptr groupKey) {
+        if (game::Caption(k) != "Influence Bar") return false;
+        int sim = game::SelectedSimId(), level = 0, gender = 0, score = 0, minimum = 0;
+        if (!sim || !game::PersonDatum(sim, game::addr::person::kDataInfluenceLevel, &level)) return true;
+        game::PersonDatum(sim, game::addr::person::kDataGender, &gender);
+        game::PersonDatum(sim, game::addr::person::kDataInfluenceScore, &score);
+        game::PersonDatum(sim, game::addr::person::kDataInfluenceMinimum, &minimum);
+        level = std::clamp(level, 0, 4);
+        int percent = -1;
+        for (Ptr c : game::Children(k)) {  // the bar of the Sim's level, its fill
+            if (!game::Visible(c)) continue;
+            for (Ptr g : game::Children(c))
+                if (game::MeterPercent(g, &percent)) break;
+            if (percent < 0) game::MeterPercent(c, &percent);
+            if (percent >= 0) break;
+        }
+        if (percent < 0) percent = std::clamp(std::max(score, minimum) * 100 / ((level + 1) * 15), 0, 100);
+        std::string title = util::CleanForSpeech(game::GameString("Live.package", 0x9f, 0));
+        std::string name = util::CleanForSpeech(game::GameString("Live.package", 0x9e, level * 2 + (gender == 1 ? 1 : 0)));
+        if (title.empty()) return true;
+        Item it;
+        it.widget = k;
+        it.role = Role::Text;
+        it.label = util::Format(S(Str::MotiveValue), (name.empty() ? title : title + ": " + name).c_str(), percent);
+        it.detail = FillGameString(game::GameString("Live.package", 0x9f, 10), std::to_string(std::max(score, minimum)));
+        std::string about = util::CleanForSpeech(game::GameString("Live.package", 0x9f, 1));
+        it.detail = JoinSentences(it.detail, about);
+        it.rect = game::ScreenRect(k);
+        Add(groupKey, it);
+        return true;
+    }
+
+    // FreeTime's lifetime aspiration meter (the live panel's "LTA bar"): the level's name and how
+    // full it is, "El medidor de aspiraciones vitales: Aspirante amateur, 40 por ciento"; Enter
+    // says the level's description and the benefit points left (the popup's texts).
+    bool LifetimeMeter(Ptr k, Ptr groupKey) {
+        if (game::Caption(k) != "LTA bar") return false;
+        int sim = game::SelectedSimId(), score = 0, points = 0, spent = 0;
+        if (!sim || !game::PersonDatum(sim, game::addr::person::kDataLifetimeScore, &score)) return true;
+        game::PersonDatum(sim, game::addr::person::kDataLifetimePoints, &points);
+        game::PersonDatum(sim, game::addr::person::kDataLifetimeSpent, &spent);
+        std::string thresholds = game::GameString("UIText.package", 0x2c1, 0);
+        int level = 0, i = 0;
+        for (size_t at = 0; at <= thresholds.size(); ++i) {
+            size_t comma = thresholds.find(',', at);
+            if (comma == std::string::npos) comma = thresholds.size();
+            if (comma > at && score >= atoi(thresholds.c_str() + at)) level = i;
+            at = comma + 1;
+        }
+        int percent = std::clamp(score * 100 / 30000, 0, 100);
+        std::string title = util::CleanForSpeech(game::GameString("UIText.package", 0xbb41, 20));
+        std::string name = util::CleanForSpeech(game::GameString("UIText.package", 0x2c1, 2 * level + 1));
+        if (title.empty()) return true;
+        Item it;
+        it.widget = k;
+        it.role = Role::Text;
+        it.label = util::Format(S(Str::MotiveValue), (name.empty() ? title : title + ": " + name).c_str(), percent);
+        it.detail = util::CleanForSpeech(game::GameString("UIText.package", 0x2c1, 2 * level + 2));
+        std::string left = FillGameString(game::GameString("UIText.package", 0xbb41, 21), std::to_string(std::max(points - spent, 0)));
+        it.detail = JoinSentences(it.detail, left);
+        it.rect = game::ScreenRect(k);
+        Add(groupKey, it);
+        return true;
+    }
+
+    // The live panel's aspiration button (0xcd8b8b11..18, one per aspiration, the primary shown;
+    // pressing it opens the wants and fears): it says the primary only, and the wants list mixes
+    // both aspirations' (a tester with Romance and Pleasure heard "Aspiraciones románticas"). The
+    // secondary is added in the game's words: "Aspiraciones románticas, Aspiración secundaria:
+    // Placer" (UIText STR# 0xbb41 [23], the names Live.package STR# 0x91).
+    static std::string SecondaryAspirationText(int sim) {
+        int bit = sim ? game::SecondaryAspiration(sim) : 0;
+        static const struct { int bit, index; } kNames[] = {
+            {1, 12}, {2, 8}, {4, 10}, {0x10, 9}, {0x20, 11}, {0x40, 13}, {0x80, 39}, {0x100, 40}};
+        for (const auto& n : kNames) {
+            if (!(bit & n.bit)) continue;
+            std::string name = util::CleanForSpeech(game::GameString("Live.package", 0x91, n.index));
+            if (name.empty()) return "";
+            return FillGameString(game::GameString("UIText.package", 0xbb41, 23), name);
+        }
+        return "";
+    }
+
+    // A star sign's description and the signs it gets on with, for Create a Sim's sign buttons
+    // (0xacdc0000 | sign, 1 Aries .. 12 Pisces): sighted players see the two compatible and two
+    // incompatible signs' icons (0xa05ee643, the tables at 0xa10804e8 / 0xa1080548, read from the
+    // dump 2026-12-08); the buttons' tooltips are only the name. The description is Live.package
+    // STR# 0x90 [sign - 1]'s second field (the Sim panel's sign button shows it as its tooltip).
+    static std::string StarSignDetail(int sign) {
+        static const int kCompatible[12][2] = {{3, 2}, {1, 7}, {12, 6}, {2, 8}, {9, 4}, {11, 9},
+                                               {6, 4}, {12, 5}, {12, 10}, {11, 2}, {10, 9}, {8, 3}};
+        static const int kIncompatible[12][2] = {{4, 7}, {6, 4}, {10, 1}, {3, 1}, {10, 3}, {5, 2},
+                                                 {12, 8}, {7, 11}, {7, 8}, {5, 3}, {8, 6}, {5, 1}};
+        if (sign < 1 || sign > 12) return "";
+        std::string entry = game::GameString("Live.package", 0x90, sign - 1), title, about;
+        SplitTip(entry, &title, &about);
+        auto name = [](int s) { return util::CleanForSpeech(game::GameString("CAS.package", 0x8a, s - 1)); };
+        const int* c = kCompatible[sign - 1];
+        const int* x = kIncompatible[sign - 1];
+        std::string good = name(c[0]) + ", " + name(c[1]), bad = name(x[0]) + ", " + name(x[1]);
+        std::string match = util::Format(S(Str::StarSignMatches), good.c_str(), bad.c_str());
+        return about.empty() ? match : about + " " + match;
     }
 
     // The personality page's "Reputation" (0x100e) and "Sim Bio" (0x100d) buttons: the game
@@ -1036,6 +1209,8 @@ struct Walker {
             if (RadioRow(k, w)) continue;
             if (ScrollSlider(k, w)) continue;
             if (AspirationMeter(k, w)) continue;
+            if (InfluenceMeter(k, w)) continue;
+            if (LifetimeMeter(k, w)) continue;
             if (JobFriends(k, w)) continue;
             if (PersonalityExtra(k, w)) continue;
             if (NamedMeter(k, w)) continue;
@@ -1110,6 +1285,15 @@ struct Walker {
                 if (!food.empty()) it.label = util::Format(S(Str::LabelValue), it.label.c_str(), food.c_str());
             }
             it.detail = it.label != title && !title.empty() ? title + (rest.empty() ? "" : ". " + rest) : rest;
+            uint32_t wid = game::WinId(k);
+            if (wid >= 0xacdc0001 && wid <= 0xacdc000c) {
+                std::string about = StarSignDetail((int)(wid - 0xacdc0000));
+                if (!about.empty()) it.detail = about;
+            }
+            if (wid >= 0xcd8b8b11 && wid <= 0xcd8b8b18) {
+                std::string second = SecondaryAspirationText(game::SelectedSimId());
+                if (!second.empty()) it.label += ", " + second;
+            }
             // A value drawn on the button (the funds, the clock): "Fondos: 83.947 simoleones".
             if (game::CaptionShown(k) && !caption.empty() && !title.empty() && caption != title)
                 it.label = util::Format(S(Str::LabelValue), it.label.c_str(), caption.c_str());

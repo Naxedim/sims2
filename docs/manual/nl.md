@@ -70,24 +70,26 @@ Familie creëren, Sim creëren en Huisdier creëren zijn groepen zoals elk scher
 - Typ de familienaam en de namen van elke Sim in hun tekstvelden.
 - Leeftijd, geslacht, huid, lichaam en de rasters van hoofden, kapsels en kleding ("3 van 6"; huisdierrassen bij naam).
 - **Persoonlijkheid**: pijl links en pijl rechts geven of nemen een punt van elk paar eigenschappen ("6 van 10, nog 4 punten").
-- Wens, sterrenbeeld en chemiefactoren zijn knoppen. Elk vak zegt of het een aantrekkingsfactor of de afknapper is, dan de eigenschap erin, of "leeg".
+- Wens, sterrenbeeld en chemiefactoren zijn knoppen. Elk sterrenbeeld zet zijn beschrijving in de detailsbuffer, met de sterrenbeelden waarmee het goed overweg kan en die waarmee niet. Elk vak zegt of het een aantrekkingsfactor of de afknapper is, dan de eigenschap erin, of "leeg".
 - **De stamboom** (Familierelaties): Enter op een Sim pakt hem op, Enter op een andere Sim verbindt ze (het spel vraagt dan hoe ze verwant zijn), Enter op dezelfde Sim legt hem weer neer.
 
 ## Het kavel: de modus Leven
 
 Op een kavel is het scherm een ring van groepen zoals elk ander. Tab gaat er in deze volgorde doorheen:
 
-1. **behoeften** van de gekozen Sim, elk met zijn niveau.
+1. **behoeften** van de gekozen Sim, elk met zijn niveau en, zolang het beweegt, de pijlen van het spel: "Honger, 40 procent, stijgt snel".
 2. **wachtrij**: wat de gekozen Sim gaat doen; Enter annuleert een actie.
 3. **objecten per soort** en **objecten per kamer**: de objecten op het kavel (zie hieronder).
 4. De panelen van het spel: het bedieningspaneel, het Sim-paneel (behoeften, relaties, baan, vaardigheden, persoonlijkheid, interesses...), het gezin, wensen en angsten, en elk paneel dat je opent.
 5. **mod-hulp**.
 
-Het Sim-paneel noemt de wens van de Sim ("Wens: 24 procent"); het beloningenpaneel (Bevorderdingen, dan Wensvervullers) noemt de wenspunten die je kunt uitgeven, en elke beloning zijn naam, zijn prijs in wenspunten en of de Sim genoeg heeft ("te duur"); de beschrijving staat in de detailsbuffer.
+Het Sim-paneel noemt de wens van de Sim ("Wens: 24 procent"). Met de studentenuitbreiding (University) noemt de invloedmeter de naam die het spel aan de invloed van de Sim geeft en hoe vol hij is ("De Invloedmeter: Prima prater, 40 procent"); met de hobby-uitbreiding (FreeTime) noemt de levensambitiemeter zijn niveau en hoe vol hij is. Enter op een van beide zet de beschrijving van het spel in de detailsbuffer. De wensknop noemt ook de tweede levenswens (FreeTime); de wensen en angsten daarvan staan in dezelfde lijsten als die van de eerste. Het beloningenpaneel (Bevorderdingen, dan Wensvervullers) noemt de wenspunten die je kunt uitgeven, en elke beloning zijn naam, zijn prijs in wenspunten en of de Sim genoeg heeft ("te duur"); de beschrijving staat in de detailsbuffer.
 
 De wensmeter noemt ook zijn kleur, het wensniveau van het spel: platina, goud, donkergroen, lichtgroen, rood, of "rood, bijna mislukt" als de Sim dicht bij een mislukte levenswens is. Shift+Enter op een wens of angst in het paneel met wensen en angsten vergrendelt hem, zoals de rechterklik van het spel (het spel toont een hangslot): hij blijft als de dag verandert tot hij uitkomt; nog een keer Shift+Enter ontgrendelt hem. Een vergrendelde wens zegt "vergrendeld".
 
 Carrièrebeloningen noemen hun carrière en of de Sim ze heeft vrijgespeeld ("Oefenpop, carrière: Geneeskunde, vergrendeld"). Met de hobby-uitbreiding (FreeTime) opent de knop voor de levensambitievoordelen de voordelen: elk noemt zijn naam en of het in bezit, gekozen of vergrendeld is, met de beschrijving in de detailbuffer; Enter kiest het of haalt het weg, en Accepteren koopt wat gekozen is. De inventarispagina somt op wat de Sim bij zich heeft ("Mobiele telefoon, 2"); Enter haalt het eruit om het op het perceel te plaatsen, met dezelfde toetsen als bij plaatsen in de koopmodus. Als een Sim restjes uit de koelkast pakt, zegt elk gerecht in het "Kies een bord" van het spel wat erop ligt ("Serveerschaal: Chili con carne").
+
+De pagina Relaties zegt van elke persoon de dagelijkse en de levenslange relatie en dan de pictogrammen die het spel toont: vriend(in), beste vriend(in), eeuwige beste vriend, verliefd, liefde, verkering, verloofd, getrouwd, vijand, familie, de chemie, en bij huisdieren hun geslacht en de huisdierrelaties (baasje, troep, van mij, huisdierenvriend(in)).
 
 De pagina Herinneringen zegt na de naam van elke herinnering of het een "goede herinnering" of een "slechte herinnering" is, wat het spel met een groene of rode achtergrond toont.
 
@@ -172,7 +174,7 @@ Het spel laat veel dingen alleen als plaatjes zien. De mod zegt ze wanneer ze ge
 - **Bezoekers aan de deur**: "Elvira staat aan de deur en wacht om begroet te worden"; begroet haar (haar interactiemenu) om haar binnen te laten.
 - **Verlangens en angsten**: "Carlos vervulde een verlangen: Zwemmen, 500 wenspunten", "Carlos: een angst kwam uit: ...".
 - **Kou en hitte** (Seizoenen): "Carlos heeft het koud", "Carlos bevriest bijna: warm aankleden of naar binnen brengen", "Carlos heeft het warm", "Carlos raakt oververhit", en wanneer het over is. Zienden zien de Sim rillen of zweten.
-- **Acties** van het gezin, **behoeften** die laag worden, **bezoekers**, en geld dat betaald of ontvangen wordt. Als een actie wordt onderbroken en in de wachtrij wacht, wordt dat gezegd: "Carlos stopte met Zitten voor Paniek; het wacht in de wachtrij".
+- **Acties** van het gezin, **behoeften** die laag worden of snel beginnen te stijgen of te dalen ("Carlos: Honger stijgt snel"), **bezoekers**, en geld dat betaald of ontvangen wordt. Als een actie wordt onderbroken en in de wachtrij wacht, wordt dat gezegd: "Carlos stopte met Zitten voor Paniek; het wacht in de wachtrij".
 - **Meubels die het kavel verlaten** (een inbreker, de deurwaarder), met hun waarde.
 
 De gedachten en kreten van je familie worden gezegd, en ieders kreten. Gesprekken (wat Sims zeggen en de relatiekoppen) worden gezegd zoals Ctrl+Shift+N kiest; de rest gaat alleen naar de gebeurtenissenbuffer.

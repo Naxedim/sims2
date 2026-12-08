@@ -70,24 +70,26 @@ Créer une famille, Créer un Sim et Créer un animal sont des groupes comme n'i
 - Tapez le nom de la famille et les noms de chaque Sim dans leurs champs de texte.
 - Âge, sexe, peau, corps et les grilles de têtes, coiffures et vêtements (« 3 sur 6 » ; les races des animaux par leur nom).
 - **Personnalité** : flèche gauche et flèche droite ajoutent ou retirent un point à chaque paire de traits (« 6 sur 10, 4 points restants »).
-- L'aspiration, le signe astrologique et les attirances sont des boutons. Chaque case dit si c'est une attirance ou la répulsion, puis le trait qu'elle contient, ou « vide ».
+- L'aspiration, le signe astrologique et les attirances sont des boutons. Chaque signe astrologique met sa description dans le tampon des détails, avec les signes avec lesquels il s'entend et ceux avec lesquels il ne s'entend pas. Chaque case dit si c'est une attirance ou la répulsion, puis le trait qu'elle contient, ou « vide ».
 - **L'arbre généalogique** (Relations familiales) : Entrée sur un Sim le prend, Entrée sur un autre Sim les relie (le jeu demande alors quel lien les unit), Entrée sur le même Sim le repose.
 
 ## Le terrain : le mode Vie
 
 Sur un terrain, l'écran est un cercle de groupes comme n'importe quel autre. Tab les parcourt dans cet ordre :
 
-1. **besoins** du Sim sélectionné, chacun avec son niveau.
+1. **besoins** du Sim sélectionné, chacun avec son niveau et, quand il bouge, les flèches du jeu : « Appétit, 40 pour cent, monte vite ».
 2. **file d'actions** : ce que le Sim sélectionné va faire ; Entrée annule une action.
 3. **objets par type** et **objets par pièce** : les objets du terrain (voir plus bas).
 4. Les panneaux du jeu : le panneau de contrôle, le panneau du Sim (besoins, relations, emploi, compétences, personnalité, centres d'intérêt...), la famille, les souhaits et peurs, et tout panneau que vous ouvrez.
 5. **aide du mod**.
 
-Le panneau du Sim dit l'aspiration du Sim (« Aspiration : 24 pour cent ») ; le panneau des récompenses (Récompenses, puis Récompenses d'aspiration) dit les points d'aspiration à dépenser, et chaque récompense son nom, son prix en points d'aspiration et si le Sim en a assez (« fonds insuffisants ») ; sa description est dans le tampon des détails.
+Le panneau du Sim dit l'aspiration du Sim (« Aspiration : 24 pour cent »). Avec l'extension universitaire (University), la jauge d'influence dit le nom que le jeu donne à l'influence du Sim et à quel point elle est remplie (« Jauge d'influence : Suave baratineur, 40 pour cent ») ; avec l'extension des loisirs (FreeTime), la jauge d'aspiration de vie dit son niveau et à quel point elle est remplie. Entrée sur l'une ou l'autre met la description du jeu dans le tampon des détails. Le bouton d'aspiration nomme aussi l'aspiration secondaire (FreeTime) ; ses souhaits et peurs sont dans les mêmes listes que ceux de la principale. Le panneau des récompenses (Récompenses, puis Récompenses d'aspiration) dit les points d'aspiration à dépenser, et chaque récompense son nom, son prix en points d'aspiration et si le Sim en a assez (« fonds insuffisants ») ; sa description est dans le tampon des détails.
 
 La jauge d'aspiration dit aussi sa couleur, le niveau d'aspiration du jeu : platine, or, vert foncé, vert clair, rouge, ou « rouge, au bord de l'échec » quand le Sim frôle l'échec d'aspiration. Maj+Entrée sur un souhait ou une peur du panneau des souhaits et des peurs le verrouille, comme le clic droit du jeu (le jeu montre un cadenas) : il reste au changement de jour jusqu'à ce qu'il soit réalisé ; Maj+Entrée à nouveau le déverrouille. Un souhait verrouillé dit « verrouillé ».
 
 Les récompenses de carrière disent leur carrière et si le Sim les a débloquées (« Mannequin chirurgical, carrière : Médecine, verrouillée »). Avec l'extension des loisirs (FreeTime), le bouton des avantages d'aspiration de vie ouvre les avantages : chacun dit son nom et s'il est obtenu, choisi ou verrouillé, sa description dans le tampon des détails ; Entrée le choisit ou le retire, et Accepter achète ce qui est choisi. La page Inventaire liste ce que porte le Sim (« Téléphone portable, 2 ») ; Entrée le sort pour le placer sur le terrain, avec les mêmes touches que pour placer en mode Achat. Quand un Sim sort des restes du réfrigérateur, chaque plat du « Choisir une assiette » du jeu dit ce qu'il contient (« Saladier : Chili con carne »).
+
+La page Relations dit pour chaque personne la relation du jour et celle de toute la vie, puis les icônes que le jeu montre : ami(e), ami(e) proche, meilleurs amis pour la vie, entiché(e), amour, petit(e) ami(e), fiancé(e), mariage, ennemi(e), famille, la chimie, et pour les animaux leur sexe et les relations d'animal (maître, meute, rien qu'à moi, ami des animaux).
 
 La page Souvenirs dit après le nom de chaque souvenir s'il s'agit d'un « bon souvenir » ou d'un « mauvais souvenir », ce que le jeu montre par un fond vert ou rouge.
 
@@ -172,7 +174,7 @@ Le jeu montre beaucoup de choses seulement en images. Le mod les dit quand elles
 - **Les visiteurs à la porte** : « Elvira est à la porte et attend qu'on l'accueille » ; saluez-la (son menu d'interactions) pour la faire entrer.
 - **Désirs et craintes** : « Carlos a réalisé un désir : Aller nager, 500 points d'aspiration », « Carlos : une crainte s'est réalisée : ... ».
 - **Le froid et la chaleur** (Au fil des saisons) : « Carlos a froid », « Carlos est en train de geler : réchauffez-le ou faites-le rentrer », « Carlos a chaud », « Carlos est en surchauffe », et quand cela passe. Les joueurs voyants voient le Sim grelotter ou transpirer.
-- **Les actions** de la famille, **les besoins** qui baissent, **les visiteurs**, et l'argent payé ou reçu. Quand une action est interrompue et attend dans la file, c'est dit : « Carlos a arrêté S'asseoir pour Panique ; elle attend dans la file ».
+- **Les actions** de la famille, **les besoins** qui baissent ou commencent à monter ou baisser vite (« Carlos : Appétit monte vite »), **les visiteurs**, et l'argent payé ou reçu. Quand une action est interrompue et attend dans la file, c'est dit : « Carlos a arrêté S'asseoir pour Panique ; elle attend dans la file ».
 - **Les meubles qui quittent le terrain** (un cambrioleur, l'huissier), avec leur valeur.
 
 Les pensées et les cris de ta famille sont dits, et les cris de n'importe qui. Les conversations (ce que disent les Sims et les titres de relation) sont dites selon le choix de Contrôle+Maj+N ; le reste va seulement dans le tampon des événements.

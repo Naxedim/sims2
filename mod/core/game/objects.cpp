@@ -495,10 +495,10 @@ bool SimBio(int objectId, std::string* bio) {
     return true;
 }
 
-bool SimInventory(int objectId, std::vector<InventoryItem>* out) {
-    out->clear();
+// A Sim's cTSInventory, 0 for none.
+static Ptr InventoryOf(int objectId) {
     Ptr o = ObjectById(objectId);
-    if (!o) return false;
+    if (!o) return 0;
     typedef bool(__thiscall * QueryFn)(Ptr, uint32_t, Ptr*);
     typedef Ptr(__thiscall * GetFn)(Ptr);
     typedef uint32_t(__thiscall * ReleaseFn)(Ptr);
@@ -509,7 +509,29 @@ bool SimInventory(int objectId, std::vector<InventoryItem>* out) {
         inv = Slot<GetFn>(person, addr::inventory::kPersonSlotInventory)(person);
         Slot<ReleaseFn>(person, 2)(person);
     });
-    if (!ok || !inv || !IsKindOf(inv, "cTSInventory")) return false;
+    return ok && inv && IsKindOf(inv, "cTSInventory") ? inv : 0;
+}
+
+int SecondaryAspiration(int objectId) {
+    Ptr inv = InventoryOf(objectId);
+    if (!inv) return 0;
+    Ptr b = Rd<Ptr>(inv + addr::inventory::kTokens), e = Rd<Ptr>(inv + addr::inventory::kTokens + 4);
+    if (e < b || e - b > 4 * 4096) return 0;
+    for (Ptr at = b; at < e; at += 4) {
+        Ptr t = Rd<Ptr>(at);
+        if (!t || Rd<uint32_t>(t + addr::inventory::kTokenGuid) != addr::inventory::kSecondaryAspirationGuid) continue;
+        Ptr pb = Rd<Ptr>(t + addr::inventory::kTokenProperties), pe = Rd<Ptr>(t + addr::inventory::kTokenProperties + 4);
+        if (!pb || pe <= pb) return 0;
+        uint16_t mask = Rd<uint16_t>(pb);
+        return mask == 0xffff ? 0 : mask;
+    }
+    return 0;
+}
+
+bool SimInventory(int objectId, std::vector<InventoryItem>* out) {
+    out->clear();
+    Ptr inv = InventoryOf(objectId);
+    if (!inv) return false;
     Ptr b = Rd<Ptr>(inv + addr::inventory::kTokens), e = Rd<Ptr>(inv + addr::inventory::kTokens + 4);
     if (e < b || e - b > 4 * 4096) return false;
     int index = 0;

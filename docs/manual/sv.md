@@ -70,24 +70,26 @@ Skapa en familj, Skapa en sim och Skapa ett husdjur är grupper som vilken skär
 - Skriv familjenamnet och varje sims namn i deras textfält.
 - Ålder, kön, hy, kropp och rutnäten med huvuden, frisyrer och kläder ("3 av 6"; husdjursraser med namn).
 - **Personlighet**: Pil vänster och Pil höger lägger till eller tar bort ett poäng från varje par av egenskaper ("6 av 10, 4 poäng kvar").
-- Ambition, stjärntecken och preferenser är knappar. Varje ruta säger om den är en preferens eller det som stöter bort, sedan egenskapen i den, eller "tomt".
+- Ambition, stjärntecken och preferenser är knappar. Varje stjärntecken lägger sin beskrivning i detaljbufferten, med de tecken det kommer överens med och de det inte kommer överens med. Varje ruta säger om den är en preferens eller det som stöter bort, sedan egenskapen i den, eller "tomt".
 - **Släktträdet** (Familjerelationer): Enter på en sim plockar upp den, Enter på en annan sim förenar dem (spelet frågar sedan hur de är släkt), Enter på samma sim lägger ner den igen.
 
 ## Tomten: Boendeläge
 
 På en tomt är skärmen en ring av grupper som vilken annan som helst. Tabb går genom dem i den här ordningen:
 
-1. **behov** för den valda simmen, vart och ett med sin nivå.
+1. **behov** för den valda simmen, vart och ett med sin nivå och, medan det rör sig, spelets pilar: "Hunger, 40 procent, stiger snabbt".
 2. **åtgärdskö**: vad den valda simmen ska göra; Enter avbryter en handling.
 3. **föremål efter sort** och **föremål efter rum**: tomtens föremål (se nedan).
 4. Spelets paneler: kontrollpanelen, Sim-panelen (behov, relationer, jobb, färdigheter, personlighet, intressen...), familjen, önskningar och rädslor, och varje panel du öppnar.
 5. **modhjälp**.
 
-Sim-panelen säger simmens ambition ("Ambition: 24 procent"); belöningspanelen (Belöningar, sedan Ambitionsbelöningar) säger ambitionspoängen du kan spendera, och varje belöning sitt namn, sitt pris i ambitionspoäng och om simmen har råd ("har inte råd"); beskrivningen finns i detaljbufferten.
+Sim-panelen säger simmens ambition ("Ambition: 24 procent"). Med universitetsexpansionen (University) säger inflytelsemätaren namnet som spelet ger simmens inflytande och hur full den är ("Inflytelsemätaren: Övertygande övertalare, 40 procent"); med hobbyexpansionen (FreeTime) säger livsmålsmätaren sin nivå och hur full den är. Enter på någon av dem lägger spelets beskrivning i detaljbufferten. Ambitionsknappen nämner också den sekundära ambitionen (FreeTime); dess önskningar och rädslor finns i samma listor som den förstas. Belöningspanelen (Belöningar, sedan Ambitionsbelöningar) säger ambitionspoängen du kan spendera, och varje belöning sitt namn, sitt pris i ambitionspoäng och om simmen har råd ("har inte råd"); beskrivningen finns i detaljbufferten.
 
 Ambitionsmätaren säger också sin färg, spelets ambitionsnivå: platina, guld, mörkgrön, ljusgrön, röd, eller "röd, nära att misslyckas" när simmen är nära ett ambitionsmisslyckande. Skift+Enter på en önskan eller rädsla i panelen för önskningar och rädslor låser den, som spelets högerklick (spelet visar ett hänglås): den stannar när dagen byts tills den uppfylls; Skift+Enter igen låser upp den. En låst önskan säger "låst".
 
 Karriärbelöningar säger sin karriär och om simmen har låst upp dem ("Kirurgdocka, karriär: Medicin, låst"). Med hobbyexpansionen (FreeTime) öppnar knappen för livsmålsförmåner förmånerna: var och en säger sitt namn och om den är ägd, vald eller låst, med beskrivningen i detaljbufferten; Enter väljer den eller tar bort den, och Acceptera köper det valda. Inventariesidan listar vad simmen bär på ("Mobiltelefon, 2"); Enter tar fram det för att placera det på tomten, med samma tangenter som vid placering i köpläget. När en sim tar rester ur kylskåpet säger varje rätt i spelets "Välj en tallrik" vad som finns på den ("Serveringsskål: Chili con carne").
+
+Sidan Relationer säger för varje person den dagliga och den livslånga relationen och sedan ikonerna som spelet visar: vän, bästa vän, bästisar för evigt, förälskelse, kärlek, kilar stadigt, förlovad, gift, ovän, familj, personkemin, och för husdjur deras kön och husdjursrelationerna (herre, flock, min, djurkompis).
 
 Sidan Minnen säger efter varje minnes namn om det är ett "gott minne" eller ett "dåligt minne", vilket spelet visar med en grön eller röd bakgrund.
 
@@ -172,7 +174,7 @@ Spelet visar många saker bara som bilder. Modden säger dem när de händer och
 - **Besökare vid dörren**: "Elvira står vid dörren och väntar på att bli hälsad på"; hälsa på henne (hennes interaktionsmeny) för att släppa in henne.
 - **Önskningar och farhågor**: "Carlos uppfyllde en önskan: Ta en simtur, 500 ambitionspoäng", "Carlos: en farhåga besannades: ...".
 - **Kyla och värme** (Årstider): "Carlos fryser", "Carlos håller på att frysa: värm upp eller ta in", "Carlos är varm", "Carlos överhettas", och när det går över. Seende spelare ser simmen huttra eller svettas.
-- Familjens **handlingar**, **behov** som blir låga, **besökare** och pengar som betalas eller tas emot. När en handling avbryts och väntar i kön sägs det: "Carlos slutade Sätta sig för Panik; den väntar i kön".
+- Familjens **handlingar**, **behov** som blir låga eller börjar stiga eller sjunka snabbt ("Carlos: Hunger stiger snabbt"), **besökare** och pengar som betalas eller tas emot. När en handling avbryts och väntar i kön sägs det: "Carlos slutade Sätta sig för Panik; den väntar i kön".
 - **Möbler som lämnar tomten** (en inbrottstjuv, utmätningsmannen), med sitt värde.
 
 Din familjs tankar och skrik sägs, och allas skrik. Samtal (vad simmar säger och relationsrubrikerna) sägs som Ctrl+Skift+N väljer; resten hamnar bara i händelsebufferten.

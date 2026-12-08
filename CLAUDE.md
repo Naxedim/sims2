@@ -104,6 +104,16 @@ cell, and putting the item down refreshes them: null read, the game gone. Now th
 cell with the virtual mouse (`game::TakeFromInventory`, `placement::BeginTakeOut`; STRUCTS.md
 "inventory page"); checked live: the computer on the new desk, both MP3 players, the inventory
 emptied. After an inventory item goes down the game hands over the next one: the mod names it.
+Since 2026-12-08 (the tester's voice notes of 2026-11-26 to 12-05; checked live on his save,
+ana's and the Contreras lot, unless ROADMAP.md says): the needs say the game's arrows ("Hambre,
+40 por ciento, sube deprisa", the panel's own smoothing repeated for the selected Sim) and the
+narrator says a need starting to rise or fall fast; the live panel's influence meter (University)
+and lifetime aspiration meter (FreeTime) with the game's names for their levels, Enter their
+popups' texts; the aspiration button adds the secondary aspiration (an inventory token, not seen
+live); the Relationships page says each person's icons (friend, best friend, crush, love,
+married, family, chemistry, pets; the game writes the kinds' names into the icons' captions);
+Create a Sim's star signs have their description and compatible signs in the details (not seen
+live). STRUCTS.md "People" has the layouts.
 **`tools/game.py restore` can give the game the keyboard**: on 2026-11-10 the user's typing went
 into the game after it (opening video capture); restore only when the user is away from the keyboard.
 Not done: see `ROADMAP.md`. Screen inventory: `SCREENS.md`. Targets: `PATCH_TARGETS.md`; layouts:

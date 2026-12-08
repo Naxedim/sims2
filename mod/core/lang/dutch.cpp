@@ -144,6 +144,13 @@ const Translation kEntries[] = {
     {Str::ActionFinished, "%1$s is klaar met: %2$s"},
     {Str::NeedLow, "%1$s, lage behoefte: %2$s"},
     {Str::NeedUrgent, "%1$s, dringende behoefte: %2$s"},
+    {Str::NeedsMoving, "%1$s: %2$s"},
+    {Str::NeedRising1, "stijgt"},
+    {Str::NeedRising2, "stijgt snel"},
+    {Str::NeedRising3, "stijgt heel snel"},
+    {Str::NeedFalling1, "daalt"},
+    {Str::NeedFalling2, "daalt snel"},
+    {Str::NeedFalling3, "daalt heel snel"},
     {Str::TempCold, "%s heeft het koud"},
     {Str::TempVeryCold, "%s bevriest bijna: warm aankleden of naar binnen brengen"},
     {Str::TempHot, "%s heeft het warm"},
@@ -170,6 +177,7 @@ const Translation kEntries[] = {
     {Str::AspirationLevel4, "donkergroen"},
     {Str::AspirationLevel5, "goud"},
     {Str::AspirationLevel6, "platina"},
+    {Str::StarSignMatches, "Kan goed opschieten met %1$s; niet met %2$s."},
     {Str::RoleBartender, "barman"},
     {Str::RoleBurglar, "inbreker"},
     {Str::RoleDriver, "chauffeur"},
@@ -512,9 +520,12 @@ const Translation kEntries[] = {
     {Str::WantLocked, "vergrendeld"},
     {Str::WantUnlocked, "ontgrendeld"},
     {Str::KeysButton, "Toetsen voor dit scherm"},
+    // Sim panel, 2026-12-07
     {Str::JobFriendsMissing, "%s: %d, nog %d nodig voor de volgende promotie"},
     {Str::NoBio, "geen biografie geschreven"},
-    {Str::KeysPlacingFloors, "Alt met Page Up en Page Down: het niveau erboven of eronder. De pijltjes volgen de vloer vanzelf, uit een huis de tuin in en terug; het niveau wordt gezegd als het verandert."},
+    {Str::KeysPlacingFloors,
+     "Alt met Page Up en Page Down: het niveau erboven of eronder. De pijltjes volgen de vloer vanzelf, uit een "
+     "huis de tuin in en terug; het niveau wordt gezegd als het verandert."},
 };
 
 }  // namespace

@@ -143,6 +143,13 @@ const Translation kEntries[] = {
     {Str::ActionFinished, "%1$s er færdig med: %2$s"},
     {Str::NeedLow, "%1$s, lavt behov: %2$s"},
     {Str::NeedUrgent, "%1$s, akut behov: %2$s"},
+    {Str::NeedsMoving, "%1$s: %2$s"},
+    {Str::NeedRising1, "stiger"},
+    {Str::NeedRising2, "stiger hurtigt"},
+    {Str::NeedRising3, "stiger meget hurtigt"},
+    {Str::NeedFalling1, "falder"},
+    {Str::NeedFalling2, "falder hurtigt"},
+    {Str::NeedFalling3, "falder meget hurtigt"},
     {Str::TempCold, "%s fryser"},
     {Str::TempVeryCold, "%s er ved at fryse ihjel: varm op eller tag med indenfor"},
     {Str::TempHot, "%s har det varmt"},
@@ -169,6 +176,7 @@ const Translation kEntries[] = {
     {Str::AspirationLevel4, "mørkegrøn"},
     {Str::AspirationLevel5, "guld"},
     {Str::AspirationLevel6, "platin"},
+    {Str::StarSignMatches, "Kommer godt ud af det med %1$s; ikke med %2$s."},
     {Str::RoleBartender, "bartender"},
     {Str::RoleBurglar, "indbrudstyv"},
     {Str::RoleDriver, "chauffør"},
@@ -505,9 +513,12 @@ const Translation kEntries[] = {
     {Str::WantLocked, "låst"},
     {Str::WantUnlocked, "låst op"},
     {Str::KeysButton, "Taster på denne skærm"},
+    // Sim panel, 2026-12-07
     {Str::JobFriendsMissing, "%s: %d, der mangler %d til den næste forfremmelse"},
     {Str::NoBio, "ingen biografi skrevet"},
-    {Str::KeysPlacingFloors, "Alt med Page Up og Page Down: etagen over eller under. Piletasterne følger selv gulvet, ud af et hus til haven og tilbage; etagen siges, når den skifter."},
+    {Str::KeysPlacingFloors,
+     "Alt med Page Up og Page Down: etagen over eller under. Piletasterne følger selv gulvet, ud af et hus til "
+     "haven og tilbage; etagen siges, når den skifter."},
 };
 
 }  // namespace

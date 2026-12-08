@@ -70,24 +70,26 @@ Criar uma Família, Criar um Sim e Criar um Animal são grupos como qualquer tel
 - Digite o sobrenome da família e os nomes de cada Sim nos campos de texto.
 - Idade, sexo, pele, corpo e as grades de cabeças, cabelos e roupas ("3 de 6"; as raças dos animais pelo nome).
 - **Personalidade**: Seta para a esquerda e Seta para a direita somam ou tiram um ponto de cada par de traços ("6 de 10, restam 4 pontos").
-- Aspiração, signo e atrações são botões. Cada espaço diz se é uma atração ou a repulsa, depois o traço que tem, ou "vazio".
+- Aspiração, signo e atrações são botões. Cada signo põe sua descrição no buffer de detalhes, com os signos com que se dá bem e aqueles com que não se dá. Cada espaço diz se é uma atração ou a repulsa, depois o traço que tem, ou "vazio".
 - **A árvore genealógica** (Relações familiares): Enter em um Sim o pega, Enter em outro Sim os une (o jogo então pergunta qual é o parentesco), Enter no mesmo Sim o solta.
 
 ## O lote: o modo Simulação
 
 Em um lote a tela é um anel de grupos como qualquer outra. Tab percorre os grupos nesta ordem:
 
-1. **necessidades** do Sim selecionado, cada uma com seu nível.
+1. **necessidades** do Sim selecionado, cada uma com seu nível e, enquanto se move, as setas do jogo: "Fome, 40 por cento, subindo rápido".
 2. **fila de ações**: o que o Sim selecionado vai fazer; Enter cancela uma ação.
 3. **objetos por tipo** e **objetos por cômodo**: os objetos do lote (veja abaixo).
 4. Os painéis do jogo: o painel de controle, o painel do Sim (necessidades, relacionamentos, emprego, habilidades, personalidade, interesses...), a família, os desejos e medos, e qualquer painel que você abrir.
 5. **ajuda do mod**.
 
-O painel do Sim diz a aspiração do Sim ("Aspiração: 24 por cento"); o painel de recompensas (Recompensas, depois Recompensas de aspiração) diz os pontos de aspiração para gastar, e cada recompensa seu nome, seu preço em pontos de aspiração e se o Sim tem o suficiente ("sem dinheiro suficiente"); a descrição dela fica no buffer de detalhes.
+O painel do Sim diz a aspiração do Sim ("Aspiração: 24 por cento"). Com a expansão universitária (University), o medidor de influência diz o nome que o jogo dá à influência do Sim e quão cheio ele está ("O Medidor de Influência: Manipulador de Leve, 40 por cento"); com a expansão dos passatempos (FreeTime), o medidor da aspiração de vida diz o seu nível e quão cheio está. Enter em qualquer um dos dois põe a descrição do jogo no buffer de detalhes. O botão de aspiração também diz a aspiração secundária (FreeTime); os desejos e medos dela ficam nas mesmas listas que os da principal. O painel de recompensas (Recompensas, depois Recompensas de aspiração) diz os pontos de aspiração para gastar, e cada recompensa seu nome, seu preço em pontos de aspiração e se o Sim tem o suficiente ("sem dinheiro suficiente"); a descrição dela fica no buffer de detalhes.
 
 O medidor de aspiração diz também a sua cor, o nível de aspiração do jogo: platina, ouro, verde-escuro, verde-claro, vermelho, ou "vermelho, prestes a falhar" quando o Sim está perto de um fracasso de aspiração. Shift+Enter num desejo ou medo do painel de desejos e medos bloqueia-o, como o clique direito do jogo (o jogo mostra um cadeado): fica quando o dia muda até se realizar; Shift+Enter de novo desbloqueia. Um desejo bloqueado diz "bloqueado".
 
 As recompensas de carreira dizem a sua carreira e se o Sim já as desbloqueou ("Manequim cirúrgico, carreira: Medicina, bloqueada"). Com a expansão dos passatempos (FreeTime), o botão dos benefícios das aspirações de vida abre os benefícios: cada um diz o seu nome e se está obtido, escolhido ou bloqueado, com a descrição no buffer de detalhes; Enter escolhe-o ou retira-o, e Aceitar compra o que está escolhido. A página do inventário lista o que o Sim leva consigo ("Telemóvel, 2"); Enter tira-o para o colocar no lote, com as mesmas teclas que ao colocar no modo Comprar. Quando um Sim tira restos do frigorífico, cada prato do "Seleciona um prato" do jogo diz o que tem ("Taça de servir: Chili com carne").
+
+A página Relacionamentos diz de cada pessoa o relacionamento diário e o de toda a vida e depois os ícones que o jogo mostra: amizade, amizade especial, amizade verdadeira, paixão, amor, namorar firme, noivado, casados, inimizade, família, a química, e com os animais o sexo deles e as relações de animal (mestre, matilha, meu, bicho amigo).
 
 A página Memórias diz, depois do nome de cada memória, se é uma "boa lembrança" ou uma "má lembrança", o que o jogo mostra com um fundo verde ou vermelho.
 
@@ -172,7 +174,7 @@ O jogo mostra muitas coisas só como imagens. O mod as diz quando acontecem e as
 - **As visitas à porta**: "Elvira está à porta esperando ser cumprimentada"; cumprimente-a (o menu de interações dela) para deixá-la entrar.
 - **Os desejos e medos**: "Carlos realizou um desejo: Ir nadar, 500 pontos de aspiração", "Carlos: um medo se realizou: ...".
 - **Frio e calor** (Quatro Estações): "Carlos está com frio", "Carlos está congelando: agasalhe ou leve para dentro", "Carlos está com calor", "Carlos está superaquecendo", e quando passa. Quem enxerga vê o Sim tremer ou suar.
-- **As ações** da família, **as necessidades** que caem, **as visitas**, e o dinheiro pago ou recebido. Quando uma ação é interrompida e espera na fila, isso é dito: «Carlos parou Sentar por Pânico; espera na fila».
+- **As ações** da família, **as necessidades** que caem ou começam a subir ou cair rápido («Carlos: Fome subindo rápido»), **as visitas**, e o dinheiro pago ou recebido. Quando uma ação é interrompida e espera na fila, isso é dito: «Carlos parou Sentar por Pânico; espera na fila».
 - **Os móveis que saem do lote** (um ladrão, o oficial de justiça), com o seu valor.
 
 Os pensamentos e gritos da tua família são ditos, e os gritos de qualquer um. As conversas (o que os Sims dizem e os títulos de relacionamento) são ditas conforme Control+Shift+N escolhe; o resto vai só para o buffer de eventos.

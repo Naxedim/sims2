@@ -146,6 +146,13 @@ const Translation kEntries[] = {
     {Str::ActionFinished, "%1$s ist fertig: %2$s"},
     {Str::NeedLow, "%1$s, niedriges Bedürfnis: %2$s"},
     {Str::NeedUrgent, "%1$s, dringendes Bedürfnis: %2$s"},
+    {Str::NeedsMoving, "%1$s: %2$s"},
+    {Str::NeedRising1, "steigt"},
+    {Str::NeedRising2, "steigt schnell"},
+    {Str::NeedRising3, "steigt sehr schnell"},
+    {Str::NeedFalling1, "sinkt"},
+    {Str::NeedFalling2, "sinkt schnell"},
+    {Str::NeedFalling3, "sinkt sehr schnell"},
     {Str::TempCold, "%s friert"},
     {Str::TempVeryCold, "%s erfriert gleich: warm anziehen oder ins Haus bringen"},
     {Str::TempHot, "%s ist heiß"},
@@ -172,6 +179,7 @@ const Translation kEntries[] = {
     {Str::AspirationLevel4, "dunkelgrün"},
     {Str::AspirationLevel5, "Gold"},
     {Str::AspirationLevel6, "Platin"},
+    {Str::StarSignMatches, "Versteht sich gut mit %1$s; nicht mit %2$s."},
     {Str::RoleBartender, "Barkeeper"},
     {Str::RoleBurglar, "Einbrecher"},
     {Str::RoleDriver, "Fahrer"},
@@ -512,9 +520,12 @@ const Translation kEntries[] = {
     {Str::WantLocked, "gesperrt"},
     {Str::WantUnlocked, "entsperrt"},
     {Str::KeysButton, "Tasten für diesen Bildschirm"},
+    // Sim panel, 2026-12-07
     {Str::JobFriendsMissing, "%s: %d, für die nächste Beförderung fehlen noch %d"},
     {Str::NoBio, "keine Biografie geschrieben"},
-    {Str::KeysPlacingFloors, "Alt mit Bild auf und Bild ab: die Etage darüber oder darunter. Die Pfeile folgen dem Boden von selbst, aus einem Haus in den Garten und zurück; die Etage wird gesagt, wenn sie sich ändert."},
+    {Str::KeysPlacingFloors,
+     "Alt mit Bild auf und Bild ab: die Etage darüber oder darunter. Die Pfeile folgen dem Boden von selbst, aus "
+     "einem Haus in den Garten und zurück; die Etage wird gesagt, wenn sie sich ändert."},
 };
 
 }  // namespace

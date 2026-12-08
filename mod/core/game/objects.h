@@ -57,6 +57,8 @@ struct InventoryItem {
     int count = 1;
 };
 bool SimInventory(int objectId, std::vector<InventoryItem>* out);
+// FreeTime's secondary aspiration as its bit (addresses.h inventory), 0 for none.
+int SecondaryAspiration(int objectId);
 struct Wish {
     std::string name;
     int points = 0;

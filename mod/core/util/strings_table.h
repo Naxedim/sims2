@@ -122,6 +122,13 @@
     X(ActionFinished, "%1$s finished %2$s")                                                                            \
     X(NeedLow, "%1$s, low need: %2$s")                                                                                 \
     X(NeedUrgent, "%1$s, urgent need: %2$s")                                                                           \
+    X(NeedsMoving, "%1$s: %2$s")                                                                                       \
+    X(NeedRising1, "rising")                                                                                           \
+    X(NeedRising2, "rising fast")                                                                                      \
+    X(NeedRising3, "rising very fast")                                                                                 \
+    X(NeedFalling1, "falling")                                                                                         \
+    X(NeedFalling2, "falling fast")                                                                                    \
+    X(NeedFalling3, "falling very fast")                                                                               \
     X(TempCold, "%s is cold")                                                                                          \
     X(TempVeryCold, "%s is freezing: warm them up or bring them inside")                                               \
     X(TempHot, "%s is hot")                                                                                            \
@@ -148,6 +155,7 @@
     X(AspirationLevel4, "dark green")                                                                                  \
     X(AspirationLevel5, "gold")                                                                                        \
     X(AspirationLevel6, "platinum")                                                                                    \
+    X(StarSignMatches, "Gets on with %1$s; does not get on with %2$s.")                                                \
     X(RoleBartender, "bartender")                                                                                      \
     X(RoleBurglar, "burglar")                                                                                          \
     X(RoleDriver, "driver")                                                                                            \

@@ -59,6 +59,13 @@ constexpr int kSlotExecute = 7;
 }  // namespace cheat
 
 // cTSWinProcGradientFillBar: a meter (needs, aspiration). Value and range, ints.
+// A need of the needs panel (cTSWinProcMotiveBar): +0xb0 its arrows, -3 (three down) to 3, from
+// the change of the need's smoothed value over the last ~5 s (0xa0622c37); only updated while
+// the panel shows (its tick, 0xa0623f37, checks visibility).
+namespace motivebar {
+constexpr int kTrend = 0xb0;
+}  // namespace motivebar
+
 namespace fillbar {
 constexpr int kValue = 0x70;
 constexpr int kMin = 0x74;
@@ -468,6 +475,14 @@ constexpr int kDataGreetStatus = 34, kDataNpcType = 155, kDataAspirationScore = 
 // "Process - Update Warmth" 0x1014) has "Tuning - Temperature Thresholds" BCON 0x101e = 84, 29,
 // 0, -29, -84, "Distress Levels" 0x101a = 90, -90, and fails at 100 (pass out) / -100 (freeze),
 // BCONs 0x100b / 0x100d. Static analysis 2026-12-05, not yet read live.
+// University's influence: 176 the bar's level (0..4: the influence popup's moniker, Live.package
+// STR# 0x9e [level * 2 + female]), 177 its minimum, 178 the score (the popup shows max(178, 177)).
+// FreeTime's lifetime aspiration: 216 the score (the live panel's "LTA bar" fills to score / 30000,
+// 0xa0642e42; its level is the last of UIText STR# 0x2c1 [0]'s thresholds it reaches, named by
+// [2L + 1], described by [2L + 2], the popup 0xa075c460), 217 benefit points earned, 218 spent.
+// Static analysis 2026-12-08.
+constexpr int kDataInfluenceLevel = 176, kDataInfluenceMinimum = 177, kDataInfluenceScore = 178;
+constexpr int kDataLifetimeScore = 216, kDataLifetimePoints = 217, kDataLifetimeSpent = 218;
 constexpr int kDataBodyTemperature = 20;
 constexpr int kTemperatureHot = 29, kTemperatureVeryHot = 84;
 }  // namespace person
@@ -501,6 +516,13 @@ constexpr uint32_t kPersonIid = 0x5a69d3d5;
 constexpr int kPersonSlotInventory = 146;
 constexpr int kTokens = 0x14;
 constexpr int kTokenGuid = 8, kTokenFlags = 0xc;
+// FreeTime's secondary aspiration (0xa054add0, static analysis 2026-12-08): a hidden token of GUID
+// 0x53d08989 whose first property (a vector<uint16> at +0x10, the token's slot 21 GetProperty(0))
+// is the aspiration's bit (1 Romance, 2 Family, 4 Fortune, 0x10 Popularity, 0x20 Knowledge, 0x40
+// Grow Up, 0x80 Pleasure, 0x100 Grilled Cheese), 0xffff for none. Person data 46 holds primary |
+// secondary: the game takes the primary as PD46 ^ secondary.
+constexpr uint32_t kSecondaryAspirationGuid = 0x53d08989;
+constexpr int kTokenProperties = 0x10;
 }  // namespace inventory
 
 // Taking an item out of the inventory is a click on its cell (the virtual mouse on the cell's
